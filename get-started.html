@@ -1069,29 +1069,36 @@ function openAI(e) {
     <span>Profile</span>
   </a>
 </nav>
-  <!-- Secret Key Quick Summary Side Drawer -->
-  <div id="secret-key-drawer" style="display:none;position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--bg-primary,#0a0a14);border-left:1px solid var(--border);z-index:99999;padding:1.75rem;box-shadow:-12px 0 40px rgba(0,0,0,0.6);overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-      <h3 style="margin:0;font-size:1.15rem;font-weight:800;color:var(--text-primary);">🔑 Quick Secret Key Guide</h3>
-      <button type="button" onclick="closeSecretKeyDrawer()" aria-label="Close drawer" style="background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;line-height:1;">&times;</button>
+  <!-- Secret Key Quick Summary Popup Modal -->
+  <div id="secret-key-drawer" onclick="if(event.target===this)closeSecretKeyDrawer()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;padding:1.25rem;">
+    <div style="background:var(--bg-primary,#0a0a14);border:1px solid var(--border);border-radius:18px;max-width:480px;width:100%;padding:1.75rem;box-shadow:0 24px 60px rgba(0,0,0,0.75);position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 style="margin:0;font-size:1.15rem;font-weight:800;color:var(--text-primary);">🔑 Understand Secret Key in Short</h3>
+        <button type="button" onclick="closeSecretKeyDrawer()" aria-label="Close popup" style="background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;line-height:1;">&times;</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;">
+        Your <strong>Master Secret Key</strong> is the only thing you need to remember. FrankPass never stores it.
+      </p>
+      <ul style="margin:0 0 1.5rem 1.1rem;padding:0;font-size:0.88rem;color:var(--text-primary);line-height:1.7;display:grid;gap:0.5rem;">
+        <li>Use 4-5 simple lowercase words + a number (e.g. a funny, bizarre image only you know).</li>
+        <li>Never use your name, birthday, phone number, or common quotes.</li>
+        <li>Never copy examples from this website as your real key.</li>
+        <li>Keep a safe offline backup - if you forget it, passwords cannot be recovered.</li>
+      </ul>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <a href="/secret-key-guide" class="acc-btn-primary" style="flex:1;justify-content:center;text-decoration:none;text-align:center;">
+          Visit Secret Key Guide &rarr;
+        </a>
+        <button type="button" onclick="closeSecretKeyDrawer()" class="acc-btn-ghost" style="cursor:pointer;">
+          Close
+        </button>
+      </div>
     </div>
-    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;">
-      Your <strong>Master Secret Key</strong> is the only thing you need to remember. FrankPass never stores it.
-    </p>
-    <ul style="margin:0 0 1.5rem 1.1rem;padding:0;font-size:0.88rem;color:var(--text-primary);line-height:1.7;display:grid;gap:0.5rem;">
-      <li>Use 4-5 simple lowercase words + a number (e.g. a funny, bizarre image only you know).</li>
-      <li>Never use your name, birthday, phone number, or common quotes.</li>
-      <li>Never copy examples from this website as your real key.</li>
-      <li>Keep a safe offline backup — if you forget it, passwords cannot be recovered.</li>
-    </ul>
-    <a href="/secret-key-guide" class="acc-btn-primary" style="display:inline-flex;width:100%;justify-content:center;text-decoration:none;box-sizing:border-box;">
-      Read Full Secret Key Guide &rarr;
-    </a>
   </div>
   <script>
     function openSecretKeyDrawer() {
       var d = document.getElementById('secret-key-drawer');
-      if (d) d.style.display = 'block';
+      if (d) d.style.display = 'flex';
     }
     function closeSecretKeyDrawer() {
       var d = document.getElementById('secret-key-drawer');
