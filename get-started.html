@@ -402,16 +402,13 @@
 <main class="container" id="main-content" style="max-width:900px;margin:2.5rem auto 4rem;padding:0 1.25rem;">
   
   <header style="text-align:center;margin-bottom:2.25rem;">
-    <div style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem;">
-      Complete Onboarding Gateway
-    </div>
     <h1 style="font-size:clamp(2rem,5vw,2.75rem);font-weight:800;color:var(--text-primary);line-height:1.2;margin:0 0 0.75rem 0;">
       How to Get Started with FrankPass
     </h1>
     <p style="color:var(--text-muted);font-size:1.05rem;max-width:640px;margin:0 auto 1.25rem;line-height:1.6;">
-      Start using FrankPass in under 2 minutes across Web, Browser Extension, and Mobile PWA.
+      Web App (FrankPass.com), Browser Extension &amp; Offline Mobile PWA.
     </p>
-    <div style="display:flex;justify-content:center;align-items:center;gap:0.65rem;flex-wrap:nowrap;margin-top:0.5rem;">
+    <div style="display:flex;justify-content:center;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.5rem;">
       <a href="/understand-with-ai" class="acc-btn-primary" style="padding:0.55rem 1rem;font-size:0.84rem;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;">
         <span>🤖</span> <span>Understand with AI</span>
       </a>
@@ -419,21 +416,12 @@
         🇮🇳 हिंदी में पढ़ें
       </a>
     </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:1.15rem;">
+      <a href="#acc-web" class="acc-btn-ghost" style="padding:0.45rem 0.95rem;font-size:0.82rem;text-decoration:none;border-radius:999px;">🌐 Web App</a>
+      <a href="/extension" class="acc-btn-ghost" style="padding:0.45rem 0.95rem;font-size:0.82rem;text-decoration:none;border-radius:999px;">🧩 Browser Extension</a>
+      <a href="#acc-pwa" class="acc-btn-ghost" style="padding:0.45rem 0.95rem;font-size:0.82rem;text-decoration:none;border-radius:999px;">📱 Mobile PWA</a>
+    </div>
   </header>
-
-  <!-- Expandable TL;DR Box -->
-  <details style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1rem 1.35rem;margin-bottom:1.5rem;box-shadow:var(--card-shadow);">
-    <summary style="font-weight:800;font-size:0.98rem;color:var(--text-primary);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">
-      <span>⚡ TL;DR: Which FrankPass tool should I use? (30-Second Guide)</span>
-      <span style="font-size:0.8rem;color:var(--accent-light);">Tap to expand ▾</span>
-    </summary>
-    <ul style="margin:0.85rem 0 0 1.1rem;padding:0;color:var(--text-muted);font-size:0.9rem;line-height:1.65;">
-      <li><strong>Web App (<a href="/" style="color:var(--accent-light);">frankpass.com</a>):</strong> Best for instant use on any device without installing anything.</li>
-      <li><strong>Free Browser Extension (<a href="/extension" style="color:var(--accent-light);">/extension</a>):</strong> Best for 1-click autofill on desktop Chrome, Edge, Brave, or Firefox.</li>
-      <li><strong>Mobile Offline PWA (<a href="/install" style="color:var(--accent-light);">/install</a>):</strong> Best for offline password &amp; PIN generation on Android or iOS.</li>
-      <li><strong>Pro (<a href="/pricing" style="color:var(--accent-light);">/pricing</a>):</strong> Optional upgrade for saved site profiles and quick PIN unlock.</li>
-    </ul>
-  </details>
 
   <!-- 60-Second Video Walkthrough & Visual Guides Banner -->
   <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.35rem 1.6rem;margin-bottom:2.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;box-shadow:var(--card-shadow);">
@@ -838,6 +826,12 @@
         <h3 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:0.4rem;">3. Banking PIN Recall</h3>
         <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.6;">Use <code>/pin.html</code> for rarely used ATM cards. Calculate once, set at ATM, and recalculate on-demand anywhere.</p>
       </div>
+    </div>
+
+    <div style="margin-top:2rem;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center;">
+      <h3 style="font-size:1.1rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">Quick Setup Checklist</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 1rem 0;">Never write down your Master Secret Key. Test your first domain and key once, then use it anywhere.</p>
+      <a href="/" class="acc-btn-primary" style="padding:0.65rem 1.35rem;font-size:0.9rem;text-decoration:none;display:inline-block;">Generate First Password &rarr;</a>
     </div>
   </section>
 
