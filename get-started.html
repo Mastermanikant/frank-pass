@@ -414,7 +414,7 @@
       How to Get Started with FrankPass
     </h1>
     <p style="color:var(--text-muted);font-size:1.05rem;max-width:680px;margin:0 auto;line-height:1.6;">
-      This page guides you through getting started with the FrankPass website (<a href="/" style="color:var(--accent-light);">frankpass.com</a>) to generate deterministic passwords, and directs you to the dedicated Extension page for browser autofill.
+      Generate strong, deterministic passwords on any device: no account, no vault, and no setup hassle. Follow the steps below for the Web App, or jump to the <a href="/extension" style="color:var(--accent-light);">Browser Extension</a> for 1-click autofill.
     </p>
   </header>
 
@@ -625,11 +625,13 @@
         </div>
       </div>
       <div class="accordion-body">
-        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin:0 0 1rem 0;">
-          For 1-click autofill on Chrome, Edge, Brave, or Firefox, install and set up the FrankPass Browser Extension from our dedicated Extension page.
-        </p>
+        <ul class="step-list" style="margin-bottom:1rem;">
+          <li><span class="step-num">1</span><span>Install FrankPass from the <a href="/extension" style="color:var(--accent-light);font-weight:600;">Extension page</a> for Chrome, Edge, Brave, or Firefox.</span></li>
+          <li><span class="step-num">2</span><span>Pin the FrankPass icon to your browser toolbar for 1-click access.</span></li>
+          <li><span class="step-num">3</span><span>Open any login page, enter your Master Secret Key, and click <strong>Direct Autofill</strong>.</span></li>
+        </ul>
         <div class="acc-cta-row">
-          <a href="/extension" class="acc-btn-primary">Visit Extension Page &rarr;</a>
+          <a href="/extension" class="acc-btn-primary">Setup Browser Extension &rarr;</a>
         </div>
       </div>
     </div>
@@ -673,7 +675,10 @@
     <div style="margin-top:2rem;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center;">
       <h3 style="font-size:1.1rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">Quick Setup Checklist</h3>
       <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 1rem 0;">Never write down your Master Secret Key. Test your first domain and key once, then use it anywhere.</p>
-      <a href="/" class="acc-btn-primary" style="padding:0.65rem 1.35rem;font-size:0.9rem;text-decoration:none;display:inline-block;">Generate First Password &rarr;</a>
+      <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+        <a href="/" class="acc-btn-primary" style="padding:0.65rem 1.35rem;font-size:0.9rem;text-decoration:none;display:inline-block;">Generate First Password &rarr;</a>
+        <a href="/secret-key-guide" class="acc-btn-ghost" style="padding:0.65rem 1.25rem;font-size:0.9rem;text-decoration:none;display:inline-block;">Read Secret Key Guide</a>
+      </div>
     </div>
   </section>
 
