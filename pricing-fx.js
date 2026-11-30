@@ -3960,6 +3960,10 @@
       soloHeaderPriceEl.textContent = pricing.formatted;
     }
 
+    document.querySelectorAll('.fp-dynamic-price').forEach(function (el) {
+      el.textContent = pricing.formatted;
+    });
+
     if (soloCurrencyEl) {
       const refText = pricing.usdRef ? ' ' + pricing.usdRef : '';
       soloCurrencyEl.textContent = isHindi 
