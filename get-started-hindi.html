@@ -295,6 +295,8 @@
     <!-- Desktop Nav -->
     <nav class="header-nav" role="navigation" aria-label="मुख्य नेविगेशन">
       
+      <a href="/get-started-hindi" class="nav-link">Get Started</a>
+
       <!-- 1. Tools Dropdown -->
       <div class="nav-dropdown" id="dropdown-tools">
         <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
@@ -402,67 +404,21 @@
 <main class="container" id="main-content" style="max-width:900px;margin:2.5rem auto 4rem;padding:0 1.25rem;">
   
   <header style="text-align:center;margin-bottom:2.25rem;">
-    <div style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem;">
-      संपूर्ण ऑनबोर्डिंग गेटवे
+    <div style="display:flex;justify-content:center;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:1.15rem;">
+      <a href="/understand-with-ai" class="acc-btn-primary" style="padding:0.55rem 1rem;font-size:0.84rem;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;">
+        <span>Understand with AI</span>
+      </a>
+      <a href="/get-started" class="acc-btn-ghost" style="padding:0.55rem 1rem;font-size:0.84rem;text-decoration:none;color:var(--accent-light);white-space:nowrap;">
+        🇬🇧 Read in English
+      </a>
     </div>
     <h1 style="font-size:clamp(2rem,5vw,2.75rem);font-weight:800;color:var(--text-primary);line-height:1.2;margin:0 0 0.75rem 0;">
-      फ्रैंकपास से शुरुआत कैसे करें
+      FrankPass के साथ शुरुआत कैसे करें
     </h1>
-    <p style="color:var(--text-muted);font-size:1.05rem;max-width:640px;margin:0 auto;line-height:1.6;">
-      सभी डिवाइसेस पर गणितीय स्टेटलेस सुरक्षा में महारत हासिल करें: यूनिवर्सल वेब ऐप, मुफ्त 1-क्लिक एक्सटेंशन, ऑफलाइन मोबाइल PWA और प्रो हार्डवेयर पास।
+    <p style="color:var(--text-muted);font-size:1.05rem;max-width:680px;margin:0 auto;line-height:1.6;">
+      किसी भी डिवाइस पर मज़बूत, डिटरमिनिस्टिक (deterministic) पासवर्ड बनाएँ: न कोई अकाउंट, न वॉल्ट और न कोई सेटअप झंझट। वेब ऐप के लिए नीचे दिए गए स्टेप्स देखें, या 1-क्लिक ऑटोफिल के लिए <a href="/extension-hindi" style="color:var(--accent-light);">Browser Extension</a> पर जाएँ।
     </p>
   </header>
-
-  <!-- 60-Second Video Walkthrough & Visual Guides Banner -->
-  <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.35rem 1.6rem;margin-bottom:2.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;box-shadow:var(--card-shadow);">
-    <div style="display:flex;align-items:center;gap:1rem;">
-      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(16,185,129,0.25));display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">
-        🎬
-      </div>
-      <div>
-        <h2 style="font-size:1.05rem;font-weight:800;color:var(--text-primary);margin:0 0 0.2rem 0;">नए हैं? 60-सेकंड विजुअल वॉकथ्रू देखें</h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin:0;line-height:1.5;">गणित समझें, अपनी सीक्रेट की चुनें और 1 मिनट के भीतर पासवर्ड जनरेट करना सीखें।</p>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
-      <button type="button" onclick="openVideoModal()" class="acc-btn-primary" style="padding:0.6rem 1.15rem;font-size:0.86rem;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-        <span>▶</span> <span>60s वीडियो देखें</span>
-      </button>
-      <a href="/FrankPass-Master-Visual-Guide.pdf" target="_blank" rel="noopener" class="acc-btn-ghost" style="padding:0.6rem 1.05rem;font-size:0.86rem;text-decoration:none;">
-        <span>📖</span> विजुअल गाइड (PDF)
-      </a>
-      <a href="/get-started" class="acc-btn-ghost" style="padding:0.6rem 1.05rem;font-size:0.86rem;text-decoration:none;color:var(--accent-light);">
-        🌐 Read in English
-      </a>
-    </div>
-  </div>
-
-  <!-- Video Walkthrough Modal Popup -->
-  <div id="video-walkthrough-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;align-items:center;justify-content:center;padding:1.25rem;">
-    <div style="background:var(--bg-primary,#0a0a14);border:1px solid var(--border);border-radius:20px;max-width:720px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,0.8);position:relative;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin:0;display:flex;align-items:center;gap:8px;">
-          <span>🎬</span> फ्रैंकपास 60-सेकंड ऑनबोर्डिंग वॉकथ्रू
-        </h3>
-        <button type="button" onclick="closeVideoModal()" aria-label="बंद करें" style="background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;padding:0.25rem 0.5rem;line-height:1;">&times;</button>
-      </div>
-      
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#05050a;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
-        <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;">
-          <div style="font-size:3rem;margin-bottom:0.75rem;">🚀</div>
-          <div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-bottom:0.4rem;">ऑफिशियल 60-सेकंड वीडियो गाइड</div>
-          <p style="font-size:0.86rem;color:var(--text-muted);max-width:460px;line-height:1.5;margin-bottom:1.25rem;">जल्द ही हमारे ऑफिशियल यूट्यूब चैनल पर उपलब्ध होगा। तब तक 5-स्लाइड विजुअल गाइड पढ़ें या नीचे हमारे AI कोच से सीधे पूछें।</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-            <a href="/FrankPass-Master-Visual-Guide.pdf" target="_blank" rel="noopener" class="acc-btn-primary" style="padding:0.5rem 1rem;font-size:0.84rem;text-decoration:none;">
-              <span>📖</span> मास्टर विजुअल PDF पढ़ें
-            </a>
-            <a href="https://x.com/frankpasshq" target="_blank" rel="noopener" class="acc-btn-ghost" style="padding:0.5rem 1rem;font-size:0.84rem;text-decoration:none;">
-              <span>𝕏</span> @frankpasshq फॉलो करें
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -594,8 +550,6 @@
             <p class="accordion-subtitle">शून्य इंस्टॉल · कोई भी ब्राउज़र · 100% क्लाइंट-साइड WebCrypto</p>
           </div>
         </div>
-        
-      <a href="#acc-ext" class="acc-btn-ghost" style="padding:0.4rem 0.85rem;font-size:0.8rem;text-decoration:none;white-space:nowrap;">अगला सेक्शन ↓</a>
       </div>
       <div class="accordion-body">
         <ul class="step-list">
@@ -613,7 +567,7 @@
           </li>
           <li>
             <span class="step-num">4</span>
-            <span><strong>Generate Password</strong> पर क्लिक करें। 10 लाख PBKDF2-HMAC-SHA512 राउंड्स ~0.8 सेकंड में आपकी रैम में पासवर्ड जनरेट कर देंगे।</span>
+            <span><strong>Generate Password</strong> पर क्लिक करें। 10 लाख PBKDF2-HMAC-SHA512 राउंड्स तुरंत (instantly) में आपकी रैम में पासवर्ड जनरेट कर देंगे।</span>
           </li>
           <li>
             <span class="step-num">5</span>
@@ -633,154 +587,28 @@
       </div>
     </div>
 
-    <!-- 2. Free Browser Extension Onboarding -->
+    <!-- 2. Browser Extension Section -->
     <div class="accordion-card active" id="acc-ext-free">
-      <div class="accordion-header" >
+      <div class="accordion-header">
         <div class="accordion-header-left">
           <div class="accordion-icon" style="background:rgba(16,185,129,0.12);color:#10b981;">🧩</div>
           <div>
-            <h2 class="accordion-title">2. मुफ्त ब्राउज़र एक्सटेंशन (1-क्लिक गेस्ट ऑटोफिल)</h2>
-            <p class="accordion-subtitle">100% आजीवन मुफ्त · डोमेन डिटेक्शन · शून्य क्लिपबोर्ड खतरा</p>
+            <h2 class="accordion-title">2. Browser Extension</h2>
+            <p class="accordion-subtitle">क्या आप Windows डेस्कटॉप ब्राउज़र पर 1-क्लिक ऑटोफिल चाहते हैं?</p>
           </div>
         </div>
-        
       </div>
       <div class="accordion-body">
-        <ul class="step-list">
-          <li id="ext-acc-step-1">
-            <span class="step-num">1</span>
-            <span>Chrome, Brave, Edge या Firefox में <a href="/install-hindi" style="color:var(--accent-light);font-weight:600;">/install-hindi.html</a> से एक्सटेंशन जोड़ें।</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>ब्राउज़र के <strong>पजल आइकन (🧩)</strong> पर क्लिक करके फ्रैंकपास को टूलबार में <strong>पिन (📌)</strong> करें।</span>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <span><strong>प्रथम बार सुरक्षा स्वीकृति:</strong> आइकन पर क्लिक करके सुरक्षा नोटिस स्वीकार करें और <strong>Launch FrankPass</strong> दबाएं।</span>
-          </li>
-          <li>
-            <span class="step-num">4</span>
-            <span>किसी भी वेबसाइट के लॉगिन पेज पर <kbd class="fp-kbd">Ctrl + Shift + F</kbd> दबाएं। डोमेन अपने आप डिटेक्ट हो जाएगा।</span>
-          </li>
-          <li>
-            <span class="step-num">5</span>
-            <span><strong>इंस्टेंट गेस्ट मोड</strong> में अपनी सीक्रेट की लिखकर <strong>⚡ Direct Autofill</strong> दबाएं। पासवर्ड सीधे इनपुट में भर जाएगा।</span>
-          </li>
-        </ul>
-
-        <div class="trial-highlight" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3);">
-          <span>🛡️</span>
-          <span><strong>जीरो-क्लिपबोर्ड सुरक्षा:</strong> मालवेयर क्लिपबोर्ड को हैक करते हैं। फ्रैंकपास सीधे DOM के माध्यम से पासवर्ड भरता है जिससे क्लिपबोर्ड पूरी तरह सुरक्षित रहता है।</span>
-        </div>
-
-        <div class="acc-cta-row">
-          <a href="/install-hindi" class="acc-btn-primary">फ्री एक्सटेंशन इंस्टॉल करें &rarr;</a>
-          <a href="/where-password-managers-fail-and-invisible-vault" class="acc-btn-ghost">अदृश्य वॉल्ट सुरक्षा</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Mobile Offline PWA Onboarding -->
-    <div class="accordion-card active" id="acc-pwa">
-      <div class="accordion-header" >
-        <div class="accordion-header-left">
-          <div class="accordion-icon" style="background:rgba(59,130,246,0.12);color:#3b82f6;">📱</div>
-          <div>
-            <h2 class="accordion-title">3. मोबाइल ऑफलाइन PWA (iOS व Android)</h2>
-            <p class="accordion-subtitle">होम स्क्रीन पर जोड़ें · 100% ऑफलाइन · फ्लाइट मोड में भी सक्रिय</p>
-          </div>
-        </div>
-        
-      <a href="#acc-pro" class="acc-btn-ghost" style="padding:0.4rem 0.85rem;font-size:0.8rem;text-decoration:none;white-space:nowrap;">अगला सेक्शन ↓</a>
-      </div>
-      <div class="accordion-body">
-        
-        <!-- 1-Click Universal Install Action Card -->
-        <div style="background:var(--card-glass-bg);border:1.5px solid var(--accent);border-radius:14px;padding:1.4rem;text-align:center;margin:0.5rem 0 1.25rem;">
-          <div style="font-size:2rem;margin-bottom:0.4rem;">📲</div>
-          <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin:0 0 0.35rem 0;">1-क्लिक यूनिवर्सल ऐप इंस्टॉलेशन</h3>
-          <p style="font-size:0.86rem;color:var(--text-muted);max-width:480px;margin:0 auto 1.15rem;line-height:1.5;">फ्रैंकपास को सीधे अपने फोन की होम स्क्रीन या पीसी डेस्कटॉप पर जोड़ें। फ्लाइट मोड में 100% ऑफलाइन काम करता है।</p>
-          
-          <button type="button" id="getstarted-universal-pwa-btn" class="pwa-install-btn acc-btn-primary" style="padding:0.75rem 1.6rem;font-size:0.95rem;box-shadow:0 6px 20px rgba(139,92,246,0.35);">
-            <span>⚡</span> <span>ऑफलाइन ऐप अभी इंस्टॉल करें</span>
-          </button>
-          
-          <div id="ios-instruction-box" style="display:none;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);border-radius:10px;padding:0.85rem 1rem;margin-top:1rem;font-size:0.85rem;color:var(--text-primary);text-align:left;">
-            <strong>🍏 iPhone / iPad (Safari):</strong> सफारी में नीचे <strong>Share Icon (📤)</strong> दबाएं &rarr; नीचे स्क्रॉल करके <strong>"Add to Home Screen" (⊞)</strong> चुनें।
-          </div>
-        </div>
-
-        <ul class="step-list">
-          <li>
-            <span class="step-num">1</span>
-            <span><strong>Android (Chrome/Brave/Edge):</strong> <code>frankpass.com</code> खोलें &rarr; ब्राउज़र मेन्यू <strong>(⋮)</strong> दबाएं &rarr; <strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span><strong>iOS (Safari):</strong> सफारी में <code>frankpass.com</code> खोलें &rarr; <strong>Share Icon (📤)</strong> दबाएं &rarr; <strong>"Add to Home Screen"</strong> चुनें।</span>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <span>नेटिव ऐप की तरह सीधे होम स्क्रीन से फ्रैंकपास लॉन्च करें। सर्विस वर्कर सभी गणितीय इंजनों को फोन में कैश कर लेता है।</span>
-          </li>
-          <li>
-            <span class="step-num">4</span>
-            <span><strong>ऑफलाइन टेस्ट करें:</strong> अपने फोन को फ्लाइट मोड में डालें। फ्रैंकपास बिना इंटरनेट के पूरे पासवर्ड और पिन जनरेट करता है।</span>
-          </li>
-        </ul>
-
-        <div class="trial-highlight" style="background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.3);">
-          <span>✈️</span>
-          <span><strong>शून्य नेटवर्क आवश्यकता:</strong> सुदूर क्षेत्रों में, इंटरनेट बंद होने पर या हवाई जहाज में भी आपकी गणितीय रिकवरी की हमेशा आपके साथ रहती है।</span>
-        </div>
-
-        <div class="acc-cta-row">
-          <a href="/pin" class="acc-btn-primary">मोबाइल पिन जनरेटर देखें &rarr;</a>
-          <a href="/install-hindi" class="acc-btn-ghost">ऑफलाइन इंस्टॉल हब</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Pro Extension Benefits Onboarding -->
-    <div class="accordion-card active" id="acc-ext-pro">
-      <div class="accordion-header" >
-        <div class="accordion-header-left">
-          <div class="accordion-icon" style="background:rgba(234,179,8,0.12);color:#fbbf24;">👑</div>
-          <div>
-            <h2 class="accordion-title">4. फ्रैंकपास प्रो एक्सटेंशन (हार्डवेयर-बाउंड शक्ति)</h2>
-            <p class="accordion-subtitle">4-डिजिट पिन अनलॉक · मल्टी-प्रोफाइल वॉल्ट्स · शून्य टाइपिंग गति</p>
-          </div>
-        </div>
-        
-      </div>
-      <div class="accordion-body">
-        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin-bottom:1rem;">
-          फ्रैंकपास प्रो दैनिक पावर यूजर्स के लिए एक वैकल्पिक हार्डवेयर-लाइसेंस्ड अपग्रेड है जो गणितीय संप्रभुता से समझौता किए बिना अधिकतम सुविधा प्रदान करता है:
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin:0 0 1rem 0;">
+          Windows डेस्कटॉप ब्राउज़र (Chrome, Edge, Brave या Firefox) पर 1-क्लिक ऑटोफिल, ऑटोमैटिक डोमेन पहचान और ज़ीरो क्लिपबोर्ड रिस्क के लिए Extension इस्तेमाल करें।
         </p>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1rem;margin:1.25rem 0;">
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">🔢 <strong>4-डिजिट लोकल पिन अनलॉक</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">1 सेकंड में 4-अंकीय पिन से एक्सटेंशन अनलॉक करें। आपकी मास्टर सीक्रेट की डिवाइस के हार्डवेयर पर सुरक्षित रूप से एन्क्रिप्ट रहती है।</p>
-          </div>
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">🗂️ <strong>मल्टी-प्रोफाइल वॉल्ट्स</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">व्यक्तिगत, कार्य, क्लाइंट और उच्च-सुरक्षा प्रोफाइल्स के बीच अलग-अलग साल्ट डोमेन के साथ तुरंत स्विच करें।</p>
-          </div>
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">⚡ <strong>शून्य टाइपिंग स्पीड</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;"><kbd class="fp-kbd">Ctrl+Shift+F</kbd> दबाएं, 4 अंक डालें और 50+ वेबसाइट्स पर 2 सेकंड में लॉगिन करें।</p>
-          </div>
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">🛡️ <strong>48 घंटे की एंटी-थेफ्ट टाइमलॉक</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">डिवाइस खोने पर सुरक्षा प्रश्नों का गलत रीसेट स्वतः 48 घंटे का टाइमलॉक सक्रिय कर देता है।</p>
-          </div>
-        </div>
-
+        <ul class="step-list" style="margin-bottom:1rem;">
+          <li><span class="step-num">1</span><span><a href="/extension-hindi" style="color:var(--accent-light);font-weight:600;">Extension पेज</a> से अपने ब्राउज़र में FrankPass इंस्टॉल करें।</span></li>
+          <li><span class="step-num">2</span><span>1-क्लिक एक्सेस के लिए टूलबार में FrankPass आइकन पिन करें।</span></li>
+          <li><span class="step-num">3</span><span>किसी भी लॉगिन पेज पर अपनी Master Secret Key डालें और <strong>Direct Autofill</strong> पर क्लिक करें।</span></li>
+        </ul>
         <div class="acc-cta-row">
-          <a href="/pricing" class="acc-btn-primary" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">प्रो प्लान्स देखें &rarr;</a>
-          <a href="/how-frankpass-is-free-without-selling-data" class="acc-btn-ghost">पारदर्शी मूल्य निर्धारण</a>
+          <a href="/extension-hindi" class="acc-btn-primary">Extension पेज देखें &rarr;</a>
         </div>
       </div>
     </div>
@@ -800,7 +628,7 @@
       <p style="color:var(--text-muted);font-size:0.95rem;">सरल अभ्यास जो जीवन भर के लिए अटूट डिजिटल सुरक्षा प्रदान करते हैं।</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.25rem;">
+    <div style="display:grid;grid-template-columns:1fr;gap:1.25rem;">
       <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;">
         <div style="font-size:1.5rem;margin-bottom:0.5rem;">🔑</div>
         <h3 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:0.4rem;">1. यादगार वाक्य चुनें</h3>
@@ -858,14 +686,6 @@ function toggleAcc(id) {
 }
 
 /* Video Modal */
-function openVideoModal() {
-  const m = document.getElementById('video-walkthrough-modal');
-  if (m) m.style.display = 'flex';
-}
-function closeVideoModal() {
-  const m = document.getElementById('video-walkthrough-modal');
-  if (m) m.style.display = 'none';
-}
 
 /* Smart Context-Aware Accordion Initialization */
 (function initContextualAccordion() {
