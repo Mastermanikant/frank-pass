@@ -417,32 +417,6 @@
       Generate strong, deterministic passwords on any device: no account, no vault, and no setup hassle. Follow the steps below for the Web App, or jump to the <a href="/extension" style="color:var(--accent-light);">Browser Extension</a> for 1-click autofill.
     </p>
   </header>
-
-  <!-- Video Walkthrough Modal Popup -->
-  <div id="video-walkthrough-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;align-items:center;justify-content:center;padding:1.25rem;">
-    <div style="background:var(--bg-primary,#0a0a14);border:1px solid var(--border);border-radius:20px;max-width:720px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,0.8);position:relative;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin:0;display:flex;align-items:center;gap:8px;">
-          <span>🎬</span> FrankPass 60-Second Onboarding Walkthrough
-        </h3>
-        <button type="button" onclick="closeVideoModal()" aria-label="Close video" style="background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;padding:0.25rem 0.5rem;line-height:1;">&times;</button>
-      </div>
-      
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#05050a;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
-        <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;">
-          <div style="font-size:3rem;margin-bottom:0.75rem;">🚀</div>
-          <div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-bottom:0.4rem;">Official 60-Second Walkthrough Video</div>
-          <p style="font-size:0.86rem;color:var(--text-muted);max-width:460px;line-height:1.5;margin-bottom:1.25rem;">Coming soon to our official YouTube channel! In the meantime, explore our 5-slide visual guide or chat with our AI Coach below.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-            <a href="/FrankPass-Master-Visual-Guide.pdf" target="_blank" rel="noopener" class="acc-btn-primary" style="padding:0.5rem 1rem;font-size:0.84rem;text-decoration:none;">
-              <span>📖</span> Read Master Visual PDF
-            </a>
-            <a href="https://x.com/frankpasshq" target="_blank" rel="noopener" class="acc-btn-ghost" style="padding:0.5rem 1rem;font-size:0.84rem;text-decoration:none;">
-              <span>𝕏</span> Follow @frankpasshq
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -734,14 +708,6 @@ function toggleAcc(id) {
 }
 
 /* Video Modal */
-function openVideoModal() {
-  const m = document.getElementById('video-walkthrough-modal');
-  if (m) m.style.display = 'flex';
-}
-function closeVideoModal() {
-  const m = document.getElementById('video-walkthrough-modal');
-  if (m) m.style.display = 'none';
-}
 
 /* Smart Context-Aware Accordion Initialization */
 (function initContextualAccordion() {
