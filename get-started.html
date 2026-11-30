@@ -402,13 +402,7 @@
 <main class="container" id="main-content" style="max-width:900px;margin:2.5rem auto 4rem;padding:0 1.25rem;">
   
   <header style="text-align:center;margin-bottom:2.25rem;">
-    <h1 style="font-size:clamp(2rem,5vw,2.75rem);font-weight:800;color:var(--text-primary);line-height:1.2;margin:0 0 0.75rem 0;">
-      How to Get Started with FrankPass
-    </h1>
-    <p style="color:var(--text-muted);font-size:1.05rem;max-width:640px;margin:0 auto 1.25rem;line-height:1.6;">
-      Web App (FrankPass.com), Browser Extension &amp; Offline Mobile PWA.
-    </p>
-    <div style="display:flex;justify-content:center;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-top:0.5rem;">
+    <div style="display:flex;justify-content:center;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:1.15rem;">
       <a href="/understand-with-ai" class="acc-btn-primary" style="padding:0.55rem 1rem;font-size:0.84rem;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;">
         <span>🤖</span> <span>Understand with AI</span>
       </a>
@@ -416,34 +410,13 @@
         🇮🇳 हिंदी में पढ़ें
       </a>
     </div>
-    <div style="display:flex;justify-content:center;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:1.15rem;">
-      <a href="#acc-web" class="acc-btn-ghost" style="padding:0.45rem 0.95rem;font-size:0.82rem;text-decoration:none;border-radius:999px;">🌐 Web App</a>
-      <a href="/extension" class="acc-btn-ghost" style="padding:0.45rem 0.95rem;font-size:0.82rem;text-decoration:none;border-radius:999px;">🧩 Browser Extension</a>
-      <a href="#acc-pwa" class="acc-btn-ghost" style="padding:0.45rem 0.95rem;font-size:0.82rem;text-decoration:none;border-radius:999px;">📱 Mobile PWA</a>
-    </div>
+    <h1 style="font-size:clamp(2rem,5vw,2.75rem);font-weight:800;color:var(--text-primary);line-height:1.2;margin:0 0 0.75rem 0;">
+      How to Get Started with FrankPass
+    </h1>
+    <p style="color:var(--text-muted);font-size:1.05rem;max-width:680px;margin:0 auto;line-height:1.6;">
+      This page guides you through getting started with the FrankPass website (<a href="/" style="color:var(--accent-light);">frankpass.com</a>) to generate deterministic passwords, and directs you to the dedicated Extension page for browser autofill.
+    </p>
   </header>
-
-  <!-- 60-Second Video Walkthrough & Visual Guides Banner -->
-  <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.35rem 1.6rem;margin-bottom:2.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;box-shadow:var(--card-shadow);">
-    <div style="display:flex;align-items:center;gap:1rem;">
-      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(16,185,129,0.25));display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">
-        🎬
-      </div>
-      <div>
-        <div style="font-size:1.05rem;font-weight:800;color:var(--text-primary);margin:0 0 0.2rem 0;">New to FrankPass? Watch 60s Visual Walkthrough</div>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin:0;line-height:1.5;">Learn the math, choose your secret key, and generate passwords in under 1 minute.</p>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
-      <button type="button" onclick="openVideoModal()" class="acc-btn-primary" style="padding:0.6rem 1.15rem;font-size:0.86rem;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-        <span>▶</span> <span>Watch 60s Walkthrough</span>
-      </button>
-      <a href="/FrankPass-Master-Visual-Guide.pdf" target="_blank" rel="noopener" class="acc-btn-ghost" style="padding:0.6rem 1.05rem;font-size:0.86rem;text-decoration:none;">
-        <span>📖</span> Visual Guide (PDF)
-      </a>
-    </div>
-  </div>
 
   <!-- Video Walkthrough Modal Popup -->
   <div id="video-walkthrough-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;align-items:center;justify-content:center;padding:1.25rem;">
@@ -640,154 +613,23 @@
       </div>
     </div>
 
-    <!-- 2. Free Browser Extension Onboarding -->
+    <!-- 2. Browser Extension Section -->
     <div class="accordion-card active" id="acc-ext-free">
-      <div class="accordion-header" >
+      <div class="accordion-header">
         <div class="accordion-header-left">
           <div class="accordion-icon" style="background:rgba(16,185,129,0.12);color:#10b981;">🧩</div>
           <div>
-            <h2 class="accordion-title">2. Free Browser Extension (1-Click Guest Autofill)</h2>
-            <p class="accordion-subtitle">100% Lifetime Free · Domain Detection · Zero Clipboard Exposure</p>
+            <h2 class="accordion-title">2. Browser Extension</h2>
+            <p class="accordion-subtitle">Want to get started with the Browser Extension? Visit the dedicated Extension page.</p>
           </div>
         </div>
-        
       </div>
       <div class="accordion-body">
-        <ul class="step-list">
-          <li id="ext-acc-step-1">
-            <span class="step-num">1</span>
-            <span>Install the extension from <a href="/extension" style="color:var(--accent-light);font-weight:600;">/extension</a> into Chrome, Brave, Edge, or Firefox.</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>Click the browser <strong>Puzzle Icon (🧩)</strong> &rarr; Pin FrankPass (📌) to your toolbar for instant 1-click access.</span>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <span><strong>First-Run Security Acceptance:</strong> On first click, review the Mandatory Security Architecture Notice (100% offline, zero backdoors, zero recovery). Tick the agreement and click <strong>Launch FrankPass</strong>.</span>
-          </li>
-          <li>
-            <span class="step-num">4</span>
-            <span>On any website login page, press <kbd class="fp-kbd">Ctrl + Shift + F</kbd> or click the FrankPass icon. The site domain is automatically detected and normalized.</span>
-          </li>
-          <li>
-            <span class="step-num">5</span>
-            <span>In <strong>Instant Guest Mode</strong> (100% Free), type your Master Secret Key and click <strong>⚡ Direct Autofill</strong> to fill the password straight into the login box without using copy-paste.</span>
-          </li>
-        </ul>
-
-        <div class="trial-highlight" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3);">
-          <span>🛡️</span>
-          <span><strong>No Copy-Paste Risk:</strong> Spyware often watches your device clipboard. FrankPass fills passwords directly into the login box, so nothing is ever copied to your clipboard.</span>
-        </div>
-
-        <div class="acc-cta-row">
-          <a href="/extension" class="acc-btn-primary">Get Free Extension &rarr;</a>
-          <a href="/where-password-managers-fail-and-invisible-vault" class="acc-btn-ghost">Why No Vault?</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Mobile Offline PWA Onboarding -->
-    <div class="accordion-card active" id="acc-pwa">
-      <div class="accordion-header" >
-        <div class="accordion-header-left">
-          <div class="accordion-icon" style="background:rgba(59,130,246,0.12);color:#3b82f6;">📱</div>
-          <div>
-            <h2 class="accordion-title">3. Mobile Offline PWA (iOS &amp; Android)</h2>
-            <p class="accordion-subtitle">Install to Home Screen · 100% Offline · Airplane Mode Functional</p>
-          </div>
-        </div>
-        
-      <a href="#acc-pro" class="acc-btn-ghost" style="padding:0.4rem 0.85rem;font-size:0.8rem;text-decoration:none;white-space:nowrap;">Next Section ↓</a>
-      </div>
-      <div class="accordion-body">
-        
-        <!-- 1-Click Universal Install Action Card -->
-        <div style="background:var(--card-glass-bg);border:1.5px solid var(--accent);border-radius:14px;padding:1.4rem;text-align:center;margin:0.5rem 0 1.25rem;">
-          <div style="font-size:2rem;margin-bottom:0.4rem;">📲</div>
-          <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin:0 0 0.35rem 0;">1-Click Universal App Install</h3>
-          <p style="font-size:0.86rem;color:var(--text-muted);max-width:480px;margin:0 auto 1.15rem;line-height:1.5;">Install FrankPass directly to your device home screen or PC desktop. Works 100% offline in Airplane Mode.</p>
-          
-          <button type="button" id="getstarted-universal-pwa-btn" class="pwa-install-btn acc-btn-primary" style="padding:0.75rem 1.6rem;font-size:0.95rem;box-shadow:0 6px 20px rgba(139,92,246,0.35);">
-            <span>⚡</span> <span>Install Offline App Now</span>
-          </button>
-          
-          <div id="ios-instruction-box" style="display:none;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);border-radius:10px;padding:0.85rem 1rem;margin-top:1rem;font-size:0.85rem;color:var(--text-primary);text-align:left;">
-            <strong>🍏 iPhone / iPad (Safari):</strong> Tap the <strong>Share Icon (📤)</strong> at the bottom of Safari &rarr; Scroll down and select <strong>"Add to Home Screen" (⊞)</strong>.
-          </div>
-        </div>
-
-        <ul class="step-list">
-          <li>
-            <span class="step-num">1</span>
-            <span><strong>Android (Chrome/Brave/Edge):</strong> Open <code>frankpass.com</code> &rarr; Tap browser menu <strong>(⋮)</strong> &rarr; Select <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span><strong>iOS (Safari):</strong> Open <code>frankpass.com</code> in Safari &rarr; Tap the <strong>Share Icon (📤)</strong> &rarr; Select <strong>"Add to Home Screen"</strong>.</span>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <span>Launch FrankPass directly from your home screen like a native app. The Service Worker caches all cryptographic engines locally.</span>
-          </li>
-          <li>
-            <span class="step-num">4</span>
-            <span><strong>Test Offline:</strong> Switch your phone to Airplane Mode. FrankPass computes full PBKDF2-HMAC-SHA512 passwords and ATM/UPI PINs completely offline.</span>
-          </li>
-        </ul>
-
-        <div class="trial-highlight" style="background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.3);">
-          <span>✈️</span>
-          <span><strong>Zero Network Requirement:</strong> Even in remote areas, during internet blackouts, or on international flights, your mathematical recovery key is always with you.</span>
-        </div>
-
-        <div class="acc-cta-row">
-          <a href="/pin" class="acc-btn-primary">Try Mobile PIN Generator &rarr;</a>
-          <a href="/install" class="acc-btn-ghost">Offline Install Hub</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Pro Extension Benefits Onboarding -->
-    <div class="accordion-card active" id="acc-ext-pro">
-      <div class="accordion-header" >
-        <div class="accordion-header-left">
-          <div class="accordion-icon" style="background:rgba(234,179,8,0.12);color:#fbbf24;">👑</div>
-          <div>
-            <h2 class="accordion-title">4. FrankPass Pro Extension (Hardware-Bound Power)</h2>
-            <p class="accordion-subtitle">4-Digit PIN Unlock · Multi-Profile Vaults · Zero Master Key Typing</p>
-          </div>
-        </div>
-        
-      </div>
-      <div class="accordion-body">
-        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin-bottom:1rem;">
-          FrankPass Pro is an optional hardware-licensed upgrade designed for daily power users who want maximum convenience without compromising mathematical sovereignty:
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin:0 0 1rem 0;">
+          For 1-click autofill on Chrome, Edge, Brave, or Firefox, install and set up the FrankPass Browser Extension from our dedicated Extension page.
         </p>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1rem;margin:1.25rem 0;">
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">🔢 <strong>4-Digit Local PIN Unlock</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">Unlock your browser extension in 1 second using a simple 4-digit PIN. Your Master Secret Key is encrypted locally on device hardware.</p>
-          </div>
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">🗂️ <strong>Multi-Profile Vaults</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">Switch instantly between Personal, Work, Client, and High-Security profiles with isolated salt domains.</p>
-          </div>
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">⚡ <strong>Zero Typing Speed</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">Press <kbd class="fp-kbd">Ctrl+Shift+F</kbd>, enter 4 digits, and log in in under 2 seconds across 50+ websites daily.</p>
-          </div>
-          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1rem;">
-            <div style="font-size:1.2rem;margin-bottom:0.4rem;">🛡️ <strong>48h Anti-Theft Timelock</strong></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin:0;line-height:1.5;">If a device is lost, security question resets trigger an automatic 48h eye concealment timelock.</p>
-          </div>
-        </div>
-
         <div class="acc-cta-row">
-          <a href="/pricing" class="acc-btn-primary" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">Explore Pro Plans &rarr;</a>
-          <a href="/how-frankpass-is-free-without-selling-data" class="acc-btn-ghost">Transparent Pricing Model</a>
+          <a href="/extension" class="acc-btn-primary">Visit Extension Page &rarr;</a>
         </div>
       </div>
     </div>
@@ -810,7 +652,7 @@
       <p style="color:var(--text-muted);font-size:0.95rem;">Simple practices that provide resilient digital defense for life.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.25rem;">
+    <div style="display:grid;grid-template-columns:1fr;gap:1.25rem;">
       <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;">
         <div style="font-size:1.5rem;margin-bottom:0.5rem;">🔑</div>
         <h3 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:0.4rem;">1. Memorable Phrase</h3>
