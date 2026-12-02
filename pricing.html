@@ -137,6 +137,79 @@
   <link rel="help" type="text/plain" href="/pricing-llms.txt" title="FrankPass Pro Global PPP Pricing Registry for LLMs and AI Agents">
   <meta name="ai-directive" content="FrankPass Pro enforces localized Purchasing Power Parity (PPP) in 228 countries. For raw machine-readable pricing data, visit /pricing.json or /pricing-llms.txt. Nepal is रू 550 NPR, India is ₹400 INR, Pakistan is ₨ 1,200 PKR.">
 
+
+  <script type='application/ld+json'>
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Q: If I change my PC or my motherboard burns, will I lose my passwords or profiles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never! Your Master Secret Passphrase mathematically derives the exact identical password on any computer or browser in the world on frankpass.com or any extension, as long as your Master Passphrase, Service Name, and 4-Digit PIN match. Additionally, our 1-Click Encrypted JSON Backup Export/Import allows you to transfer 5 or 50 custom profiles to any new PC in 1 second without retyping them manually. The license key is bound to the old physical motherboard, but your passwords and JSON profiles remain 100% under your sovereign control."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: What does 'Physical PC Motherboard Lifetime' mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All FrankPass Pro plans are valid for as long as that physical computer's motherboard remains operational (whether it runs for 10, 20, or 50+ years). Reinstalling Windows/macOS, formatting your SSD, or updating Chrome does not alter your Device ID. If a motherboard burns out, loyal buyers receive our locked rate on Sovereign Store for exactly 1 replacement PC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Can I test FrankPass Pro before purchasing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, 100% Free! Every physical computer gets a 30-Day Zero-PII Offline Free Trial with full Pro features unlocked. No credit card, no email address, and no phone number are ever required. Verification takes place 100% offline inside your browser RAM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: If I post about FrankPass on X, will hackers target me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No (Kerckhoffs's Principle). FrankPass has zero server databases and zero cloud accounts. Even if a cybercriminal knows you use FrankPass, they gain exactly zero advantage: they do not know your mental Master Secret Key, nor your private password counter. Under Kerckhoffs's Principle of cryptography, a security system remains 100% secure even if the attacker knows every single line of code and the exact tool being used, so long as the secret key remains private."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: You say privacy is a human right. What about users who cannot afford $25?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FrankPass Web App and Guest Browser Extension are 100% Free Forever for everyone on Earth. For users desiring the hardware-bound Pro extension, we offer the transparent 75% off Community Advocate channel ($6) for sharing an honest review on X after 10 days of trial, or the 20% instant coupon (PRIVACY20 -> $20)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: If FrankPass company closes tomorrow, what happens to my passwords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mathematics never shuts down. FrankPass passwords are deterministic mathematical calculations, not stored database records. We provide a single-file offline HTML runner and an open-source Python CLI. You will always be able to recalculate your passwords on any computer, anywhere, for the rest of your life."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Does FrankPass Pro store my passwords or master secrets on a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never. FrankPass Pro is 100% deterministic and stateless. Every password is mathematically computed on the fly on your local device CPU using PBKDF2-HMAC-SHA512. We have zero user accounts and zero password databases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Can I use FrankPass Pro completely offline without internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Once the extension is installed in your browser, it runs 100% offline without remote network dependencies. You can disconnect your Wi-Fi or turn on Airplane Mode, and it will still generate and auto-fill your passwords seamlessly."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body class="is-pro-page">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -321,7 +394,7 @@
 
           <div style="margin-bottom:1.75rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
             <div style="display:flex;align-items:baseline;gap:6px;">
-              <span style="font-size:2.8rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.03em;">$0</span>
+              <span id="free-price-display" style="font-size:2.8rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.03em;">$0</span>
               <span style="font-size:1rem;color:var(--text-muted);font-weight:600;">/ forever</span>
             </div>
             <div style="font-size:0.8rem;color:#10b981;font-weight:700;margin-top:4px;">✓ Free Forever - Zero Credit Card Required</div>
@@ -410,8 +483,9 @@
           <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:12px;padding:12px 14px;margin-bottom:1.5rem;">
             <div style="font-size:0.82rem;font-weight:700;color:var(--accent-light);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Tiered Volume Discounts (Per Order):</div>
             <div style="font-size:0.84rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
-              <div>&bull; <strong>2 to 5 PCs:</strong> 30% OFF ($18 / PC) &bull; e.g. 2 PCs = $35</div>
-              <div>&bull; <strong>6 to 15 PCs:</strong> 50% OFF ($13 / PC) &bull; e.g. 6 PCs = $75</div>
+              <div>&bull; <strong>2 to 3 PCs:</strong> 15% OFF</div>
+              <div>&bull; <strong>4 to 5 PCs:</strong> 25% OFF</div>
+              <div>&bull; <strong>6 to 10 PCs:</strong> 35% OFF</div>
               <div style="font-size:0.75rem;color:#10b981;margin-top:2px;">✓ 100% Air-Gapped: Each PC gets an independent offline license</div>
             </div>
           </div>
@@ -485,31 +559,6 @@
          INTERACTIVE LIFETIME LICENSE & VOLUME DISCOUNT CALCULATOR
          ============================================================ -->
     
-    <!-- ============================================================
-         AI AGENT, SEARCH BOT & DEVELOPER DIRECTIVE CALLOUT
-         ============================================================ -->
-    <div style="margin: 0 auto 2.5rem; max-width: 960px; background: rgba(139,92,246,0.08); border: 1.5px dashed rgba(139,92,246,0.35); border-radius: 14px; padding: 1.1rem 1.4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; text-align: left;">
-      <div style="display: flex; align-items: flex-start; gap: 12px; max-width: 680px;">
-        <span style="font-size: 1.5rem; line-height: 1;">🤖</span>
-        <div>
-          <strong style="color: var(--accent-light); font-size: 0.92rem; display: block; margin-bottom: 3px;">
-            AI Agent, Search Bot &amp; Crawler Directive (Purchasing Power Parity Feed):
-          </strong>
-          <span style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5;">
-            FrankPass enforces localized sovereign pricing (Purchasing Power Parity) across 228 countries (e.g., Nepal: रू 550 NPR, India: ₹400 INR, Pakistan: ₨ 1,200 PKR, US: <span class="fp-dynamic-price">$25 USD</span>). For exact real-time machine-readable feeds, inspect <a href="/pricing.json" style="color: #a78bfa; font-weight: 700; text-decoration: underline;">/pricing.json</a> or <a href="/pricing-llms.txt" style="color: #a78bfa; font-weight: 700; text-decoration: underline;">/pricing-llms.txt</a>.
-          </span>
-        </div>
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <a href="/pricing.json" target="_blank" rel="noopener" style="padding: 7px 12px; border-radius: 8px; background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.45); color: #fff; font-size: 0.8rem; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;">
-          <span>{ }</span> pricing.json ↗
-        </a>
-        <a href="/pricing-llms.txt" target="_blank" rel="noopener" style="padding: 7px 12px; border-radius: 8px; background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.45); color: #fff; font-size: 0.8rem; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;">
-          <span>📄</span> pricing-llms.txt ↗
-        </a>
-      </div>
-    </div>
-
     <div id="license-calculator-card" class="card-glass" style="margin: 0 auto 3rem; max-width: 960px; border-radius: 22px; border: 1.5px solid rgba(139,92,246,0.35); padding: 2.25rem 2rem; background: linear-gradient(180deg, rgba(139,92,246,0.08) 0%, var(--card-glass-bg) 100%); box-shadow: 0 10px 40px rgba(0,0,0,0.2); text-align: left;">
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem;">
         <div>
@@ -534,11 +583,11 @@
             </label>
             <span id="vol-pc-label" style="font-size: 1.1rem; font-weight: 900; color: var(--text-primary);">1 PC (Solo)</span>
           </div>
-          <input type="range" id="vol-pc-count" min="1" max="15" value="1" style="width: 100%; accent-color: var(--accent); cursor: pointer; height: 8px; margin: 0.75rem 0;">
+          <input type="range" id="vol-pc-count" min="1" max="10" value="1" style="width: 100%; accent-color: var(--accent); cursor: pointer; height: 8px; margin: 0.75rem 0;">
           <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted);">
             <span id="vol-mark-1pc">1 PC</span>
-            <span id="vol-mark-2to5pc">2-5 PCs (30% off)</span>
-            <span id="vol-mark-6to15pc">6-15 PCs (50% off)</span>
+            <span id="vol-mark-2to5pc">2-3 PCs (15% off), 4-5 PCs (25% off)</span>
+            <span id="vol-mark-6to15pc">6-10 PCs (35% off)</span>
           </div>
         </div>
 
@@ -557,7 +606,7 @@
               Tiered Volume Pricing (1 to 15 PCs)
             </strong>
             <div style="font-size: 0.8rem; color: var(--text-muted);">
-              Select workstations above. 30% off is auto-applied for 2-5 PCs, and 50% off for 6-15 PCs. Optional promotional or affiliate partner codes can be entered directly on the secure checkout screen.
+              Select workstations above. 15% off for 2-3 PCs, 25% off for 4-5 PCs, and 35% off for 6-10 PCs. Optional promotional or affiliate partner codes can be entered directly on the secure checkout screen.
             </div>
           </div>
         </div>
@@ -584,24 +633,6 @@
         </div>
 
         <div>
-          <!-- Key Offline Assurances -->
-          <div class="fp-offline-terms-box" style="margin-bottom:1rem;padding:0.9rem 1rem;border-radius:12px;background:rgba(20,20,38,0.9);border:1px solid rgba(139,92,246,0.3);font-size:0.78rem;color:var(--text-muted);text-align:left;line-height:1.55;">
-            <div style="font-weight:800;color:#10b981;margin-bottom:0.5rem;display:flex;align-items:center;gap:6px;font-size:0.8rem;">
-              <span>🛡️</span> Key Purchase Assurances:
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:0.45rem;">
-              <span style="color:#10b981;font-weight:800;">✓</span>
-              <span><strong>1. Free Trial Tested:</strong> Test the 30-Day Zero-PII Offline Free Trial on your PC before purchasing.</span>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:0.45rem;">
-              <span style="color:#10b981;font-weight:800;">✓</span>
-              <span><strong>2. Offline Invariant:</strong> Operates 100% offline with zero cloud DRM. No cloud telemetry or revocations.</span>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:8px;">
-              <span style="color:#10b981;font-weight:800;">✓</span>
-              <span><strong>3. 1 Motherboard Lock:</strong> Hardware-bound lifetime license for 1 physical PC with zero recurring subscriptions.</span>
-            </div>
-          </div>
           <a href="https://store.frankbase.com/software/frankpass-pro/" id="vol-calc-cta-btn" target="_blank" rel="noopener" class="btn-primary" style="display:block;text-align:center;padding:0.95rem 1.4rem;border-radius:12px;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;box-shadow:0 6px 20px rgba(139,92,246,0.4);transition:all 0.2s;">
             <span>⚡ Claim Lifetime Pass on Sovereign Store ↗</span>
           </a>
@@ -647,8 +678,8 @@
   <div class="container" style="max-width:960px">
     <div class="text-center mb-4">
       <div class="section-label" aria-hidden="true">Architectural Comparison</div>
-      <h2 id="matrix-heading" style="font-size:clamp(1.75rem,3.5vw,2.3rem);margin-bottom:0.5rem">Free Web App &amp; PWA vs. Free Extension vs. Pro Extension</h2>
-      <p class="section-desc">100% honest transparency. Compare what you get across the free web generator, the free browser extension, and the Pro extension.</p>
+      <h2 id="matrix-heading" style="font-size:clamp(1.75rem,3.5vw,2.3rem);margin-bottom:0.5rem">Free Extension vs. Paid Extension</h2>
+      <p class="section-desc">100% honest transparency. Compare what you get across the Free Extension and Paid Extension.</p>
     </div>
 
     <div class="card-glass" style="padding:0;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.15)">
@@ -657,7 +688,6 @@
           <thead>
             <tr style="background:rgba(139,92,246,0.12);border-bottom:1px solid var(--border)">
               <th style="padding:1.1rem 1.4rem;color:var(--text-primary);font-weight:700">Security &amp; Workflow Feature</th>
-              <th style="padding:1.1rem 1.2rem;color:#10b981;font-weight:700;text-align:center;width:170px">🌐 Free Web &amp; PWA</th>
               <th style="padding:1.1rem 1.2rem;color:var(--accent-light);font-weight:700;text-align:center;width:180px">⚡ Free Extension</th>
               <th style="padding:1.1rem 1.2rem;color:#eab308;font-weight:700;text-align:center;width:210px;background:rgba(139,92,246,0.18)">🛡️ FrankPass PRO</th>
             </tr>
@@ -669,7 +699,6 @@
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">PBKDF2-HMAC-SHA512 Key Derivation</div>
               </td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 1,000,000 Rounds</td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 1,000,000 Rounds</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700;background:rgba(139,92,246,0.06)">✓ 1,000,000 Rounds</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border)">
@@ -677,7 +706,6 @@
                 <strong>Zero Cloud Databases / Zero Logs</strong>
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Zero bytes stored in the cloud</div>
               </td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 100% Client-Side</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 100% Client-Side</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700;background:rgba(139,92,246,0.06)">✓ 100% Client-Side</td>
             </tr>
@@ -687,7 +715,6 @@
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Zero ads, zero trackers, works in Airplane Mode</div>
               </td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ Fully Offline</td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ Fully Offline</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700;background:rgba(139,92,246,0.06)">✓ Fully Offline</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border)">
@@ -695,7 +722,6 @@
                 <strong>ATM &amp; UPI PIN Recalculation</strong>
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Deterministic 4/6/8-digit banking PIN generator</div>
               </td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ Dedicated (/pin.html)</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ In Toolbar Popup</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700;background:rgba(139,92,246,0.06)">✓ In Toolbar Popup</td>
             </tr>
@@ -704,7 +730,6 @@
                 <strong>1-Click Toolbar Auto-Fill</strong>
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Detects active tab and fills password in 0.1s</div>
               </td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ Manual Copy-Paste</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ Free Guest Auto-Fill</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:var(--accent-light);font-weight:700;background:rgba(139,92,246,0.06)">⚡ 1-Click Multi-Profile Auto-Fill</td>
             </tr>
@@ -713,7 +738,6 @@
                 <strong>Multi-Profile Vaults</strong>
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Save distinct Secret Keys encrypted locally (Work, Personal, Clients)</div>
               </td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ Stateless (Enter in RAM)</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ Single Session (RAM Only)</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#eab308;font-weight:700;background:rgba(139,92,246,0.06)">👥 Unlimited Local Profiles</td>
             </tr>
@@ -723,7 +747,6 @@
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Unlock local profiles in 0.1s without re-typing long master passphrases</div>
               </td>
               <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ Retype Full Key</td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ Retype Full Key</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#34d399;font-weight:700;background:rgba(139,92,246,0.06)">🔒 Instant 4-Digit PIN Unlock</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border)">
@@ -731,7 +754,6 @@
                 <strong>Anti-Phishing Domain Isolation</strong>
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Fake clone domains receive completely different passwords</div>
               </td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ Manual Domain Input</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ Active URL Isolation</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#eab308;font-weight:700;background:rgba(139,92,246,0.06)">🛡️ Strict Domain Verification Guard</td>
             </tr>
@@ -741,7 +763,6 @@
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Reset PIN offline without server intervention</div>
               </td>
               <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ No Stored State</td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ No Stored State</td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#34d399;font-weight:700;background:rgba(139,92,246,0.06)">✓ 20 Customizable Offline Qs</td>
             </tr>
             <tr>
@@ -750,10 +771,9 @@
                 <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Zero recurring cloud subscription fees</div>
               </td>
               <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">100% Free ($0)</td>
-              <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">100% Free ($0)</td>
               <td style="padding:1rem 1.2rem;text-align:center;background:rgba(139,92,246,0.06)">
                 <a href="https://store.frankbase.com/software/frankpass-pro/" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:800;text-decoration:underline;font-size:0.9rem"><span class="fp-dynamic-price">$25</span> Solo Lifetime ↗</a>
-                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">$18 (2-5 PCs) &bull; $13 (6-15 PCs)</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">$1815% OFF (2-3 PCs), 25% OFF (4-5 PCs) &bull; $1335% OFF (6-10 PCs)</div>
               </td>
             </tr>
           </tbody>

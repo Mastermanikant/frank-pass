@@ -3942,7 +3942,11 @@
 
     const formatNum = (num) => Number.isInteger(num) ? String(num) : num.toFixed(2);
 
-    // 1. Update Solo Lifetime Pass Price Tag
+    // 1. Update Solo Lifetime Pass Price Tag & Free Forever Price Tag
+    const freePriceEl = document.getElementById('free-price-display');
+    if (freePriceEl) {
+      freePriceEl.textContent = symbol + '0';
+    }
     const soloPriceEl = document.getElementById('solo-price-display');
     const soloHeaderPriceEl = document.getElementById('solo-card-header-price');
     const soloCurrencyEl = document.getElementById('solo-price-currency');
