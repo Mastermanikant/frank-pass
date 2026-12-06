@@ -370,7 +370,7 @@
 
     const isUnderstandPage = path.includes('understand-with-ai');
     const fromSlug = path.replace(/^\/+/, '') || 'index.html';
-    const aiHref = '/understand-with-ai.html?from=' + encodeURIComponent(fromSlug) + '&lang=' + (isHindi ? 'Hindi' : 'English');
+    const aiHref = (isHindi ? '/hi/understand-with-ai.html' : '/understand-with-ai.html') + '?from=' + encodeURIComponent(fromSlug) + '&lang=' + (isHindi ? 'Hindi' : 'English');
     const aiLabel = isHindi ? '✨ AI से समझें' : '✨ Understand with AI';
     const langLabel = isHindi ? '🇬🇧 Read in English' : '🇮🇳 हिंदी में पढ़ें';
 
