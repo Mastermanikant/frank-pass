@@ -208,7 +208,7 @@ function getSourcePageSlug() {
   try {
     const params = new URLSearchParams(window.location.search);
     const from = (params.get('from') || '').trim().replace(/^\/+/, '');
-    if (from && /^[a-z0-9-]+(?:\.html)?$/i.test(from)) return from;
+    if (from && (/^hi\/?$/i.test(from) || /^(?:hi\/)?[a-z0-9-]+(?:\.html)?$/i.test(from))) return from;
     if (document.referrer) {
       const refUrl = new URL(document.referrer);
       if (refUrl.hostname.endsWith('frankpass.com')) {
@@ -327,6 +327,16 @@ function autoDetectGuideLang() {
   const el = document.getElementById('ai-guide-lang');
   const preview = document.getElementById('ai-guide-prompt-preview');
   if (el && preview) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').trim();
+      const fromSlug = getSourcePageSlug();
+      if (qLang && /^[a-zA-Z0-9\s()-]{2,32}$/.test(qLang)) {
+        el.value = qLang;
+      } else if (fromSlug === 'hi' || fromSlug.startsWith('hi/')) {
+        el.value = 'Hindi';
+      }
+    } catch (e) {}
     preview.textContent = getGuidePrompt(el.value);
     el.addEventListener('input', () => {
       preview.textContent = getGuidePrompt(el.value);
