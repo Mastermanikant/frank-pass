@@ -53,9 +53,10 @@
  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context">
  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Context">
  
- <!-- Multilingual SEO Hreflang Alternates -->
- <link rel="alternate" hreflang="en" href="https://frankpass.com/">
- <link rel="alternate" hreflang="x-default" href="https://frankpass.com/">
+  <!-- Multilingual SEO Hreflang Alternates -->
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/">
 
   <!-- Schema.org: Unified Graph (SoftwareApplication, WebSite Sitelinks, Navigation & FAQPage) -->  <script type="application/ld+json">
   {
@@ -524,7 +525,7 @@
        <span>100% Offline</span>
        <span style="font-size:0.72rem;opacity:0.85;margin-left:1px;font-weight:700;" aria-hidden="true">&#9432;</span>
      </button>
-     <a href="/profile.html" id="gen-settings-btn" class="gen-settings-pill" aria-label="Local Settings" title="Local Settings & Vault Manager">
+     <a href="/profile.html" id="gen-settings-btn" class="gen-settings-pill" aria-label="Local Settings" title="Local Settings & Secret Key Profile Manager">
        <span aria-hidden="true">⚙️</span>
        <span>Settings</span>
      </a>
@@ -875,12 +876,18 @@
 </section>
 
 
+<!-- Hindi Language Button -->
+<div style="text-align:center;margin:1.5rem auto 0;max-width:680px;padding:0 1rem;">
+  <a href="/hi/" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:0.75rem 1.5rem;border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,0.35);transition:all 0.2s ease;">
+    <span>🇮🇳</span> <span>हिंदी में पढ़ें &rarr;</span>
+  </a>
+</div>
+
 
 <!-- ============================================================
      WANT TO CONNECT WITH US (2-COLUMN OFFICIAL DESKS)
      Left: FrankPass Security Desk | Right: Master Manikant Ecosystem
      ============================================================ -->
-
 
 <!-- ============================================================
      HOW IT WORKS: THE DETERMINISTIC WORKFLOW (SHRINK / EXPAND DRAWER)
@@ -1122,7 +1129,7 @@ window.toggleWhyCloudDrawer = function() {
           <strong style="color:var(--text-primary);">FrankPass Web, Web App &amp; Extension is 100% Free Forever:</strong> Zero ads, zero accounts needed, zero personal information collected. Instant deterministic password calculation locally on any device with zero server storage.
         </p>
         <p style="margin:0 0 0.75rem;">
-          <strong style="color:var(--text-primary);">What You Get in Pro Mode:</strong> Instant 4-Digit Quick PIN unlock, Multi-Profile Vaults (Work, Personal, Client), and anti-phishing protection across all browsers on that PC. Single motherboard lifetime lock with zero recurring subscription fees.
+          <strong style="color:var(--text-primary);">What You Get in Pro Mode:</strong> Instant 4-Digit Quick PIN unlock, Optional Local Encrypted Secret Key Profiles (Work, Personal, Client; never stores passwords), and anti-phishing protection across all browsers on that PC. Single motherboard lifetime lock with zero recurring subscription fees.
         </p>
       </div>
       <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:0.85rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -1150,6 +1157,9 @@ window.toggleWhyCloudDrawer = function() {
         <button id="btn-cta-pwa-install" type="button" class="btn-primary" style="padding:0.85rem 1.25rem;font-size:0.92rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;cursor:pointer;background:#6d28d9;color:#ffffff;box-shadow:0 4px 14px rgba(109,40,217,0.35);">
           <span>&#128241;</span> <span>Install Application</span>
         </button>
+        <div style="text-align:center;margin-top:-0.25rem;margin-bottom:0.25rem;">
+          <a href="/install.html" style="font-size:0.78rem;color:var(--text-muted);text-decoration:none;opacity:0.9;">If direct install doesn't work, <span style="color:var(--accent-light);text-decoration:underline;font-weight:600;">visit Installation Page &rarr;</span></a>
+        </div>
 
         <!-- Action 2: Smart Browser Extension Installer -->
         <button id="btn-install-extension-smart" type="button" class="btn-ghost" style="padding:0.85rem 1.25rem;font-size:0.92rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;cursor:pointer;border-color:var(--accent);color:var(--text-primary);background:rgba(139,92,246,0.08);">
@@ -1210,7 +1220,7 @@ window.toggleWhyCloudDrawer = function() {
         <a href="/whitepaper.html">Cryptographic Whitepaper</a> | 
         <a href="/faq.html">Security FAQ</a> | 
         <a href="/library.html">Master Library</a> | 
-        <a href="/library-hindi.html">हिन्दी लाइब्रेरी</a> | 
+        <a href="/hi/library.html">हिन्दी लाइब्रेरी</a> | 
         <a href="/about-us.html">About FrankPass</a> | 
         <a href="/legal.html">Privacy &amp; Security</a>
       </p>
@@ -1522,7 +1532,7 @@ window.toggleWhyCloudDrawer = function() {
         <li><strong>Founder's Muscle Memory Advice:</strong> For the first few weeks or months, <em>do not save your Master Secret Key</em>. Type it manually each time so the sequence enters your <strong>subconscious muscle memory</strong> and you never forget it. Always write down your Secret Key in a secure, physical offline diary.</li>
         <li><strong>Save Email Toggle:</strong> When switched ON, saves your email locally in this browser so you do not have to re-type it. It stays on this device only.</li>
         <li><strong>PIN &amp; Fingerprint Lock (Invisible Vault):</strong> Once your key is memorized, you can encrypt it locally on your personal device with a 4-digit PIN or fingerprint for instant 1-tap generation.</li>
-        <li><strong>Offline Profile Manager:</strong> View all your saved emails, manage your local PIN vault, or export encrypted offline JSON backups anytime. <a href="/profile.html" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">Open Profile Manager &rarr;</a></li>
+        <li><strong>Offline Profile Manager:</strong> View all your saved emails, manage your local PIN-protected Secret Key, or export encrypted offline JSON backups anytime. <a href="/profile.html" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">Open Profile Manager &rarr;</a></li>
       </ul>
     </div>
 
@@ -1554,7 +1564,7 @@ window.toggleWhyCloudDrawer = function() {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(99,102,241,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(99,102,241,0.25);flex-wrap:wrap;">
         <span style="font-size:0.8rem;color:var(--text-primary);font-weight:600;">&#127760; Prefer reading in your language?</span>
         <div style="display:flex;gap:10px;align-items:center;">
-          <a href="/get-started-hindi.html" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;">हिंदी में समझें &rarr;</a>
+          <a href="/hi/get-started.html" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;">हिंदी में समझें &rarr;</a>
           <span style="color:var(--border);">|</span>
           <a href="#ask-ai-section" id="modal-to-lang-tutor-link" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;cursor:pointer;">Type Your Language &darr;</a>
         </div>
@@ -1643,7 +1653,7 @@ window.toggleWhyCloudDrawer = function() {
     <!-- Fallback Clear Vault Warning -->
     <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:0.75rem">
       <p style="font-size:0.75rem;color:var(--text-muted);line-height:1.45;margin-bottom:0.65rem">
-        If you cannot verify your biometric or PIN, you can reset and clear the local vault from this device.
+        If you cannot verify your biometric or PIN, you can reset and clear the local Secret Key storage from this device.
       </p>
       <button type="button" id="btn-clear-vault-confirm" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;font-size:0.8rem;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;width:100%">
         🗑️ Clear Vault &amp; Remove Key from Device

@@ -55,8 +55,8 @@ html {
   --radius-lg:     16px;
   --radius-xl:     24px;
   --transition:    0.2s ease;
-  --font-body:     'Inter', sans-serif;
-  --font-heading:  'Outfit', sans-serif;
+  --font-body:     'Inter', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  --font-heading:  'Outfit', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
   --header-h:      68px;
   --mobile-nav-h:  64px;
 }
@@ -337,6 +337,7 @@ pre code {
   align-items: center;
   min-width: 44px;
   min-height: 44px;
+  flex-shrink: 0;
   gap: 5px;
   background: none;
   border: none;
@@ -352,10 +353,11 @@ pre code {
 }
 .hamburger span, .hamburger-btn span, #hamburger span {
   display: block;
-  width: 22px;
-  height: 2px;
+  width: 24px;
+  height: 2.5px;
+  flex-shrink: 0;
   background: var(--text-primary);
-  border-radius: 2px;
+  border-radius: 3px;
   transition: transform 0.3s ease, opacity 0.3s ease;
   transform-origin: center;
 }
@@ -2659,17 +2661,33 @@ a:focus-visible {
   font-size: 0.78rem;
 }
 @media (max-width: 640px) {
+  .custom-modal-overlay {
+    padding: 0.75rem !important;
+  }
+  .custom-modal-card {
+    width: calc(100vw - 24px) !important;
+    max-width: 100% !important;
+    padding: 1.35rem !important;
+    margin: 0 auto !important;
+  }
+  .secret-info-popover,
   .version-popover {
+    position: fixed !important;
+    top: 50% !important;
+    bottom: auto !important;
     left: 50% !important;
     right: auto !important;
-    transform: translateX(-50%) translateY(6px) !important;
-    width: min(280px, calc(100vw - 32px)) !important;
-    max-width: calc(100vw - 32px) !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 380px !important;
     box-sizing: border-box !important;
+    z-index: 9999 !important;
   }
   .footer-version-badge-wrap:hover .version-popover,
-  .footer-version-badge-wrap.open .version-popover {
-    transform: translateX(-50%) translateY(0) !important;
+  .footer-version-badge-wrap.open .version-popover,
+  .secret-info-wrap:hover .secret-info-popover,
+  .secret-info-wrap.open .secret-info-popover {
+    transform: translate(-50%, -50%) !important;
   }
 }
 
@@ -4832,3 +4850,16 @@ pre, code {
 
 /* ── MOBILE BOTTOM DOCK CLEARANCE SPACER ── */
 .mobile-bottom-dock-spacer { display: none !important; }
+
+/* Seamless Footer Borders & Light Mode Autocomplete Fix */
+.footer-nav-columns .footer-col,
+.footer-col {
+  border-color: transparent !important;
+}
+[data-theme="light"] .autocomplete-items,
+[data-theme="light"] .platform-dropdown,
+[data-theme="light"] [role="listbox"] {
+  background: var(--bg-secondary, #ffffff) !important;
+  color: var(--text-primary, #0f172a) !important;
+  border-color: var(--border, rgba(139, 92, 246, 0.25)) !important;
+}

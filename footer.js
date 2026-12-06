@@ -17,7 +17,7 @@
     const soc   = cfg.SOCIAL || {};
     const year  = new Date().getFullYear();
     const ver = cfg.SITE_VERSION || '5.0.1';
-    const isHindi = document.documentElement.lang === 'hi' || window.location.pathname.includes('hindi');
+    const isHindi = document.documentElement.lang === 'hi' || window.location.pathname.startsWith('/hi/') || window.location.pathname.includes('hindi');
 
     /* ── SVG icons ── */
     const ico = {
@@ -96,19 +96,19 @@
           </button>
           <div class="footer-col-links-wrap">
           
-          <a href="/" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/' : '/'}" class="footer-nav-link">
             <span>${isHindi ? 'पासवर्ड जनरेटर' : 'Password generator'}</span>
           </a>
-          <a href="${isHindi ? '/pin-hindi.html' : '/pin.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/pin.html' : '/pin.html'}" class="footer-nav-link">
             <span>${isHindi ? 'पिन जनरेटर' : 'PIN generator'}</span>
           </a>
           <a href="/random-password-generator.html" class="footer-nav-link">
             <span>${isHindi ? 'रैंडम पासवर्ड' : 'Random password'}</span>
           </a>
-          <a href="${isHindi ? '/comparison-between-frankpass-all-generators-deterministic-random-pin-hindi.html' : '/comparison-between-frankpass-all-generators-deterministic-random-pin.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults.html' : '/comparison-between-frankpass-all-generators-deterministic-random-pin.html'}" class="footer-nav-link">
             <span>${isHindi ? 'सभी टूल्स की तुलना' : 'Compare all tools'}</span>
           </a>
-          <a href="${isHindi ? '/pricing-hindi.html' : '/pricing.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/pricing.html' : '/pricing.html'}" class="footer-nav-link">
             <span>${isHindi ? 'प्रो और प्राइसिंग' : 'Pro &amp; pricing'}</span>
           </a>
           </div>
@@ -122,19 +122,19 @@
           </button>
           <div class="footer-col-links-wrap">
           
-          <a href="${isHindi ? '/frankpass-vs-cloud-password-vaults-hindi.html' : '/frankpass-vs-cloud-password-vaults.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults.html' : '/frankpass-vs-cloud-password-vaults.html'}" class="footer-nav-link">
             <span>${isHindi ? 'यह कैसे काम करता है' : 'How it works'}</span>
           </a>
-          <a href="${isHindi ? '/secret-key-guide-hindi' : '/secret-key-guide'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/secret-key-guide' : '/secret-key-guide'}" class="footer-nav-link">
             <span>${isHindi ? 'सीक्रेट की गाइड' : 'Secret Key Guide'}</span>
           </a>
-          <a href="${isHindi ? '/whitepaper-hindi.html' : '/whitepaper.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/whitepaper.html' : '/whitepaper.html'}" class="footer-nav-link">
             <span>${isHindi ? 'टेक्निकल व्हाइटपेपर' : 'Technical whitepaper'}</span>
           </a>
-          <a href="${isHindi ? '/faq-hindi.html' : '/faq.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/faq.html' : '/faq.html'}" class="footer-nav-link">
             <span>${isHindi ? 'सुरक्षा FAQ' : 'Security limits &amp; FAQ'}</span>
           </a>
-          <a href="${isHindi ? '/where-password-managers-fail-and-invisible-vault-hindi.html' : '/where-password-managers-fail-and-invisible-vault.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/where-password-managers-fail-and-invisible-vault.html' : '/where-password-managers-fail-and-invisible-vault.html'}" class="footer-nav-link">
             <span>${isHindi ? 'इनविजिबल वॉल्ट डिफेंस' : 'Invisible Vault Defense'}</span>
           </a>
           </div>
@@ -148,19 +148,19 @@
           </button>
           <div class="footer-col-links-wrap">
           
-          <a href="${isHindi ? '/extension-hindi.html' : '/extension.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/extension.html' : '/extension.html'}" class="footer-nav-link">
             <span>${isHindi ? 'ब्राउज़र एक्सटेंशन' : 'Browser extension'}</span>
           </a>
-          <a href="${isHindi ? '/install-hindi.html' : '/install.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/install.html' : '/install.html'}" class="footer-nav-link">
             <span>${isHindi ? 'ऑफलाइन PWA ऐप' : 'Install the PWA'}</span>
           </a>
-          <a href="${isHindi ? '/install-hindi.html#android' : '/install.html#android'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/install.html#android' : '/install.html#android'}" class="footer-nav-link">
             <span>${isHindi ? 'एंड्रॉइड ऐप' : 'Android App'}</span>
           </a>
           <a href="https://store.frankbase.com" target="_blank" rel="noopener" class="footer-nav-link" style="color:var(--accent-light)!important;font-weight:700;">
             <span>${isHindi ? 'स्टोर' : 'Store'} ↗</span>
           </a>
-          <a href="${isHindi ? '/library-hindi.html' : '/library.html'}" class="footer-nav-link" style="color:var(--accent-light)!important;font-weight:700;">
+          <a href="${isHindi ? '/hi/library.html' : '/library.html'}" class="footer-nav-link" style="color:var(--accent-light)!important;font-weight:700;">
             <span>${isHindi ? 'मास्टर रिसोर्स लाइब्रेरी' : 'Master Resource Library'}</span>
           </a>
           </div>
@@ -273,7 +273,7 @@
       <div class="footer-legal-links">
         <a href="/legal.html">${isHindi ? 'लीगल' : 'Legal'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="${isHindi ? '/library-hindi.html' : '/library.html'}">${isHindi ? 'लाइब्रेरी' : 'Library'}</a>
+        <a href="${isHindi ? '/hi/library.html' : '/library.html'}">${isHindi ? 'लाइब्रेरी' : 'Library'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
         <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">${isHindi ? 'फीडबैक' : 'Feedback'}</a>
       </div>
@@ -287,7 +287,78 @@
     `;
 
     setupHeaderNav();
+    setupTopActionBar();
     syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
+  }
+
+  function setupTopActionBar() {
+    const path = window.location.pathname || '/';
+    if (path === '/' || path === '/index.html' || path === '/hi/' || path === '/hi/index.html' || path.endsWith('/404.html') || path === '/404') {
+      return;
+    }
+    if (document.getElementById('fp-top-action-bar')) return;
+
+    const isHindi = document.documentElement.lang === 'hi' || path.startsWith('/hi/');
+
+    // Hide any legacy standalone top language button in hero to prevent duplicates
+    document.querySelectorAll('a.btn-ghost').forEach(function(a) {
+      const txt = (a.textContent || '').trim();
+      if ((txt.includes('हिंदी में पढ़ें') || txt.includes('Read in English')) && a.parentElement && a.parentElement.style && a.parentElement.style.justifyContent === 'flex-end') {
+        a.parentElement.style.display = 'none';
+      }
+    });
+
+    // Resolve paired alternate language URL from hreflang link tag
+    const targetLang = isHindi ? 'en' : 'hi';
+    const altLink = document.querySelector('link[rel="alternate"][hreflang="' + targetLang + '"]');
+    let langHref = isHindi ? '/' : '/hi/';
+    if (altLink && altLink.getAttribute('href')) {
+      try {
+        const u = new URL(altLink.getAttribute('href'), window.location.origin);
+        langHref = u.pathname + u.search + u.hash;
+      } catch (e) {}
+    }
+
+    const aiTarget = document.getElementById('ai-prompt-bar');
+    const aiHref = aiTarget ? '#ai-prompt-bar' : '/understand-with-ai.html';
+    const aiLabel = isHindi ? '✨ AI से समझें' : '✨ Understand with AI';
+    const langLabel = isHindi ? '🇬🇧 Read in English' : '🇮🇳 हिंदी में पढ़ें';
+
+    const bar = document.createElement('div');
+    bar.id = 'fp-top-action-bar';
+    bar.setAttribute('data-nosnippet', '');
+    bar.style.cssText = 'max-width:1160px;margin:0.85rem auto 0;padding:0 1.25rem;display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;';
+
+    const btnStyle = 'display:inline-flex;align-items:center;gap:0.35rem;padding:0.38rem 0.78rem;font-size:0.8rem;font-weight:600;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;';
+
+    const aiBtn = document.createElement('a');
+    aiBtn.href = aiHref;
+    aiBtn.className = 'btn-ghost';
+    aiBtn.style.cssText = btnStyle + 'border-color:rgba(139,92,246,0.4);color:var(--accent-light);';
+    aiBtn.textContent = aiLabel;
+    if (aiTarget) {
+      aiBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        aiTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    const langBtn = document.createElement('a');
+    langBtn.href = langHref;
+    langBtn.className = 'btn-ghost';
+    langBtn.style.cssText = btnStyle;
+    langBtn.textContent = langLabel;
+
+    bar.appendChild(aiBtn);
+    bar.appendChild(langBtn);
+
+    const header = document.querySelector('header.site-header, header');
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(bar, header.nextSibling);
+    } else {
+      const main = document.querySelector('main, section');
+      if (main && main.parentNode) main.parentNode.insertBefore(bar, main);
+    }
   }
 
   window.toggleFooterTab = function(id) {
@@ -508,7 +579,7 @@
     const isLight = theme === 'light';
     document.querySelectorAll('.theme-toggle-btn, #theme-toggle, #theme-toggle-mobile').forEach(function(btn) {
       if (btn.classList.contains('mobile-theme-toggle-btn') || btn.id === 'theme-toggle-mobile') {
-        const isHindi = document.documentElement.lang === 'hi' || window.location.pathname.includes('hindi');
+        const isHindi = document.documentElement.lang === 'hi' || window.location.pathname.startsWith('/hi/') || window.location.pathname.includes('hindi');
         btn.innerHTML = (isLight ? moonIco : sunIco) + ' <span>' + (isLight ? (isHindi ? 'डार्क मोड' : 'Switch to Dark Mode') : (isHindi ? 'डे (लाइट) मोड' : 'Switch to Light Mode')) + '</span>';
       } else {
         btn.innerHTML = isLight ? moonIco : sunIco;

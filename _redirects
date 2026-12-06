@@ -39,8 +39,6 @@
 /pro-hindi /pricing-hindi 301
 /products.html /pricing 301
 /products /pricing 301
-/sponsors.html /about-us 301
-/sponsors /about-us 301
 /comparison-between-frankpass-all-generators-deterministic-random-pin.html /library 301
 /comparison-between-frankpass-all-generators-deterministic-random-pin-hindi.html /library-hindi 301
 /comparison-between-frankpass-all-generators-deterministic-random-pin /library 301
@@ -70,3 +68,44 @@
 /x https://x.com/frankpasshq 301
 /youtube https://youtube.com/@frankpasshq 301
 /whatsapp https://whatsapp.com/channel/0029VbAmRaDDeON1M7sWY532 301
+
+# ==============================================================================
+# 3. HINDI URL ARCHITECTURE MIGRATION (17 pages + index)
+# Old format: /<slug>-hindi(.html) -> New format: /hi/<slug>
+# ==============================================================================
+/pin-hindi /hi/pin 301
+/pin-hindi.html /hi/pin 301
+/frankpass-vs-cloud-password-vaults-hindi /hi/frankpass-vs-cloud-password-vaults 301
+/frankpass-vs-cloud-password-vaults-hindi.html /hi/frankpass-vs-cloud-password-vaults 301
+/where-password-managers-fail-and-invisible-vault-hindi /hi/where-password-managers-fail-and-invisible-vault 301
+/where-password-managers-fail-and-invisible-vault-hindi.html /hi/where-password-managers-fail-and-invisible-vault 301
+/what-makes-a-password-strong-and-passphrase-guide-hindi /hi/what-makes-a-password-strong-and-passphrase-guide 301
+/what-makes-a-password-strong-and-passphrase-guide-hindi.html /hi/what-makes-a-password-strong-and-passphrase-guide 301
+/secret-key-guide-hindi /hi/secret-key-guide 301
+/secret-key-guide-hindi.html /hi/secret-key-guide 301
+/how-frankpass-is-free-without-selling-data-hindi /hi/how-frankpass-is-free-without-selling-data 301
+/how-frankpass-is-free-without-selling-data-hindi.html /hi/how-frankpass-is-free-without-selling-data 301
+/whitepaper-hindi /hi/whitepaper 301
+/whitepaper-hindi.html /hi/whitepaper 301
+/pricing-hindi /hi/pricing 301
+/pricing-hindi.html /hi/pricing 301
+/extension-hindi /hi/extension 301
+/extension-hindi.html /hi/extension 301
+/install-hindi /hi/install 301
+/install-hindi.html /hi/install 301
+/library-hindi /hi/library 301
+/library-hindi.html /hi/library 301
+/about-us-hindi /hi/about-us 301
+/about-us-hindi.html /hi/about-us 301
+/faq-hindi /hi/faq 301
+/faq-hindi.html /hi/faq 301
+/get-started-hindi /hi/get-started 301
+/get-started-hindi.html /hi/get-started 301
+/docs-hindi /hi/docs 301
+/docs-hindi.html /hi/docs 301
+/profile-hindi /hi/profile 301
+/profile-hindi.html /hi/profile 301
+/founder-mastermanikant-hindi /hi/founder-mastermanikant 301
+/founder-mastermanikant-hindi.html /hi/founder-mastermanikant 301
+/index-hindi /hi/ 301
+/index-hindi.html /hi/ 301
