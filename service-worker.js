@@ -1,5 +1,5 @@
-// FrankPass Service Worker v5.3.8 (Hyphen Phishing Protection, Redirect-Safe Navigate & /hi/ Cache)
-const CACHE_NAME = 'frankpass-v5.3.8';
+// FrankPass Service Worker v5.3.9 (Hyphen Phishing Protection, Redirect-Safe Navigate & /hi/ Cache)
+const CACHE_NAME = 'frankpass-v5.3.9';
 const CACHED_URLS = [
     '/',
     '/index.html',

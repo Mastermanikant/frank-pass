@@ -109,3 +109,13 @@
 /founder-mastermanikant-hindi.html /hi/founder-mastermanikant 301
 /index-hindi /hi/ 301
 /index-hindi.html /hi/ 301
+
+# Fallback redirects for English-only pages accessed under /hi/
+/hi/random-password-generator /random-password-generator 301
+/hi/random-password-generator.html /random-password-generator 301
+/hi/sponsors /sponsors 301
+/hi/sponsors.html /sponsors 301
+/hi/legal /legal 301
+/hi/legal.html /legal 301
+/hi/understand-with-ai /understand-with-ai 301
+/hi/understand-with-ai.html /understand-with-ai 301
