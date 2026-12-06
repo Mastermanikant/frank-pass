@@ -288,7 +288,56 @@
 
     setupHeaderNav();
     setupTopActionBar();
+    injectFounderCard();
     syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
+  }
+
+  function injectFounderCard() {
+    const path = window.location.pathname || '/';
+    if (document.querySelector('.founder-compact-card') || path.includes('founder-mastermanikant') || path.includes('404')) {
+      return;
+    }
+    const footerEl = document.querySelector('footer.site-footer');
+    if (!footerEl || !footerEl.parentNode) return;
+
+    const isHindi = document.documentElement.lang === 'hi' || path.startsWith('/hi/');
+    const wrap = document.createElement('div');
+    wrap.className = 'founder-compact-container';
+    wrap.setAttribute('data-nosnippet', '');
+    wrap.style.margin = '2rem auto 1.5rem';
+    wrap.innerHTML = `
+      <div class="founder-compact-card">
+        <div class="founder-compact-portrait">
+          <img src="/icons/founder-master-manikant-yadav.webp?v=5.0.1" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="${isHindi ? 'मास्टर मणिकान्त यादव' : 'Master Manikant Yadav'}" width="100" height="120" loading="lazy" decoding="async">
+        </div>
+        <div class="founder-compact-info">
+          <div class="founder-compact-name" style="font-size:1.1rem;font-weight:800;color:var(--text-primary);">${isHindi ? 'मास्टर मणिकान्त यादव' : 'Master Manikant Yadav'}</div>
+          <div class="founder-compact-role">${isHindi ? 'संस्थापक और सॉफ्टवेयर आर्किटेक्ट' : 'Founder &amp; Software Architect'}</div>
+          <div class="founder-project-badges">
+            <a href="${isHindi ? '/hi/' : '/'}" class="founder-project-chip" title="FrankPass - Stateless Password Generator">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>FrankPass</span>
+            </a>
+            <a href="https://frankbase.com" target="_blank" rel="noopener" class="founder-project-chip chip-frankbase" title="FrankBase - Core Ecosystem Hub">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>FrankBase &nearr;</span>
+            </a>
+          </div>
+        </div>
+        <div class="founder-socials-grid" data-nosnippet>
+          <a href="https://x.com/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>X</span></a>
+          <a href="https://github.com/Mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>GitHub</span></a>
+          <a href="https://linkedin.com/in/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>LinkedIn</span></a>
+          <a href="https://youtube.com/@mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>YouTube</span></a>
+          <a href="https://whatsapp.com/channel/0029VbBvVfqLNSa2At2Shf2z" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn btn-wa"><span>WhatsApp</span></a>
+          <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="founder-social-btn btn-main"><span>Web &nearr;</span></a>
+        </div>
+        <a href="${isHindi ? '/hi/founder-mastermanikant.html' : '/founder-mastermanikant.html'}" class="founder-toggle-btn" style="text-decoration:none;text-align:center;">
+          <span>${isHindi ? 'संस्थापक की कहानी और क्रिप्टोग्राफिक प्रमाण पढ़ें &rarr;' : 'Read Founder Story &amp; Cryptographic Proofs &rarr;'}</span>
+        </a>
+      </div>
+    `;
+    footerEl.parentNode.insertBefore(wrap, footerEl);
   }
 
   function setupTopActionBar() {
