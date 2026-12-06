@@ -319,8 +319,8 @@
       } catch (e) {}
     }
 
-    const aiTarget = document.getElementById('ai-prompt-bar');
-    const aiHref = aiTarget ? '#ai-prompt-bar' : '/understand-with-ai.html';
+    const isUnderstandPage = path.includes('understand-with-ai');
+    const aiHref = '/understand-with-ai.html';
     const aiLabel = isHindi ? '✨ AI से समझें' : '✨ Understand with AI';
     const langLabel = isHindi ? '🇬🇧 Read in English' : '🇮🇳 हिंदी में पढ़ें';
 
@@ -331,16 +331,13 @@
 
     const btnStyle = 'display:inline-flex;align-items:center;gap:0.35rem;padding:0.38rem 0.78rem;font-size:0.8rem;font-weight:600;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;';
 
-    const aiBtn = document.createElement('a');
-    aiBtn.href = aiHref;
-    aiBtn.className = 'btn-ghost';
-    aiBtn.style.cssText = btnStyle + 'border-color:rgba(139,92,246,0.4);color:var(--accent-light);';
-    aiBtn.textContent = aiLabel;
-    if (aiTarget) {
-      aiBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        aiTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
+    if (!isUnderstandPage) {
+      const aiBtn = document.createElement('a');
+      aiBtn.href = aiHref;
+      aiBtn.className = 'btn-ghost';
+      aiBtn.style.cssText = btnStyle + 'border-color:rgba(139,92,246,0.4);color:var(--accent-light);';
+      aiBtn.textContent = aiLabel;
+      bar.appendChild(aiBtn);
     }
 
     const langBtn = document.createElement('a');
@@ -349,7 +346,6 @@
     langBtn.style.cssText = btnStyle;
     langBtn.textContent = langLabel;
 
-    bar.appendChild(aiBtn);
     bar.appendChild(langBtn);
 
     const header = document.querySelector('header.site-header, header');
