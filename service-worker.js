@@ -1,9 +1,7 @@
 // FrankPass Service Worker v5.4.0 (Hyphen Phishing Protection, Redirect-Safe Navigate & /hi/ Cache)
-const CACHE_NAME = 'frankpass-v5.5.2';
+const CACHE_NAME = 'frankpass-v5.5.3';
 const CACHED_URLS = [
     '/',
-    '/',
-    '/hi/',
     '/hi/',
     '/en/profile',
     '/hi/profile',
