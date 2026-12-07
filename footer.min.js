@@ -105,7 +105,7 @@
           <a href="/en/random-password-generator" class="footer-nav-link">
             <span>${isHindi ? 'रैंडम पासवर्ड' : 'Random password'}</span>
           </a>
-          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults' : '/comparison-between-frankpass-all-generators-deterministic-random-pin.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults' : '/en/library'}" class="footer-nav-link">
             <span>${isHindi ? 'सभी टूल्स की तुलना' : 'Compare all tools'}</span>
           </a>
           <a href="${isHindi ? '/hi/pricing' : '/en/pricing'}" class="footer-nav-link">
