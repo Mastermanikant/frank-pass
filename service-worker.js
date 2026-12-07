@@ -1,5 +1,5 @@
 // FrankPass Service Worker v5.4.0 (Hyphen Phishing Protection, Redirect-Safe Navigate & /hi/ Cache)
-const CACHE_NAME = 'frankpass-v5.5.1';
+const CACHE_NAME = 'frankpass-v5.5.2';
 const CACHED_URLS = [
     '/',
     '/',
@@ -108,6 +108,11 @@ self.addEventListener('fetch', (event) => {
     
     // Ignore chrome-extension or external analytics
     if (!event.request.url.startsWith(self.location.origin)) {
+        return;
+    }
+
+    // Let the browser handle online navigations & 301 redirects natively
+    if (event.request.mode === 'navigate' && (typeof navigator === 'undefined' || navigator.onLine)) {
         return;
     }
 
