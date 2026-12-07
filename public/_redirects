@@ -90,8 +90,6 @@
 /whatsapp https://whatsapp.com/channel/0029VbAmRaDDeON1M7sWY532 301
 
 # 301 Redirects for moved PDFs and TSRs
-/FrankPass-Extension-Visual-Guide-Hindi.pdf /pdfs/FrankPass-Extension-Visual-Guide-Hindi.pdf 301
-/FrankPass-Extension-Visual-Guide.pdf /pdfs/FrankPass-Extension-Visual-Guide.pdf 301
 /FrankPass-Master-Visual-Guide.pdf /pdfs/FrankPass-Master-Visual-Guide.pdf 301
 /frankpass-whitepaper-hindi-v2.0.pdf /pdfs/frankpass-whitepaper-hindi-v2.0.pdf 301
 /frankpass-whitepaper-hindi.tsr /pdfs/frankpass-whitepaper-hindi.tsr 301
