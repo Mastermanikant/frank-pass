@@ -311,6 +311,17 @@
           Instant home-screen access. Fast launch without browser URL bars or tabs.
         </p>
 
+        <!-- AUTO-DETECTED DEVICE & BROWSER GUIDE (TOP) -->
+        <div id="detected-device-guide" style="text-align:left;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.4rem;margin:0 auto 1.5rem;max-width:620px;display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem">
+            <span id="detected-badge" style="font-size:0.82rem;font-weight:700;color:var(--accent);background:rgba(99,102,241,0.12);padding:0.25rem 0.7rem;border-radius:999px">Detected Device</span>
+            <span id="detected-oneclick-tag" style="font-size:0.78rem;font-weight:600;color:var(--success)"></span>
+          </div>
+          <div id="detected-steps-body" style="font-size:0.9rem;color:var(--text-primary);line-height:1.6"></div>
+          <div id="detected-fallback-box" style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px dashed var(--border);font-size:0.84rem;color:var(--text-muted)"></div>
+          <div id="detected-screenshot-wrap" style="margin-top:0.9rem;display:none"></div>
+        </div>
+
         <!-- Primary Dynamic Action Button -->
  <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
  <button id="main-install-btn" class="btn-primary" style="font-size:1.05rem;padding:0.9rem 2rem;display:inline-flex;align-items:center;gap:0.6rem;cursor:pointer">
@@ -846,6 +857,83 @@ FrankPass पूरी तरह आपके मोबाइल या कं�
  if (targetPane) targetPane.style.display = 'block';
  });
  });
+
+ /* ── Auto-Detect Device & Browser Guide (Top Card + Tab Sync) ── */
+ (function initDetectedDeviceGuide() {
+   const ua = navigator.userAgent || '';
+   const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+   const isIOS = /iPad|iPhone|iPod/i.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+   const isAndroid = /Android/i.test(ua);
+   const isWindows = /Win/i.test(platform) || /Windows/i.test(ua);
+   const isMac = !isIOS && (/Mac/i.test(platform) || /Macintosh/i.test(ua));
+
+   let osName = 'Desktop';
+   let targetTab = 'tab-windows';
+   if (isAndroid) { osName = 'Android'; targetTab = 'tab-android'; }
+   else if (isIOS) { osName = 'iPhone / iPad (iOS)'; targetTab = 'tab-ios'; }
+   else if (isWindows) { osName = 'Windows PC'; targetTab = 'tab-windows'; }
+   else if (isMac) { osName = 'macOS'; targetTab = 'tab-mac'; }
+
+   let browserName = 'Browser';
+   let supportsOneClick = false;
+   if (/Edg\//i.test(ua)) { browserName = 'Microsoft Edge'; supportsOneClick = !isIOS; }
+   else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) { browserName = 'Opera'; supportsOneClick = !isIOS; }
+   else if (/SamsungBrowser/i.test(ua)) { browserName = 'Samsung Internet'; supportsOneClick = true; }
+   else if (/Firefox|FxiOS/i.test(ua)) { browserName = 'Firefox'; supportsOneClick = false; }
+   else if (/Chrome|CriOS/i.test(ua)) { browserName = (navigator.brave ? 'Brave' : 'Google Chrome'); supportsOneClick = !isIOS; }
+   else if (/Safari/i.test(ua)) { browserName = 'Safari'; supportsOneClick = false; }
+
+   const matchBtn = document.querySelector(`.platform-tab-btn[data-tab="${targetTab}"]`);
+   if (matchBtn) matchBtn.click();
+
+   const guideBox = document.getElementById('detected-device-guide');
+   const badgeEl = document.getElementById('detected-badge');
+   const tagEl = document.getElementById('detected-oneclick-tag');
+   const bodyEl = document.getElementById('detected-steps-body');
+   const fallbackEl = document.getElementById('detected-fallback-box');
+   const shotWrap = document.getElementById('detected-screenshot-wrap');
+   if (!guideBox || !badgeEl || !bodyEl || !fallbackEl) return;
+
+   badgeEl.textContent = `Detected: ${osName} · ${browserName}`;
+   let shotKey = '';
+
+   if (supportsOneClick) {
+     tagEl.textContent = '1-Click Install Supported';
+     tagEl.style.color = 'var(--success)';
+     if (isAndroid) {
+       shotKey = 'android-chrome';
+       bodyEl.innerHTML = '<strong>How to install:</strong> Tap <strong>"Install FrankPass App (1-Click)"</strong> above, then tap <strong>Install</strong> in the browser popup. FrankPass will appear on your Home Screen and App Drawer.';
+       fallbackEl.innerHTML = '<strong>If 1-Click does not open:</strong> Tap the browser menu <strong>(&#8942;)</strong> at top-right &rarr; <strong>Add to Home screen</strong> / <strong>Install app</strong> &rarr; confirm <strong>Install</strong>.';
+     } else {
+       shotKey = isMac ? 'mac-chrome' : 'windows-chrome';
+       bodyEl.innerHTML = '<strong>How to install:</strong> Click <strong>"Install FrankPass App (1-Click)"</strong> above, then click <strong>Install</strong> in the top-right browser dialog. The standalone app will open immediately and pin to your Desktop / Start Menu.';
+       fallbackEl.innerHTML = '<strong>If 1-Click does not open:</strong> Click the <strong>Install icon (&#8853;)</strong> inside the right side of the address bar, or open browser menu <strong>(&#8942; / &hellip;)</strong> &rarr; <strong>Cast, save, and share</strong> / <strong>Apps</strong> &rarr; <strong>Install FrankPass</strong>.';
+     }
+   } else if (isIOS) {
+     shotKey = 'ios-safari';
+     tagEl.textContent = 'Manual Add to Home Screen';
+     tagEl.style.color = 'var(--accent)';
+     if (browserName !== 'Safari') {
+       bodyEl.innerHTML = `<strong>Note for ${browserName} on iOS:</strong> Apple requires <strong>Safari</strong> for installing offline web apps. Copy <code>https://frankpass.com/install</code> and open it in Safari.`;
+       fallbackEl.innerHTML = '<strong>In Safari:</strong> Tap the <strong>Share</strong> button (square with up arrow) &rarr; scroll down and tap <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.';
+     } else {
+       bodyEl.innerHTML = '<strong>How to install in Safari:</strong> Tap the <strong>Share</strong> button (bottom bar) &rarr; scroll down and tap <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong> at top-right.';
+       fallbackEl.innerHTML = '<strong>Tip:</strong> After adding, launch FrankPass from your Home Screen icon for full-screen offline mode.';
+     }
+   } else {
+     shotKey = 'desktop-firefox';
+     tagEl.textContent = 'Manual / Alternate Browser';
+     tagEl.style.color = 'var(--text-muted)';
+     bodyEl.innerHTML = `<strong>${browserName}</strong> does not support 1-Click PWA install natively. For 1-Click installation, open this page in <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, or <strong>Brave</strong>.`;
+     fallbackEl.innerHTML = '<strong>Fallback:</strong> You can bookmark <code>https://frankpass.com</code> for quick access, or install the <a href="/extension" style="color:var(--accent);text-decoration:underline">FrankPass Browser Extension</a>.';
+   }
+
+   if (shotWrap && shotKey) {
+     shotWrap.innerHTML = `<img src="/assets/images/install/${shotKey}.png" alt="${osName} ${browserName} install guide screenshot" style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);display:block" loading="lazy" onerror="this.parentElement.style.display='none'">`;
+     shotWrap.style.display = 'block';
+   }
+   guideBox.style.display = 'block';
+ })();
 
  /* ── Bilingual User Guide Switcher ── */
  const guideTabEn = document.getElementById('guide-tab-en');
