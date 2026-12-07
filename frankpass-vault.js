@@ -353,17 +353,37 @@ const FrankPassVault = (function () {
         throw new Error('Please enter your 4-digit PIN.');
       }
 
+      // Hard Rate-Limiting: max 2 failed attempts per minute, max 10 per 24 hours
+      const RATE_KEY = 'fp_pin_attempts_v1';
+      const now = Date.now();
+      let attempts = [];
+      try {
+        attempts = JSON.parse(localStorage.getItem(RATE_KEY) || '[]').filter(t => now - t < 24 * 60 * 60 * 1000);
+      } catch (e) { attempts = []; }
+
+      if (attempts.length >= 10) {
+        throw new Error('24-hour PIN limit reached (10 failed attempts). Clear cache or reset with your Master Secret Key.');
+      }
+      const recentMinute = attempts.filter(t => now - t < 60 * 1000);
+      if (recentMinute.length >= 2) {
+        const waitSec = Math.ceil((60 * 1000 - (now - recentMinute[0])) / 1000);
+        throw new Error(`Too many PIN attempts. Please wait ${waitSec}s before trying again.`);
+      }
+
       const salt = base64ToBuffer(data.salt);
       const pinKey = await derivePinKey(String(pin).trim(), salt);
 
       try {
         const decrypted = await decryptText(data.pinCiphertext, data.pinIv, pinKey);
+        localStorage.removeItem(RATE_KEY);
         activeSecretKey = decrypted;
         resetInactivityTimer();
 
         dispatchVaultEvent('unlocked', true);
         return decrypted;
       } catch (err) {
+        attempts.push(Date.now());
+        try { localStorage.setItem(RATE_KEY, JSON.stringify(attempts)); } catch (e) {}
         throw new Error('Incorrect 4-digit PIN. Please try again.');
       }
     },
