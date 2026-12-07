@@ -826,6 +826,13 @@
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && localStorage.getItem('fp_push_muted') !== 'true') {
       syncPushUI(true);
     }
+    if (!document.getElementById('fp-ai-chatbot-script')) {
+      var cbScript = document.createElement('script');
+      cbScript.id = 'fp-ai-chatbot-script';
+      cbScript.defer = true;
+      cbScript.src = '/ai-nav-chatbot.js?v=5.4.1';
+      document.body.appendChild(cbScript);
+    }
   }
 
   if (document.readyState === 'loading') {
