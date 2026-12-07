@@ -1121,7 +1121,7 @@ details.doc-accordion summary::-webkit-details-marker { display: none; }
 .site-footer {
   background: var(--bg-primary);
   border-top: 1px solid var(--border);
-  padding: 2rem 0 1rem;
+  padding: 2rem 0 4.75rem;
   margin-top: 1.5rem;
 }
 .footer-inner {
