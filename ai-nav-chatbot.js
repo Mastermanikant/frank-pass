@@ -21,9 +21,9 @@
           hint: 'Deterministic generator, PINs & passphrase guide',
           items: [
             { label: 'Deterministic Generator', desc: 'Recreate the exact same strong password anytime from your secret key and platform name without storing anything.', url: '/' },
-            { label: 'Random Password', desc: 'Create one-time, high-entropy random passwords locally in your browser when you do not need deterministic recovery.', url: '/random-password-generator.html' },
-            { label: 'Deterministic PIN', desc: 'Generate repeatable 4 to 8 digit numeric PINs for banking, cards, and devices using your secret key.', url: '/pin.html' },
-            { label: 'Passphrase Guide', desc: 'Learn how to build memorable yet uncrackable multi-word passphrases.', url: '/what-makes-a-password-strong-and-passphrase-guide.html' }
+            { label: 'Random Password', desc: 'Create one-time, high-entropy random passwords locally in your browser when you do not need deterministic recovery.', url: '/en/random-password-generator' },
+            { label: 'Deterministic PIN', desc: 'Generate repeatable 4 to 8 digit numeric PINs for banking, cards, and devices using your secret key.', url: '/en/pin' },
+            { label: 'Passphrase Guide', desc: 'Learn how to build memorable yet uncrackable multi-word passphrases.', url: '/en/what-makes-a-password-strong-and-passphrase-guide' }
           ]
         },
         {
@@ -31,10 +31,10 @@
           label: 'Privacy & Offline',
           hint: 'Zero-knowledge architecture & offline PWA',
           items: [
-            { label: 'Invisible Vault', desc: 'See why stored password vaults get breached and how FrankPass eliminates storage risk.', url: '/where-password-managers-fail-and-invisible-vault.html' },
-            { label: 'Technical Whitepaper', desc: 'Read the cryptographic and deterministic math behind FrankPass.', url: '/whitepaper.html' },
-            { label: 'Install Offline (PWA)', desc: 'Install FrankPass on your device to use it completely without internet.', url: '/install.html' },
-            { label: 'Secret Key Guide', desc: 'Learn how to choose and protect a strong master secret key you will never forget.', url: '/secret-key-guide.html' }
+            { label: 'Invisible Vault', desc: 'See why stored password vaults get breached and how FrankPass eliminates storage risk.', url: '/en/where-password-managers-fail-and-invisible-vault' },
+            { label: 'Technical Whitepaper', desc: 'Read the cryptographic and deterministic math behind FrankPass.', url: '/en/whitepaper' },
+            { label: 'Install Offline (PWA)', desc: 'Install FrankPass on your device to use it completely without internet.', url: '/en/install' },
+            { label: 'Secret Key Guide', desc: 'Learn how to choose and protect a strong master secret key you will never forget.', url: '/en/secret-key-guide' }
           ]
         },
         {
@@ -42,10 +42,10 @@
           label: 'Learn & AI Guides',
           hint: 'AI verification, docs, FAQ & free model',
           items: [
-            { label: 'Understand with AI', desc: 'Verify FrankPass security claims using ready-made prompts in any AI assistant.', url: '/understand-with-ai.html' },
-            { label: 'Documentation', desc: 'Step-by-step guides for using FrankPass on web and browser extensions.', url: '/docs.html' },
-            { label: 'FAQ', desc: 'Quick answers about security, password recovery, and daily usage.', url: '/faq.html' },
-            { label: 'Pricing & Free Model', desc: 'See how FrankPass stays free without tracking or selling user data.', url: '/pricing.html' }
+            { label: 'Understand with AI', desc: 'Verify FrankPass security claims using ready-made prompts in any AI assistant.', url: '/en/understand-with-ai' },
+            { label: 'Documentation', desc: 'Step-by-step guides for using FrankPass on web and browser extensions.', url: '/en/docs' },
+            { label: 'FAQ', desc: 'Quick answers about security, password recovery, and daily usage.', url: '/en/faq' },
+            { label: 'Pricing & Free Model', desc: 'See how FrankPass stays free without tracking or selling user data.', url: '/en/pricing' }
           ]
         }
       ]
@@ -67,9 +67,9 @@
           hint: 'डिटरमिनिस्टिक जनरेटर, पिन और पासफ्रेज गाइड',
           items: [
             { label: 'डिटरमिनिस्टिक जनरेटर', desc: 'बिना कुछ सेव किए अपनी सीक्रेट की और प्लेटफॉर्म से हर बार वही मजबूत पासवर्ड पाएं।', url: '/' },
-            { label: 'रैंडम पासवर्ड', desc: 'जब आपको दोबारा रिकवरी की जरूरत न हो, तो ब्राउज़र में लोकल रूप से वन-टाइम रैंडम पासवर्ड बनाएं।', url: '/random-password-generator.html' },
-            { label: 'डिटरमिनिस्टिक पिन (PIN)', desc: 'अपनी सीक्रेट की से बैंकिंग, कार्ड और डिवाइस के लिए हर बार वही 4 से 8 अंकों का सुरक्षित पिन पाएं।', url: '/pin.html' },
-            { label: 'पासफ्रेज गाइड', desc: 'जानें कि याद रखने में आसान लेकिन बेहद मजबूत पासफ्रेज कैसे बनाएं।', url: '/hi/what-makes-a-password-strong-and-passphrase-guide.html' }
+            { label: 'रैंडम पासवर्ड', desc: 'जब आपको दोबारा रिकवरी की जरूरत न हो, तो ब्राउज़र में लोकल रूप से वन-टाइम रैंडम पासवर्ड बनाएं।', url: '/en/random-password-generator' },
+            { label: 'डिटरमिनिस्टिक पिन (PIN)', desc: 'अपनी सीक्रेट की से बैंकिंग, कार्ड और डिवाइस के लिए हर बार वही 4 से 8 अंकों का सुरक्षित पिन पाएं।', url: '/en/pin' },
+            { label: 'पासफ्रेज गाइड', desc: 'जानें कि याद रखने में आसान लेकिन बेहद मजबूत पासफ्रेज कैसे बनाएं।', url: '/hi/what-makes-a-password-strong-and-passphrase-guide' }
           ]
         },
         {
@@ -77,10 +77,10 @@
           label: 'प्राइवेसी और ऑफलाइन',
           hint: 'जीरो-नॉलेज सुरक्षा और ऑफलाइन PWA',
           items: [
-            { label: 'इनविजिबल वॉल्ट', desc: 'जानें कि सेव किए गए पासवर्ड वॉल्ट क्यों हैक होते हैं और FrankPass स्टोरेज का जोखिम कैसे खत्म करता है।', url: '/hi/where-password-managers-fail-and-invisible-vault.html' },
-            { label: 'टेक्निकल व्हाइटपेपर', desc: 'FrankPass के क्रिप्टोग्राफिक और डिटरमिनिस्टिक गणित को विस्तार से पढ़ें।', url: '/hi/whitepaper.html' },
-            { label: 'ऑफलाइन इंस्टॉल (PWA)', desc: 'बिना इंटरनेट के उपयोग करने के लिए अपने डिवाइस पर FrankPass इंस्टॉल करें।', url: '/hi/install.html' },
-            { label: 'सीक्रेट की गाइड', desc: 'एक मजबूत मास्टर सीक्रेट की चुनने और सुरक्षित रखने के सबसे अच्छे तरीके।', url: '/hi/secret-key-guide.html' }
+            { label: 'इनविजिबल वॉल्ट', desc: 'जानें कि सेव किए गए पासवर्ड वॉल्ट क्यों हैक होते हैं और FrankPass स्टोरेज का जोखिम कैसे खत्म करता है।', url: '/hi/where-password-managers-fail-and-invisible-vault' },
+            { label: 'टेक्निकल व्हाइटपेपर', desc: 'FrankPass के क्रिप्टोग्राफिक और डिटरमिनिस्टिक गणित को विस्तार से पढ़ें।', url: '/hi/whitepaper' },
+            { label: 'ऑफलाइन इंस्टॉल (PWA)', desc: 'बिना इंटरनेट के उपयोग करने के लिए अपने डिवाइस पर FrankPass इंस्टॉल करें।', url: '/hi/install' },
+            { label: 'सीक्रेट की गाइड', desc: 'एक मजबूत मास्टर सीक्रेट की चुनने और सुरक्षित रखने के सबसे अच्छे तरीके।', url: '/hi/secret-key-guide' }
           ]
         },
         {
@@ -88,10 +88,10 @@
           label: 'सीखें और AI गाइड',
           hint: 'AI जांच, लाइब्रेरी, मूल्य और प्रोफाइल',
           items: [
-            { label: 'AI के साथ समझें', desc: 'किसी भी AI असिस्टेंट में तैयार प्रॉम्प्ट्स से FrankPass की सुरक्षा की जांच करें।', url: '/hi/understand-with-ai.html' },
-            { label: 'रिसोर्स लाइब्रेरी', desc: 'सभी सुरक्षा गाइड और डॉक्यूमेंटेशन एक ही जगह देखें।', url: '/hi/library.html' },
-            { label: 'मूल्य निर्धारण (Pricing)', desc: 'जानें कि डेटा बेचे या ट्रैक किए बिना FrankPass फ्री कैसे रहता है।', url: '/hi/pricing.html' },
-            { label: 'प्रोफाइल और टूल्स', desc: 'अपनी प्रोफाइल और अन्य उपयोगी सेटिंग्स देखें।', url: '/hi/profile.html' }
+            { label: 'AI के साथ समझें', desc: 'किसी भी AI असिस्टेंट में तैयार प्रॉम्प्ट्स से FrankPass की सुरक्षा की जांच करें।', url: '/hi/understand-with-ai' },
+            { label: 'रिसोर्स लाइब्रेरी', desc: 'सभी सुरक्षा गाइड और डॉक्यूमेंटेशन एक ही जगह देखें।', url: '/hi/library' },
+            { label: 'मूल्य निर्धारण (Pricing)', desc: 'जानें कि डेटा बेचे या ट्रैक किए बिना FrankPass फ्री कैसे रहता है।', url: '/hi/pricing' },
+            { label: 'प्रोफाइल और टूल्स', desc: 'अपनी प्रोफाइल और अन्य उपयोगी सेटिंग्स देखें।', url: '/hi/profile' }
           ]
         }
       ]

@@ -3,257 +3,354 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://frankpass.com/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-07</lastmod>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/pin</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/pin</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/random-password-generator</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/legal</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/frankpass-vs-cloud-password-vaults</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/where-password-managers-fail-and-invisible-vault</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/what-makes-a-password-strong-and-passphrase-guide</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/secret-key-guide</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/how-frankpass-is-free-without-selling-data</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/whitepaper</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/frankpass-vs-cloud-password-vaults</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/where-password-managers-fail-and-invisible-vault</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/what-makes-a-password-strong-and-passphrase-guide</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/secret-key-guide</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/how-frankpass-is-free-without-selling-data</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/whitepaper</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/pricing</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/extension</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/install</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/library</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/pricing</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/extension</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/install</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/library</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/about-us</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/about-us</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/faq</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/faq</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/get-started</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/get-started</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/docs</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/docs</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/profile</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/profile</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/founder-mastermanikant</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/hi/founder-mastermanikant</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/understand-with-ai</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://frankpass.com/sponsors</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/"/>
   </url>
   <url>
     <loc>https://frankpass.com/hi/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/"/>
   </url>
   <url>
-    <loc>https://frankpass.com/hi/random-password-generator</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://frankpass.com/en/about-us</loc>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/about-us"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/about-us"/>
   </url>
   <url>
-    <loc>https://frankpass.com/hi/sponsors</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://frankpass.com/hi/about-us</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/about-us"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/about-us"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/docs</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/docs"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/docs</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/docs"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/extension</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/extension"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/extension"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/extension"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/extension</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/extension"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/extension"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/extension"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/faq</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/faq"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/faq</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/faq"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/founder-mastermanikant</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/founder-mastermanikant"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/founder-mastermanikant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/founder-mastermanikant"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/founder-mastermanikant</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/founder-mastermanikant"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/founder-mastermanikant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/founder-mastermanikant"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/frankpass-vs-cloud-password-vaults</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/frankpass-vs-cloud-password-vaults"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/frankpass-vs-cloud-password-vaults"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/frankpass-vs-cloud-password-vaults"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/frankpass-vs-cloud-password-vaults</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/frankpass-vs-cloud-password-vaults"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/frankpass-vs-cloud-password-vaults"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/frankpass-vs-cloud-password-vaults"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/get-started</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/get-started"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/get-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/get-started"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/get-started</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/get-started"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/get-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/get-started"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/how-frankpass-is-free-without-selling-data</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/how-frankpass-is-free-without-selling-data"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/how-frankpass-is-free-without-selling-data"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/how-frankpass-is-free-without-selling-data"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/how-frankpass-is-free-without-selling-data</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/how-frankpass-is-free-without-selling-data"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/how-frankpass-is-free-without-selling-data"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/how-frankpass-is-free-without-selling-data"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/install</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/install"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/install"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/install"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/install</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/install"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/install"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/install"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/legal</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/legal"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/legal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/legal"/>
   </url>
   <url>
     <loc>https://frankpass.com/hi/legal</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/legal"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/legal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/legal"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/library</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/library"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/library"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/library"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/library</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/library"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/library"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/library"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/pin</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/pin"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/pin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/pin"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/pin</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/pin"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/pin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/pin"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/pricing</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/pricing"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/pricing"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/pricing</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/pricing"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/pricing"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/profile</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/profile"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/profile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/profile"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/profile</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/profile"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/profile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/profile"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/random-password-generator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/random-password-generator"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/random-password-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/random-password-generator"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/random-password-generator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/random-password-generator"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/random-password-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/random-password-generator"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/secret-key-guide</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/secret-key-guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/secret-key-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/secret-key-guide"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/secret-key-guide</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/secret-key-guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/secret-key-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/secret-key-guide"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/sponsors</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/sponsors"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/sponsors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/sponsors"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/sponsors</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/sponsors"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/sponsors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/sponsors"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/understand-with-ai</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/understand-with-ai"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/understand-with-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/understand-with-ai"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/understand-with-ai</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/understand-with-ai"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/understand-with-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/understand-with-ai"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/what-makes-a-password-strong-and-passphrase-guide</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/what-makes-a-password-strong-and-passphrase-guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/what-makes-a-password-strong-and-passphrase-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/what-makes-a-password-strong-and-passphrase-guide"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/what-makes-a-password-strong-and-passphrase-guide</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/what-makes-a-password-strong-and-passphrase-guide"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/what-makes-a-password-strong-and-passphrase-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/what-makes-a-password-strong-and-passphrase-guide"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/where-password-managers-fail-and-invisible-vault</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/where-password-managers-fail-and-invisible-vault"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/where-password-managers-fail-and-invisible-vault"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/where-password-managers-fail-and-invisible-vault"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/where-password-managers-fail-and-invisible-vault</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/where-password-managers-fail-and-invisible-vault"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/where-password-managers-fail-and-invisible-vault"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/where-password-managers-fail-and-invisible-vault"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/en/whitepaper</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/whitepaper"/>
+  </url>
+  <url>
+    <loc>https://frankpass.com/hi/whitepaper</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankpass.com/en/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/whitepaper"/>
   </url>
 </urlset>

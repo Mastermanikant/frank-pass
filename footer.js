@@ -99,16 +99,16 @@
           <a href="${isHindi ? '/hi/' : '/'}" class="footer-nav-link">
             <span>${isHindi ? 'पासवर्ड जनरेटर' : 'Password generator'}</span>
           </a>
-          <a href="${isHindi ? '/hi/pin.html' : '/pin.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/pin' : '/en/pin'}" class="footer-nav-link">
             <span>${isHindi ? 'पिन जनरेटर' : 'PIN generator'}</span>
           </a>
-          <a href="/random-password-generator.html" class="footer-nav-link">
+          <a href="/en/random-password-generator" class="footer-nav-link">
             <span>${isHindi ? 'रैंडम पासवर्ड' : 'Random password'}</span>
           </a>
-          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults.html' : '/comparison-between-frankpass-all-generators-deterministic-random-pin.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults' : '/comparison-between-frankpass-all-generators-deterministic-random-pin.html'}" class="footer-nav-link">
             <span>${isHindi ? 'सभी टूल्स की तुलना' : 'Compare all tools'}</span>
           </a>
-          <a href="${isHindi ? '/hi/pricing.html' : '/pricing.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/pricing' : '/en/pricing'}" class="footer-nav-link">
             <span>${isHindi ? 'प्रो और प्राइसिंग' : 'Pro &amp; pricing'}</span>
           </a>
           </div>
@@ -122,19 +122,19 @@
           </button>
           <div class="footer-col-links-wrap">
           
-          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults.html' : '/frankpass-vs-cloud-password-vaults.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/frankpass-vs-cloud-password-vaults' : '/en/frankpass-vs-cloud-password-vaults'}" class="footer-nav-link">
             <span>${isHindi ? 'यह कैसे काम करता है' : 'How it works'}</span>
           </a>
-          <a href="${isHindi ? '/hi/secret-key-guide' : '/secret-key-guide'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/secret-key-guide' : '/en/secret-key-guide'}" class="footer-nav-link">
             <span>${isHindi ? 'सीक्रेट की गाइड' : 'Secret Key Guide'}</span>
           </a>
-          <a href="${isHindi ? '/hi/whitepaper.html' : '/whitepaper.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/whitepaper' : '/en/whitepaper'}" class="footer-nav-link">
             <span>${isHindi ? 'टेक्निकल व्हाइटपेपर' : 'Technical whitepaper'}</span>
           </a>
-          <a href="${isHindi ? '/hi/faq.html' : '/faq.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/faq' : '/en/faq'}" class="footer-nav-link">
             <span>${isHindi ? 'सुरक्षा FAQ' : 'Security limits &amp; FAQ'}</span>
           </a>
-          <a href="${isHindi ? '/hi/where-password-managers-fail-and-invisible-vault.html' : '/where-password-managers-fail-and-invisible-vault.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/where-password-managers-fail-and-invisible-vault' : '/en/where-password-managers-fail-and-invisible-vault'}" class="footer-nav-link">
             <span>${isHindi ? 'इनविजिबल वॉल्ट डिफेंस' : 'Invisible Vault Defense'}</span>
           </a>
           </div>
@@ -148,19 +148,19 @@
           </button>
           <div class="footer-col-links-wrap">
           
-          <a href="${isHindi ? '/hi/extension.html' : '/extension.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/extension' : '/en/extension'}" class="footer-nav-link">
             <span>${isHindi ? 'ब्राउज़र एक्सटेंशन' : 'Browser extension'}</span>
           </a>
-          <a href="${isHindi ? '/hi/install.html' : '/install.html'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/install' : '/en/install'}" class="footer-nav-link">
             <span>${isHindi ? 'ऑफलाइन PWA ऐप' : 'Install the PWA'}</span>
           </a>
-          <a href="${isHindi ? '/hi/install.html#android' : '/install.html#android'}" class="footer-nav-link">
+          <a href="${isHindi ? '/hi/install#android' : '/en/install#android'}" class="footer-nav-link">
             <span>${isHindi ? 'एंड्रॉइड ऐप' : 'Android App'}</span>
           </a>
           <a href="https://store.frankbase.com" target="_blank" rel="noopener" class="footer-nav-link" style="color:var(--accent-light)!important;font-weight:700;">
             <span>${isHindi ? 'स्टोर' : 'Store'} ↗</span>
           </a>
-          <a href="${isHindi ? '/hi/library.html' : '/library.html'}" class="footer-nav-link" style="color:var(--accent-light)!important;font-weight:700;">
+          <a href="${isHindi ? '/hi/library' : '/en/library'}" class="footer-nav-link" style="color:var(--accent-light)!important;font-weight:700;">
             <span>${isHindi ? 'मास्टर रिसोर्स लाइब्रेरी' : 'Master Resource Library'}</span>
           </a>
           </div>
@@ -271,9 +271,9 @@
 
       <!-- Line 3: 4 Clean Legal & Resource Links in 1 Single Line -->
       <div class="footer-legal-links">
-        <a href="/legal.html">${isHindi ? 'लीगल' : 'Legal'}</a>
+        <a href="/en/legal">${isHindi ? 'लीगल' : 'Legal'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="${isHindi ? '/hi/library.html' : '/library.html'}">${isHindi ? 'लाइब्रेरी' : 'Library'}</a>
+        <a href="${isHindi ? '/hi/library' : '/en/library'}">${isHindi ? 'लाइब्रेरी' : 'Library'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
         <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">${isHindi ? 'फीडबैक' : 'Feedback'}</a>
       </div>
@@ -332,7 +332,7 @@
           <a href="https://whatsapp.com/channel/0029VbBvVfqLNSa2At2Shf2z" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn btn-wa"><span>WhatsApp</span></a>
           <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="founder-social-btn btn-main"><span>Web &nearr;</span></a>
         </div>
-        <a href="${isHindi ? '/hi/founder-mastermanikant.html' : '/founder-mastermanikant.html'}" class="founder-toggle-btn" style="text-decoration:none;text-align:center;">
+        <a href="${isHindi ? '/hi/founder-mastermanikant' : '/en/founder-mastermanikant'}" class="founder-toggle-btn" style="text-decoration:none;text-align:center;">
           <span>${isHindi ? 'संस्थापक की कहानी और क्रिप्टोग्राफिक प्रमाण पढ़ें &rarr;' : 'Read Founder Story &amp; Cryptographic Proofs &rarr;'}</span>
         </a>
       </div>
@@ -342,7 +342,7 @@
 
   function setupTopActionBar() {
     const path = window.location.pathname || '/';
-    if (path === '/' || path === '/index.html' || path === '/hi/' || path === '/hi/index.html' || path.endsWith('/404.html') || path === '/404') {
+    if (path === '/' || path === '/' || path === '/hi/' || path === '/hi/' || path.endsWith('/404.html') || path === '/404') {
       return;
     }
     if (document.getElementById('fp-top-action-bar')) return;
@@ -370,7 +370,7 @@
 
     const isUnderstandPage = path.includes('understand-with-ai');
     const fromSlug = path.replace(/^\/+/, '') || 'index.html';
-    const aiHref = (isHindi ? '/hi/understand-with-ai.html' : '/understand-with-ai.html') + '?from=' + encodeURIComponent(fromSlug) + '&lang=' + (isHindi ? 'Hindi' : 'English');
+    const aiHref = (isHindi ? '/hi/understand-with-ai' : '/en/understand-with-ai') + '?from=' + encodeURIComponent(fromSlug) + '&lang=' + (isHindi ? 'Hindi' : 'English');
     const aiLabel = isHindi ? '✨ AI से समझें' : '✨ Understand with AI';
     const langLabel = isHindi ? '🇬🇧 Read in English' : '🇮🇳 हिंदी में पढ़ें';
 
@@ -807,7 +807,7 @@
             }
             deferredPrompt = null;
           } else {
-            window.location.href = '/install.html';
+            window.location.href = '/en/install';
           }
         };
       }

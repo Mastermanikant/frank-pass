@@ -1,112 +1,90 @@
 # Cloudflare Pages Router Config (_redirects)
-# Hard limit: 100 rules. Current clean SEO-safe total: 51 rules.
+# Hard limit: 100 rules. Clean 1-hop 301 bilingual migration.
 
-# ==============================================================================
-# 1. 301 PERMANENT CONSOLIDATION REDIRECTS (48 -> 35 CANONICAL PAGES ARCHITECTURE)
-# ==============================================================================
-# Pillar 01: Stateless Future -> Cloud Vaults (EN & HI)
-/why-stateless-password-generation-is-the-future.html /frankpass-vs-cloud-password-vaults 301
-/why-stateless-password-generation-is-the-future-hindi.html /frankpass-vs-cloud-password-vaults-hindi 301
-/why-stateless-password-generation-is-the-future /frankpass-vs-cloud-password-vaults 301
-/why-stateless-password-generation-is-the-future-hindi /frankpass-vs-cloud-password-vaults-hindi 301
-/stateless /frankpass-vs-cloud-password-vaults 301
+# 1. ENGLISH INNER PAGES (/slug & /slug.html -> /en/slug 301)
+/about-us /en/about-us 301
+/about-us.html /en/about-us 301
+/docs /en/docs 301
+/docs.html /en/docs 301
+/extension /en/extension 301
+/extension.html /en/extension 301
+/faq /en/faq 301
+/faq.html /en/faq 301
+/founder-mastermanikant /en/founder-mastermanikant 301
+/founder-mastermanikant.html /en/founder-mastermanikant 301
+/frankpass-vs-cloud-password-vaults /en/frankpass-vs-cloud-password-vaults 301
+/frankpass-vs-cloud-password-vaults.html /en/frankpass-vs-cloud-password-vaults 301
+/get-started /en/get-started 301
+/get-started.html /en/get-started 301
+/how-frankpass-is-free-without-selling-data /en/how-frankpass-is-free-without-selling-data 301
+/how-frankpass-is-free-without-selling-data.html /en/how-frankpass-is-free-without-selling-data 301
+/install /en/install 301
+/install.html /en/install 301
+/legal /en/legal 301
+/legal.html /en/legal 301
+/library /en/library 301
+/library.html /en/library 301
+/pin /en/pin 301
+/pin.html /en/pin 301
+/pricing /en/pricing 301
+/pricing.html /en/pricing 301
+/profile /en/profile 301
+/profile.html /en/profile 301
+/random-password-generator /en/random-password-generator 301
+/random-password-generator.html /en/random-password-generator 301
+/secret-key-guide /en/secret-key-guide 301
+/secret-key-guide.html /en/secret-key-guide 301
+/sponsors /en/sponsors 301
+/sponsors.html /en/sponsors 301
+/understand-with-ai /en/understand-with-ai 301
+/understand-with-ai.html /en/understand-with-ai 301
+/what-makes-a-password-strong-and-passphrase-guide /en/what-makes-a-password-strong-and-passphrase-guide 301
+/what-makes-a-password-strong-and-passphrase-guide.html /en/what-makes-a-password-strong-and-passphrase-guide 301
+/where-password-managers-fail-and-invisible-vault /en/where-password-managers-fail-and-invisible-vault 301
+/where-password-managers-fail-and-invisible-vault.html /en/where-password-managers-fail-and-invisible-vault 301
+/whitepaper /en/whitepaper 301
+/whitepaper.html /en/whitepaper 301
 
-# Pillar 02: Limitations & Advantages -> Invisible Vault (EN & HI)
-/limitations-and-advantages.html /where-password-managers-fail-and-invisible-vault 301
-/limitations-and-advantages-hindi.html /where-password-managers-fail-and-invisible-vault-hindi 301
-/limitations-and-advantages /where-password-managers-fail-and-invisible-vault 301
-/limitations-and-advantages-hindi /where-password-managers-fail-and-invisible-vault-hindi 301
-/advantages /where-password-managers-fail-and-invisible-vault 301
+# 2. HINDI MIGRATION (/slug-hindi -> /hi/slug 301)
+/about-us-hindi /hi/about-us 301
+/docs-hindi /hi/docs 301
+/extension-hindi /hi/extension 301
+/faq-hindi /hi/faq 301
+/founder-mastermanikant-hindi /hi/founder-mastermanikant 301
+/frankpass-vs-cloud-password-vaults-hindi /hi/frankpass-vs-cloud-password-vaults 301
+/get-started-hindi /hi/get-started 301
+/how-frankpass-is-free-without-selling-data-hindi /hi/how-frankpass-is-free-without-selling-data 301
+/index-hindi /hi/ 301
+/index-hindi.html /hi/ 301
+/install-hindi /hi/install 301
+/legal-hindi /hi/legal 301
+/library-hindi /hi/library 301
+/pin-hindi /hi/pin 301
+/pricing-hindi /hi/pricing 301
+/profile-hindi /hi/profile 301
+/random-password-generator-hindi /hi/random-password-generator 301
+/secret-key-guide-hindi /hi/secret-key-guide 301
+/sponsors-hindi /hi/sponsors 301
+/understand-with-ai-hindi /hi/understand-with-ai 301
+/what-makes-a-password-strong-and-passphrase-guide-hindi /hi/what-makes-a-password-strong-and-passphrase-guide 301
+/where-password-managers-fail-and-invisible-vault-hindi /hi/where-password-managers-fail-and-invisible-vault 301
+/whitepaper-hindi /hi/whitepaper 301
 
-# Pillar 03: ATM/UPI PIN Guide -> PIN Generator Tool
-/atm-upi-pin-security-guide.html /pin 301
-/atm-upi-pin-security-guide-hindi.html /pin-hindi 301
-/atm-upi-pin-security-guide /pin 301
-/atm-upi-pin-security-guide-hindi /pin-hindi 301
-/atm-security /pin 301
-/pin-security /pin 301
-
-# Unified About & Founder Consolidation (EN & HI)
-/founder /founder-mastermanikant 301
-/founder-hindi /founder-mastermanikant-hindi 301
-/about /about-us 301
-/about-hindi /about-us-hindi 301
-
-# Legacy Alias Consolidation
-/pro.html /pricing 301
-/pro-hindi.html /pricing-hindi 301
-/pro /pricing 301
-/pro-hindi /pricing-hindi 301
-/products.html /pricing 301
-/products /pricing 301
-/comparison-between-frankpass-all-generators-deterministic-random-pin.html /library 301
-/comparison-between-frankpass-all-generators-deterministic-random-pin-hindi.html /library-hindi 301
-/comparison-between-frankpass-all-generators-deterministic-random-pin /library 301
-/compare /library 301
-
-# Core Product & Legal Shortcuts
-/pin-generator /pin 301
-/atm-pin /pin 301
-/upi-pin /pin 301
-/random /random-password-generator 301
-/app /install 301
-/download /install 301
-/extention /extension 301
-/privacy /legal 301
-/terms /legal 301
-/disclaimer /legal 301
-
-# ==============================================================================
-# 2. ECOSYSTEM DOMAINS & SOCIAL SHORTLINKS
-# ==============================================================================
-/mastermanikant/x https://mastermanikant.com/why-x-suspended-my-account 302
-/mastermanikant/linkedin https://linkedin.com/in/mastermanikant 301
-/mastermanikant/youtube https://youtube.com/@MasterManikant 301
+# 3. LEGACY ALIASES & ECOSYSTEM SHORTLINKS
+/why-stateless-password-generation-is-the-future /en/frankpass-vs-cloud-password-vaults 301
+/limitations-and-advantages /en/where-password-managers-fail-and-invisible-vault 301
+/atm-upi-pin-security-guide /en/pin 301
+/founder /en/founder-mastermanikant 301
+/about /en/about-us 301
+/pro /en/pricing 301
+/products /en/pricing 301
+/compare /en/library 301
+/random /en/random-password-generator 301
+/app /en/install 301
+/download /en/install 301
+/privacy /en/legal 301
+/terms /en/legal 301
 /store https://store.frankbase.com 302
-/software https://store.frankbase.com/software/ 302
-/software/frankpass https://store.frankbase.com/software/frankpass 302
 /x https://x.com/frankpasshq 301
 /youtube https://youtube.com/@frankpasshq 301
 /whatsapp https://whatsapp.com/channel/0029VbAmRaDDeON1M7sWY532 301
-
-# ==============================================================================
-# 3. HINDI URL ARCHITECTURE MIGRATION (17 pages + index)
-# Old format: /<slug>-hindi(.html) -> New format: /hi/<slug>
-# ==============================================================================
-/pin-hindi /hi/pin 301
-/pin-hindi.html /hi/pin 301
-/frankpass-vs-cloud-password-vaults-hindi /hi/frankpass-vs-cloud-password-vaults 301
-/frankpass-vs-cloud-password-vaults-hindi.html /hi/frankpass-vs-cloud-password-vaults 301
-/where-password-managers-fail-and-invisible-vault-hindi /hi/where-password-managers-fail-and-invisible-vault 301
-/where-password-managers-fail-and-invisible-vault-hindi.html /hi/where-password-managers-fail-and-invisible-vault 301
-/what-makes-a-password-strong-and-passphrase-guide-hindi /hi/what-makes-a-password-strong-and-passphrase-guide 301
-/what-makes-a-password-strong-and-passphrase-guide-hindi.html /hi/what-makes-a-password-strong-and-passphrase-guide 301
-/secret-key-guide-hindi /hi/secret-key-guide 301
-/secret-key-guide-hindi.html /hi/secret-key-guide 301
-/how-frankpass-is-free-without-selling-data-hindi /hi/how-frankpass-is-free-without-selling-data 301
-/how-frankpass-is-free-without-selling-data-hindi.html /hi/how-frankpass-is-free-without-selling-data 301
-/whitepaper-hindi /hi/whitepaper 301
-/whitepaper-hindi.html /hi/whitepaper 301
-/pricing-hindi /hi/pricing 301
-/pricing-hindi.html /hi/pricing 301
-/extension-hindi /hi/extension 301
-/extension-hindi.html /hi/extension 301
-/install-hindi /hi/install 301
-/install-hindi.html /hi/install 301
-/library-hindi /hi/library 301
-/library-hindi.html /hi/library 301
-/about-us-hindi /hi/about-us 301
-/about-us-hindi.html /hi/about-us 301
-/faq-hindi /hi/faq 301
-/faq-hindi.html /hi/faq 301
-/get-started-hindi /hi/get-started 301
-/get-started-hindi.html /hi/get-started 301
-/docs-hindi /hi/docs 301
-/docs-hindi.html /hi/docs 301
-/profile-hindi /hi/profile 301
-/profile-hindi.html /hi/profile 301
-/founder-mastermanikant-hindi /hi/founder-mastermanikant 301
-/founder-mastermanikant-hindi.html /hi/founder-mastermanikant 301
-/index-hindi /hi/ 301
-/index-hindi.html /hi/ 301
-
