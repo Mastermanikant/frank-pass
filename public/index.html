@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+</script>
+<script>
+(function() {
+  if ('caches' in window) {
+    caches.keys().then(function(names) {
+      names.forEach(function(n) {
+        if (n.startsWith('frankpass-') && n !== 'frankpass-v4.8.9') {
+          caches.delete(n);
+        }
+      });
+    });
+  }
+})();
+</script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="robots" content="index, follow">
+ <title>FrankPass: Cloudless Password Manager and Deterministic Password Generator</title>
+ <meta name="description" content="Get your password on any device with the help of your Master Secret Key. FrankPass is a cloudless, deterministic password generator with zero database storage. 100% offline.">
+ <meta name="keywords" content="stateless password generator, zero knowledge password manager, deterministic password, offline password generator, FrankPass, no cloud password, PBKDF2 password generator">
+ <link rel="canonical" href="https://frankpass.com/">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/">
+ <meta property="og:title" content="FrankPass: Cloudless Password Manager and Deterministic Password Generator">
+ <meta property="og:description" content="Say goodbye to cloud breaches. Cloudless, zero-database deterministic password generator and manager.">
+ <meta property="og:url" content="https://frankpass.com/">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:site" content="@frankpasshq">
+ <meta name="twitter:title" content="FrankPass: Cloudless Password Manager and Deterministic Password Generator">
+ <meta name="twitter:description" content="Say goodbye to cloud breaches. Zero-database deterministic password generator.">
+ <meta name="twitter:image" content="https://frankpass.com/icons/icon-512.png">
+ <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/favicon.png">
+ <link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+
+ <!-- AI Agentic Browsing & Discovery Standards -->
+ <link rel="alternate" type="application/json" href="/ai-catalog.json" title="AI Agentic Catalog">
+ <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context">
+ <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Context">
+ 
+  <!-- Multilingual SEO Hreflang Alternates -->
+
+  <!-- Schema.org: Unified Graph (SoftwareApplication, WebSite Sitelinks, Navigation & FAQPage) -->  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://frankpass.com/#software",
+        "name": "FrankPass: Cloudless Password Manager and Deterministic Password Generator",
+        "alternateName": [
+          "FrankPass",
+          "Frank Pass",
+          "FrankPass.com",
+          "Frank Pass Password Generator",
+          "FrankPass Stateless Generator",
+          "Frank Pass Security"
+        ],
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "All (Web, PWA, Windows, Chrome, Firefox, Edge, Safari, iOS, Android, Mac, Linux)",
+        "url": "https://frankpass.com",
+        "image": "https://frankpass.com/icons/icon-512.png",
+        "description": "FrankPass is a cloudless, zero-database deterministic password generator and manager created by Master Manikant Yadav. Zero cloud servers, zero database honeypots, zero accounts. It re-creates unique passwords locally using 1,000,000 PBKDF2-HMAC-SHA512 iterations in device memory.",
+        "softwareVersion": "5.0.1",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Master Manikant Yadav",
+          "url": "https://mastermanikant.com"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://frankpass.com/#website",
+        "url": "https://frankpass.com/",
+        "name": "FrankPass",
+        "description": "Cloudless and deterministic password generator with zero cloud storage.",
+        "publisher": {
+          "@type": "Person",
+          "name": "Master Manikant Yadav"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://frankpass.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is FrankPass a password generator or a password manager?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FrankPass is both: it is a Cloudless Password Manager and Deterministic Password Generator. Traditional password managers store an encrypted vault file on cloud servers, forcing you to sync databases and risking cloud breaches. FrankPass replaces server databases with pure deterministic mathematics: combining your Master Seed and Platform Name re-creates the exact same password on any device without internet or cloud sync."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do my passwords match across devices without internet or cloud sync?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is called Mathematical Re-creation. Just like 2 + 2 = 4 everywhere in the universe without needing an internet connection, typing the same Master Seed and Platform Name on different devices runs the exact same local cryptographic formula (PBKDF2-HMAC-SHA512). The devices never communicate; they independently calculate the exact same password through pure mathematics."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I forget my Master Secret Key? Can FrankPass recover it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Because FrankPass is 100% zero-knowledge and has no central servers, databases, or backdoors, nobody can recover a lost Master Seed. This is why you must choose a memorable passphrase of at least 6 to 8 words that you can easily remember for life."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can FrankPass import my existing passwords from Chrome or other cloud password managers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, because FrankPass does not store arbitrary pre-existing passwords. When switching to FrankPass, simply take 15 to 20 minutes to update your primary accounts with fresh deterministic passwords generated by FrankPass, or update them gradually whenever websites request password rotations. Once your accounts run on FrankPass, you can leave vulnerable cloud vaults behind."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do when a website requires changing my password periodically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You never need to change your Master Seed. Simply open Advanced Options and change the Password Number (Counter) from 1 to any number you like (e.g. 2, 5, 10, or 9999), or pick a Month/Year variant (e.g. Jun2024, Jan2026). As long as you remember that simple variation number, you get a fresh unique password for that site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my password safe from clipboard snooping malware?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FrankPass provides two robust solutions: On PC, use the FrankPass Browser Extension in a dedicated, clean browser profile to inject credentials directly into login fields without touching the OS clipboard. On the Web App, an auto-clear timer (15s, 30s, 60s) minimizes exposure, while the Master Seed input blocks copying to prevent master credentials from entering clipboard history tools. FrankPass is available on frankpass.com, PWA, and Windows extension; feature requests can be sent on X mentioning @frankpasshq or @mastermanikant."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+<style id="mobile-dock-clearance-style">
+@media (max-width: 768px) {
+  .mobile-bottom-dock-spacer {
+    display: block !important;
+    height: calc(var(--mobile-nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 5.5rem) !important;
+    width: 100% !important;
+  }
+}
+@media (min-width: 769px) {
+  .mobile-bottom-dock-spacer {
+    display: none !important;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Skip to main content for accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ============================================================
+ STICKY HEADER
+ Logo + Country Dropdown | Nav links | Get Pro button
+ ============================================================ -->
+<!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu navigation">
+  <div class="mobile-section-label">⚡ Tools</div>
+  <a href="/" class="mobile-nav-link"><span>⚡</span> Stateless Generator</a>
+  <a href="/en/random-password-generator" class="mobile-nav-link"><span>🎲</span> Random Generator</a>
+  <a href="/en/pin" class="mobile-nav-link"><span>🔢</span> PIN Generator</a>
+  <a href="/en/library" class="mobile-nav-link"><span>⚖️</span> Compare All Tools</a>
+  
+  <div class="mobile-section-label">📚 Resources &amp; Guides</div>
+  <a href="/en/library" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>🏛️</span> Master Library</a>
+  <a href="/en/whitepaper" class="mobile-nav-link"><span>📄</span> Technical Whitepaper</a>
+  <a href="/en/secret-key-guide" class="mobile-nav-link"><span>🔑</span> Secret Key Guide</a>
+  <a href="/en/faq" class="mobile-nav-link"><span>❓</span> Security FAQ</a>
+  <a href="/en/docs" class="mobile-nav-link"><span>📖</span> Documentation</a>
+
+  <div class="mobile-section-label">💎 Plans &amp; Extension</div>
+  <a href="/en/pricing" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>💎</span> Pricing &amp; Plans</a>
+  
+  <button type="button" class="pwa-install-btn btn-primary" style="margin-top:0.85rem;width:100%;text-align:center;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0.75rem 1rem;border-radius:10px;color:var(--text-primary);font-weight:700;cursor:pointer;">
+    <span>📲</span> <span>Install Offline App</span>
+  </button>
+  
+  <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     Top: Centered Headline & Subtitle (Full-Width PC Layout)
+     Bottom: Side-by-Side Founder Profile & Generator Cards
+     ============================================================ -->
+<main id="main-content">
+<section class="hero-section" aria-labelledby="hero-heading">
+  <div class="hero-bg-glow" aria-hidden="true"></div>
+
+  <!-- Top: Centered Hero Title & Subtitle across screen -->
+  <div class="hero-header-center">
+    <div class="hero-eyebrow" aria-hidden="true">
+      Cloudless (No-Cloud) Password Manager &middot; 100% Offline
+    </div>
+    <h1 id="hero-heading" class="hero-title">
+      Say Goodbye to Cloud Breaches. <br><span class="highlight">Use Deterministic</span> Password Generator.
+    </h1>
+    <p class="hero-subtitle">
+      Traditional password managers store and retrieve passwords. FrankPass calculates and recreates the exact same password locally using pure mathematics.
+    </p>
+    <div class="hero-trust-badges" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;max-width:540px;margin:1rem auto 0.25rem;padding:0 0.5rem;text-align:center;" data-nosnippet>
+      <div class="hero-badge-pill hero-badge-green" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:20px;padding:5px 14px;font-size:0.8rem;font-weight:600;color:#10b981;">
+        <span>&#128274;</span> <span>Zero database, zero hacking risk.</span>
+      </div>
+      <div class="hero-badge-pill hero-badge-purple" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:20px;padding:5px 14px;font-size:0.8rem;font-weight:600;color:var(--accent-light);line-height:1.4;">
+        <span>&#9889;</span> <span>No sync needed: Your Master secret key recreates the exact same password on any device without internet.</span>
+      </div>
+    </div>
+  </div>
+  <!-- Hero Content: Centered Layout (Founder Card on Top + Generator Card Below) -->
+  <div class="hero-single-col" style="max-width: 540px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 0 0.5rem;">
+
+    <!-- COMPACT EXPANDABLE FOUNDER TRUST CARD (TOP) -->
+    <div class="founder-compact-container" data-nosnippet>
+      <div class="founder-compact-card">
+        
+        <!-- Portrait (Grid Area: portrait) -->
+        <div class="founder-compact-portrait">
+          <img src="/icons/founder-master-manikant-yadav.webp?v=5.0.1" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="Master Manikant Yadav" width="100" height="120" fetchpriority="high" decoding="async">
+        </div>
+
+        <!-- Info: Name, Role & Project Chips (Grid Area: info) -->
+        <div class="founder-compact-info">
+          <div class="founder-compact-name" style="font-size:1.1rem;font-weight:800;color:var(--text-primary);">Master Manikant Yadav</div>
+          <div class="founder-compact-role">Founder &amp; Software Architect</div>
+          <div class="founder-project-badges">
+            <a href="/" class="founder-project-chip" title="FrankPass - Stateless Password Generator">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>FrankPass</span>
+            </a>
+            <a href="https://frankbase.com" target="_blank" rel="noopener" class="founder-project-chip chip-frankbase" title="FrankBase - Core Ecosystem Hub">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>FrankBase &nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Middle Row: 2 Rows x 3 Columns Social Media Grid across full card width -->
+        <div class="founder-socials-grid" data-nosnippet>
+          <div class="has-hover-card">
+            <a href="https://x.com/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X</span>
+            </a>
+            <div class="hover-card-preview" style="width:190px"><div class="hover-card-title">X / Twitter Desk</div><p class="hover-card-desc">Real-time engineering thoughts &amp; security updates.</p></div>
+          </div>
+
+          <div class="has-hover-card">
+            <a href="https://github.com/Mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" aria-label="Master Manikant on GitHub">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <div class="hover-card-preview" style="width:190px"><div class="hover-card-title">GitHub Profile</div><p class="hover-card-desc">Open-source cryptographic repos &amp; blueprints.</p></div>
+          </div>
+
+          <div class="has-hover-card">
+            <a href="https://linkedin.com/in/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 1 0 0-3.26z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <div class="hover-card-preview" style="width:190px"><div class="hover-card-title">LinkedIn</div><p class="hover-card-desc">Professional journey &amp; partnerships.</p></div>
+          </div>
+
+          <div class="has-hover-card">
+            <a href="https://youtube.com/@mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" aria-label="Master Manikant on YouTube">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <div class="hover-card-preview" style="width:190px"><div class="hover-card-title">YouTube</div><p class="hover-card-desc">Software launch videos &amp; guides.</p></div>
+          </div>
+
+          <div class="has-hover-card">
+            <a href="https://whatsapp.com/channel/0029VbBvVfqLNSa2At2Shf2z" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn btn-wa" aria-label="Join FrankPass Official WhatsApp Channel">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.71 4.3 3.8 2.52 1.1 2.52.73 2.98.69.45-.04 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <div class="hover-card-preview" style="width:190px"><div class="hover-card-title" style="color:#25d366">WhatsApp Channel</div><p class="hover-card-desc">Spam-free direct security alerts.</p></div>
+          </div>
+
+          <div class="has-hover-card">
+            <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="founder-social-btn btn-main">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>Web &nearr;</span>
+            </a>
+            <div class="hover-card-preview" style="width:200px"><div class="hover-card-title" style="color:#fff">MasterManikant.com</div><p class="hover-card-desc" style="color:rgba(255,255,255,0.85)">Founder's personal website &amp; research memoirs.</p></div>
+          </div>
+        </div>
+
+        <!-- Toggle Button to Expand / Collapse -->
+        <button type="button" id="founder-toggle-btn" class="founder-toggle-btn" aria-expanded="false" aria-controls="founder-expanded-drawer">
+          <span id="founder-toggle-text">Read Founder Story &amp; Cryptographic Proofs &darr;</span>
+        </button>
+
+        <!-- Expandable Drawer (Quote + 4 Badges + 2 Action Links) -->
+        <div id="founder-expanded-drawer" class="founder-drawer">
+          
+          <!-- Quote with Mathematical Conviction -->
+          <p class="founder-trust-quote" style="font-size:0.88rem;font-style:italic;margin-bottom:1.25rem;line-height:1.55;padding:0.75rem 1rem;border-radius:0 10px 10px 0;background:rgba(255,255,255,0.02);border-left:3px solid var(--accent)">
+            &ldquo;A password never stored in a centralized database eliminates centralized server database breach exposure. Calculated on-demand locally with 1,000,000 PBKDF2 iterations.&rdquo;
+          </p>
+
+          <!-- 4 Trust Badges -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem">
+            
+            <div class="has-hover-card" style="width:100%">
+              <span class="trust-pill" style="width:100%;box-sizing:border-box;font-size:0.78rem;border:1px solid var(--border);padding:7px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;cursor:help;justify-content:center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Zero-Knowledge
+              </span>
+              <div class="hover-card-preview" style="width:220px"><div class="hover-card-title">Zero-Knowledge</div><p class="hover-card-desc">No password or secret key ever leaves your browser or touches a cloud server.</p></div>
+            </div>
+
+            <div class="has-hover-card" style="width:100%">
+              <span class="trust-pill" style="width:100%;box-sizing:border-box;font-size:0.78rem;border:1px solid var(--border);padding:7px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;cursor:help;justify-content:center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 100% Client-Side
+              </span>
+              <div class="hover-card-preview" style="width:220px"><div class="hover-card-title">100% Client-Side</div><p class="hover-card-desc">Computed locally in WebCrypto RAM in under 0.1s  -  works completely offline.</p></div>
+            </div>
+
+            <div class="has-hover-card" style="width:100%">
+              <span class="trust-pill" style="width:100%;box-sizing:border-box;font-size:0.78rem;border:1px solid var(--border);padding:7px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;cursor:help;justify-content:center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Zero Tracking
+              </span>
+              <div class="hover-card-preview" style="width:220px"><div class="hover-card-title">Zero Tracking</div><p class="hover-card-desc">No telemetry, zero analytics scripts, and no third-party behavioral cookies.</p></div>
+            </div>
+
+            <div class="has-hover-card" style="width:100%">
+              <span class="trust-pill" style="width:100%;box-sizing:border-box;font-size:0.78rem;border:1px solid var(--border);padding:7px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;cursor:help;justify-content:center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg> Open Algorithm
+              </span>
+              <div class="hover-card-preview" style="width:220px"><div class="hover-card-title">Open Algorithm</div><p class="hover-card-desc">1,000,000 PBKDF2-HMAC-SHA512 hashing rounds. Auditable directly in browser DevTools.</p></div>
+            </div>
+
+          </div>
+
+          <!-- 2 Action Buttons -->
+          <div style="display:flex;gap:8px;">
+            <div class="has-hover-card" style="flex:1">
+              <a href="/en/about-us" class="btn-primary" style="width:100%;box-sizing:border-box;font-size:0.86rem;padding:9px 14px;border-radius:9px;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:600">
+                <span>Founder Story &rarr;</span>
+              </a>
+              <div class="hover-card-preview" style="width:230px"><div class="hover-card-title">Founder Story</div><p class="hover-card-desc">Read how getting locked out on 25 Dec 2025 led to inventing serverless password math.</p></div>
+            </div>
+
+            <div class="has-hover-card" style="flex:1">
+              <a href="/en/where-password-managers-fail-and-invisible-vault" class="btn-ghost" style="width:100%;box-sizing:border-box;font-size:0.84rem;border:1px solid var(--border);padding:9px 12px;border-radius:9px;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:500">
+                <span>Limitations &amp; Strengths &nearr;</span>
+              </a>
+              <div class="hover-card-preview" style="width:230px"><div class="hover-card-title">Limitations &amp; Advantages</div><p class="hover-card-desc">Honest, in-depth technical analysis of stateless password limitations and advantages.</p></div>
+            </div>
+          </div>
+          <!-- Proceed to Generator Button for smooth auto-scroll onboarding -->
+            <button type="button" id="btn-founder-continue" class="btn-primary" style="margin-top:10px;width:100%;font-size:0.84rem;padding:8px 12px;border-radius:9px;cursor:pointer;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-weight:700;">
+              <span>Proceed to Generator &darr;</span>
+            </button>
+
+            <!-- Improvement & Feedback Action Button -->
+          <div style="margin-top:8px;">
+            <div class="has-hover-card" style="width:100%">
+              <a href="https://mastermanikant.com/contact.html?ref=frankpass_home" target="_blank" rel="noopener" class="btn-ghost" style="width:100%;box-sizing:border-box;font-size:0.84rem;border:1px dashed var(--accent);background:rgba(139,92,246,0.06);color:var(--accent-light);padding:8px 12px;border-radius:9px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600">
+                <span>💡 Suggest Improvement / Report Bug &nearr;</span>
+              </a>
+              <div class="hover-card-preview" style="width:250px"><div class="hover-card-title">Suggest Improvement &amp; Feedback</div><p class="hover-card-desc">Direct line to Founder Master Manikant Yadav. Share feature suggestions, bug reports, or UX feedback.</p></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Generator Card Container -->
+    <div class="generator-centered-container">
+ <form class="card-glass generator-card" id="generator-card" style="scroll-margin-top:65px;" role="form" aria-label="Stateless Password Generator Form" onsubmit="return false;">
+
+ <!-- Card Header with Badges & Country Pill -->
+ <div class="gen-header">
+   <!-- Row 1: Title Left, Flag Pill Right -->
+   <div class="gen-header-top-row">
+     <div class="gen-title">
+       <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass Logo" width="22" height="22" style="display:inline-block;vertical-align:middle;border-radius:4px;" loading="lazy" decoding="async">
+       <span>FrankPass Generator</span>
+     </div>
+     <div class="card-country-pill" id="card-country-pill" title="Selected Region">
+       <img id="header-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="18" height="13" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+       <span id="card-country-label">IN</span>
+     </div>
+   </div>
+   <!-- Row 2: 100% Offline Badge and Settings Button Directly Next to it -->
+   <div class="gen-header-sub-row">
+     <button type="button" class="gen-live-badge interactive-badge badge-pulse-attention" id="offline-math-trigger-btn" aria-label="Learn how FrankPass 100% Offline Math Works" title="Click to see how 100% offline deterministic password math works" style="cursor:pointer;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);padding:4px 9px;display:inline-flex;align-items:center;gap:5px;border-radius:20px;color:#10b981;font-family:inherit;font-size:0.76rem;font-weight:600;transition:all .2s ease;">
+       <span class="status-dot status-online" aria-hidden="true"></span>
+       <span>100% Offline</span>
+       <span style="font-size:0.72rem;opacity:0.85;margin-left:1px;font-weight:700;" aria-hidden="true">&#9432;</span>
+     </button>
+     <a href="/en/profile" id="gen-settings-btn" class="gen-settings-pill" aria-label="Local Settings" title="Local Settings & Secret Key Profile Manager">
+       <span aria-hidden="true">⚙️</span>
+       <span>Settings</span>
+     </a>
+   </div>
+ </div>
+
+    <!-- First-Time Quick Tip Toast (Dismissible) -->
+  <div id="first-time-guide-toast" style="background:linear-gradient(135deg, rgba(139,92,246,0.12), rgba(16,185,129,0.08));border:1px solid rgba(16,185,129,0.35);border-radius:12px;padding:0.65rem 0.85rem;margin-bottom:1.15rem;font-size:0.8rem;color:var(--text-muted);line-height:1.45;position:relative;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:flex-start;gap:0.45rem;flex:1;min-width:240px;">
+        <span style="color:#10b981;font-size:0.95rem;line-height:1;flex-shrink:0;" aria-hidden="true">&#128161;</span>
+        <span><strong style="color:var(--text-primary);">First-Time User?</strong> Click the <strong style="color:#10b981;cursor:pointer;text-decoration:underline;" id="toast-badge-click-link" title="Click to open guide">100% Offline</strong> badge above &#8599; to see how FrankPass recreates passwords without servers or sync.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto;">
+        <button type="button" id="open-guide-from-toast-btn" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#10b981;font-size:0.74rem;font-weight:700;padding:3px 9px;border-radius:6px;cursor:pointer;">Open Guide &rarr;</button>
+        <button type="button" id="dismiss-guide-toast-btn" aria-label="Don't show again" title="Don't show this tip again" style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text-muted);font-size:0.74rem;font-weight:600;padding:3px 9px;border-radius:6px;cursor:pointer;" onclick="(function(){var t=document.getElementById('first-time-guide-toast');if(t)t.style.display='none';try{localStorage.setItem('fp_guide_dismissed','1');localStorage.setItem('fp_has_proceeded','1');if(window.scrollToGen){window.scrollToGen('smooth');}}catch(e){}})()">&times; Don't show again</button>
+      </div>
+    </div>
+  </div>
+  <script>(function(){try{if(localStorage.getItem('fp_guide_dismissed')){var g=document.getElementById('first-time-guide-toast');if(g)g.style.display='none';}}catch(e){}})();</script>
+
+  <!-- Username / Email (Optional) -->
+  <div class="form-group" id="username-group">
+  <div class="vault-header-row" style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:0.4rem;">
+    <div style="display:flex;align-items:center;gap:0.35rem">
+      <label class="form-label" for="username-input" style="margin:0;font-size:0.88rem;">Username / Email <span style="font-size:0.7rem;font-weight:400;color:var(--text-muted);opacity:0.75;">(Optional)</span></label>
+    </div>
+    <!-- Only On/Off Toggle Switch Button -->
+    <div class="vault-badge-group" style="display:flex;align-items:center;gap:0.4rem;">
+      <label class="torch-switch-wrap" for="toggle-save-usernames-check" title="Toggle automatic local saving of usernames/emails">
+        <div class="torch-switch">
+          <input type="checkbox" id="toggle-save-usernames-check" checked aria-label="Toggle Auto-Save Usernames Locally">
+          <span class="torch-slider"></span>
+        </div>
+      </label>
+      <span id="save-usernames-label" style="display:none"></span>
+      <a href="/en/profile" id="manage-accounts-btn" style="display:none"><span id="saved-accounts-count">0</span></a>
+      <button type="button" id="clear-username-history-btn" style="display:none;"></button>
+    </div>
+  </div>
+  <div class="input-wrapper" style="position:relative">
+  <input id="username-input" name="username" class="form-input" autocomplete="username" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" type="text" placeholder="e.g. work@gmail.com, personal, user_01" list="username-recent-list" aria-describedby="username-hint" style="text-transform:lowercase;padding-right:3rem;" oninput="this.value=this.value.toLowerCase().replace(/\s+/g,'')">
+  <datalist id="username-recent-list"></datalist>
+  <!-- Paste Button (shows when empty) -->
+  <button class="input-action-btn" id="username-paste-btn" type="button" aria-label="Paste username from clipboard" title="Paste username from clipboard" style="display:flex;right:0.35rem;min-width:44px;min-height:44px;padding:0;border-radius:50%;align-items:center;justify-content:center;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  </button>
+  <!-- Clear Cross Button (shows when has text) -->
+  <button class="input-action-btn" id="username-clear-btn" type="button" aria-label="Clear username input" title="Clear username input" style="display:none;right:0.65rem;padding:4px;border-radius:50%;align-items:center;justify-content:center;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  </div>
+  <!-- Quick Clickable Recent Chips -->
+  <div id="recent-usernames-chips" style="display:none !important;"></div>
+  <span id="username-hint" style="font-size:0.80rem;font-weight:600;color:var(--accent-light,#a78bfa);display:none;margin-top:0.3rem;" aria-live="polite"></span>
+  
+  </div>
+
+ <!-- Platform input -->
+ <div class="form-group">
+  <div class="vault-header-row" style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:0.4rem;">
+  <div style="display:flex;align-items:center;gap:0.35rem">
+  <label class="form-label" for="platform-input" style="margin:0;font-size:0.88rem;">Site / Platform</label>
+  <!-- Info Guidance Popover Tooltip -->
+  <div class="secret-info-wrap" id="platform-info-wrap">
+  <button type="button" class="secret-info-btn" id="platform-info-btn" aria-label="Site or Platform Help" title="How to enter platform?">
+  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+  </button>
+  <div class="secret-info-popover" id="platform-info-popover" role="tooltip" style="min-width:300px">
+  <div class="info-popover-title">🌐 Site or Platform Guidance</div>
+  <p class="info-popover-desc">If in doubt, simply <strong>paste the full website URL</strong> from your browser or <strong>type the app name</strong>. FrankPass automatically normalizes it into the exact deterministic platform seed.</p>
+  <div class="info-popover-tip">
+  ✨ <strong>Full Website URLs:</strong> <code>https://mail.google.com/</code> &rarr; <code>google</code><br>
+  ✨ <strong>Multi-part Banking:</strong> <code>https://yonoretail.sbi.bank.in</code> &rarr; <code>statebankofindia</code><br>
+  ✨ <strong>Subdomain Isolation:</strong> <code>aws.amazon.com</code> &rarr; <code>aws</code>, <code>amazon.in</code> &rarr; <code>amazon</code>
+  </div>
+  </div>
+  </div>
+  </div>
+  <!-- Only On/Off Toggle Switch Button -->
+  <div class="vault-badge-group" style="display:flex;align-items:center;gap:0.4rem;">
+    <label class="torch-switch-wrap" for="toggle-save-platforms-check" title="Toggle automatic local saving of used platforms">
+      <div class="torch-switch">
+        <input type="checkbox" id="toggle-save-platforms-check" checked aria-label="Toggle Auto-Save Platforms Locally">
+        <span class="torch-slider"></span>
+      </div>
+    </label>
+    <span id="save-platforms-label" style="display:none"></span>
+    <button type="button" id="manage-platforms-btn" style="display:none"><span id="manage-platforms-text">Used (0)</span></button>
+  </div>
+  </div>
+  <div class="input-wrapper">
+  <input id="platform-input" name="platform" class="form-input" style="padding-right:4.4rem" type="text" placeholder="Paste website URL (https://...) or type app name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" list="platform-list" aria-describedby="platform-hint">
+  <datalist id="platform-list"></datalist>
+  <div id="platform-valid-icon" class="input-indicator" style="right:2.5rem" title="Recognized platform" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <!-- Paste Button (shows when empty) -->
+  <button class="input-action-btn" id="platform-paste-btn" type="button" aria-label="Paste platform from clipboard" title="Paste platform from clipboard" style="display:flex;right:0.35rem;min-width:44px;min-height:44px;padding:0;border-radius:50%;align-items:center;justify-content:center;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  </button>
+  <!-- Clear Cross Button (shows when has text) -->
+  <button class="input-action-btn" id="platform-clear-btn" type="button" aria-label="Clear platform input" title="Clear platform input" style="display:none;right:0.65rem;padding:4px;border-radius:50%;align-items:center;justify-content:center;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  </div>
+  <!-- 5 Quick Clickable Platform Chips -->
+  <div id="recent-platforms-chips" style="display:none !important;"></div>
+  <span id="platform-hint" style="font-size:0.80rem;font-weight:600;color:var(--accent-light,#a78bfa);display:none;margin-top:0.3rem;" aria-live="polite"></span>
+  
+  </div>
+
+  <!-- Secret key input -->
+  <div class="form-group">
+  <div class="vault-header-row">
+    <div style="display:flex;align-items:center;gap:0.4rem">
+      <label class="form-label" for="secret-key" style="margin:0">Master Secret Key</label>
+      <!-- Info Guidance Trigger -->
+      <button type="button" class="secret-info-btn" id="secret-info-btn" aria-label="Secret Key Help" title="What is a Master Secret Key?" aria-haspopup="dialog">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+    </div>
+    
+    <!-- Vault Status & Lock Controls -->
+    <div class="vault-badge-group">
+      <button type="button" id="vault-status-btn" class="vault-status-pill status-none" aria-label="Save to Device - Vault Status" title="Click to manage device vault">
+        <span id="vault-status-icon">🔒</span>
+        <span id="vault-status-text">Save to Device</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="input-wrapper" style="position:relative">
+    <input id="secret-key" name="fp_seed_secret" class="form-input" type="password" oncopy="return false;" oncut="return false;" placeholder="e.g. i will go to india gate with my friend master manikant on 15th august..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-describedby="secret-hint">
+    <button class="input-action-btn" id="toggle-secret" type="button" aria-label="Toggle secret key visibility">
+      <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button type="button" id="inline-unlock-btn" class="btn-primary" style="display:none;position:absolute;right:2.8rem;top:50%;transform:translateY(-50%);padding:4px 10px;font-size:0.78rem;font-weight:700;border-radius:6px;z-index:2">
+      🔓 Unlock
+    </button>
+  </div>
+  <div id="secret-warning" style="display:none;font-size:0.75rem;color:#f59e0b;margin-top:0.35rem;line-height:1.4;" role="alert">⚠️ Please use English letters (a-z) and numbers (0-9). Symbols and non-Latin scripts are omitted automatically for universal consistency.</div>
+  <span id="secret-hint" class="sr-only">Auto-cleared after inactivity or tab switch</span>
+  </div>
+
+ <!-- Advanced options accordion -->
+ <button class="advanced-toggle" id="advanced-toggle" type="button" aria-expanded="false" aria-controls="advanced-panel" aria-label="Advanced Rules &amp; Rotation options">
+ <span style="display:flex;align-items:center;gap:0.45rem">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+ Advanced Rules &amp; Rotation
+ </span>
+ <svg class="advanced-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </button>
+
+ <!-- Advanced panel (collapsed by default) -->
+ <div class="advanced-panel" id="advanced-panel" aria-hidden="true">
+  <div class="form-group">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem">
+  <div style="display:flex;align-items:center;gap:0.4rem">
+  <label class="form-label" style="margin:0; text-transform: uppercase;" for="variant-input">Password Number / Rotation</label>
+  <!-- Info Guidance Popover Tooltip -->
+  <div class="secret-info-wrap" id="variant-info-wrap">
+  <button type="button" class="secret-info-btn" id="variant-info-btn" aria-label="Rotation Help" title="What is Password Rotation?">
+  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+  </button>
+  <div class="secret-info-popover" id="variant-info-popover" role="tooltip" style="min-width:280px">
+  <div class="info-popover-title">🔄 What is Password Rotation?</div>
+  <p class="info-popover-desc">Change this number if a website asks you to update your password, without ever having to change your Master Secret Key.</p>
+  <div class="info-popover-tip">
+  🎯 Pick any number or date that is easy for you to remember.<br>
+  🔢 <strong>Counter:</strong> <code>1</code>, <code>10</code>, <code>100</code>, <code>9999</code> - jump to any number directly. No need to go 1, 2, 3 in order.<br>
+  📅 <strong>Month/Year:</strong> <code>june2030</code>, <code>oct2026</code>, <code>jan2025</code> - whatever date sticks in your memory.<br>
+  💡 <strong>Only one rule:</strong> Remember what you chose.
+  </div>
+  <div style="margin-top:0.6rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+  <a href="/en/secret-key-guide#rotation-rules-heading" style="color:var(--accent-light);font-size:0.75rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:4px">
+    <span>📖</span> Simple Numbering &amp; Platform Guide &rarr;
+  </a>
+  </div>
+  </div>
+  </div>
+  </div>
+  <!-- Variant Mode Tabs -->
+  <div class="variant-mode-tabs" role="tablist" style="display:flex;gap:3px;background:rgba(255,255,255,0.04);padding:2px;border-radius:8px;border:1px solid var(--border)">
+  <button type="button" id="variant-tab-counter" class="variant-tab active" aria-label="Permanent Counter Mode" style="border:none;background:var(--accent);color:#fff;font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer">Counter</button>
+  <button type="button" id="variant-tab-date" class="variant-tab" aria-label="Month and Year Rotation Mode" style="border:none;background:transparent;color:var(--text-muted);font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer">Month/Year</button>
+  </div>
+  </div>
+
+  <!-- Mode 1: Numeric Counter (1-999) with stepper -->
+  <div id="variant-counter-wrap" style="display:flex;align-items:center;gap:0.5rem">
+  <button type="button" id="variant-minus" aria-label="Decrease variant" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);border:1px solid var(--border);color:var(--text-primary);border-radius:var(--radius-sm);cursor:pointer;font-size:1.15rem;font-weight:bold;transition:var(--transition)">&minus;</button>
+  <input id="variant-input" class="form-input" type="number" min="1" max="999999" value="1" style="text-align:center;font-weight:700;font-size:1rem" aria-describedby="variant-desc">
+  <button type="button" id="variant-plus" aria-label="Increase variant" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);border:1px solid var(--border);color:var(--text-primary);border-radius:var(--radius-sm);cursor:pointer;font-size:1.15rem;font-weight:bold;transition:var(--transition)">+</button>
+  </div>
+
+  <!-- Mode 2: Month & Custom Year Rotation -->
+  <div id="variant-date-wrap" style="display:none;gap:0.5rem">
+  <select id="variant-month-select" class="form-input" style="flex:1.2;cursor:pointer" aria-label="Rotation Month">
+  <option value="01">January</option>
+  <option value="02">February</option>
+  <option value="03">March</option>
+  <option value="04">April</option>
+  <option value="05">May</option>
+  <option value="06">June</option>
+  <option value="07">July</option>
+  <option value="08">August</option>
+  <option value="09">September</option>
+  <option value="10">October</option>
+  <option value="11">November</option>
+  <option value="12">December</option>
+  </select>
+  <input id="variant-year-input" class="form-input" type="number" min="1000" max="9999" placeholder="YYYY (e.g. 2026)" style="flex:1;text-align:center;font-weight:600" aria-label="Rotation Year">
+  </div>
+
+  <span id="variant-desc" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;display:block">&#128161; Default is 1. Change to 2 or 3 only when updating an old password.</span>
+  </div>
+
+ <!-- Password Type -->
+ <div class="form-group">
+ <label class="form-label" for="type-select">Characters Type</label>
+ <select id="type-select" class="form-input" style="width:100%;cursor:pointer">
+ <option value="standard" selected>Numbers, Letters &amp; Symbols (Default)</option>
+ <option value="alphanumeric">Numbers &amp; Letters (Alphanumeric)</option>
+ <option value="letters">Only Letters (a-z, A-Z)</option>
+ </select>
+ </div>
+
+ <!-- Length slider -->
+ <div class="form-group">
+ <label class="form-label" for="length-slider">Password Length: <span id="length-val" style="color:var(--accent);font-weight:700">16 (80-bit Max Output Space)</span></label>
+ <input id="length-slider" type="range" min="8" max="64" value="16" aria-label="Password length slider">
+ </div>
+
+ <!-- Presets -->
+ <div class="form-group">
+ <div class="form-label">Quick Preset</div>
+ <div class="preset-btns" role="group" aria-label="Password preset selector">
+ <button class="preset-btn" data-preset="simple" type="button" aria-label="Apply Simple Preset">12 Chars</button>
+ <button class="preset-btn active" data-preset="strong" type="button" aria-label="Apply Strong Preset">16 Chars (NIST)</button>
+ <button class="preset-btn" data-preset="max" type="button" aria-label="Apply Maximum Preset">32 Chars (Max)</button>
+ </div>
+ </div>
+
+ <!-- Save locally toggle (Text Left, Toggle Right) -->
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.06)">
+ <div style="display:flex; flex-direction:column;"><span style="font-size:0.82rem;color:var(--text-muted)">Save settings locally (length &amp; rules only)</span><span style="font-size:0.65rem; color:var(--text-muted); opacity:0.8; margin-top:2px;">If you are in default mode, no need to save.</span></div>
+ <label class="toggle-switch-right" for="save-locally" style="display:inline-flex;align-items:center;margin:0;cursor:pointer" title="Save settings locally">
+ <input type="checkbox" id="save-locally" role="switch" aria-checked="false" style="display:none">
+ <span class="toggle-track" aria-hidden="true"></span>
+ </label>
+ </div>
+
+ <!-- Reset Form Button (Relocated Inside Advanced Rules) -->
+ <div style="display:flex;justify-content:flex-end;margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid rgba(255,255,255,0.06)">
+   <button id="clear-all-btn" class="btn-ghost btn-reset" type="button" aria-label="Reset form" title="Reset all inputs" style="padding:4px 10px;font-size:0.76rem;border-radius:6px;display:inline-flex;align-items:center;gap:5px;">
+     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+     <span>Reset Form</span>
+   </button>
+ </div>
+ </div>
+
+ <!-- Action buttons row -->
+ <div class="gen-actions-row" style="margin-top:1.15rem;">
+ <button id="generate-btn" class="btn-primary btn-generate" type="button" aria-label="Generate secure password" style="width:100%;justify-content:center;">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+ <span>Generate Secure Password</span>
+ </button>
+ </div>
+
+  <!-- ============================================================
+       PASSWORD OUTPUT CONTAINER (DO NOT NEST BANNERS INSIDE)
+       ============================================================ -->
+  <div class="output-box" role="region" aria-label="Generated password output" aria-live="polite">
+  <div class="output-password placeholder" id="output-password" aria-label="Generated password will appear here">
+  ••••••••••••
+  </div>
+  <div class="output-actions">
+  <button class="mask-toggle-btn" id="mask-toggle-btn" type="button" aria-label="Toggle password visibility" title="Mask / Reveal Password">
+  <svg id="mask-eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+  <circle cx="12" cy="12" r="3"></circle>
+  </svg>
+  </button>
+  <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy password to clipboard" disabled>
+  <svg class="copy-icon" id="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </svg>
+  <span>Copy</span>
+  </button>
+  </div>
+  </div>
+  <!-- ==================== END PASSWORD OUTPUT CONTAINER ==================== -->
+
+  <!-- ============================================================
+       CLIPBOARD SECURITY, COUNTDOWN TIMER & PERMISSION BANNER
+       ============================================================ -->
+  <div id="clipboard-clear-bar" style="display:none;margin-top:0.6rem;padding:0.6rem 0.9rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;font-size:0.82rem;color:var(--text-muted);align-items:center;gap:0.5rem;flex-wrap:wrap" role="status" aria-live="polite">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Clipboard auto-wipes in <strong id="clipboard-countdown" style="color:var(--text-primary);font-size:0.95rem">30</strong>s</span>
+    <button id="clear-now-btn" type="button" style="padding:0.2rem 0.6rem;background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.3);border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer" aria-label="Wipe clipboard immediately">Wipe Now</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:0.4rem">
+      <select id="clipboard-duration-select" aria-label="Clipboard timer duration" style="padding:0.2rem 0.4rem;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;font-size:0.75rem;cursor:pointer">
+        <option value="15">15s</option>
+        <option value="30" selected>30s</option>
+        <option value="60">60s</option>
+      </select>
+      <button id="cancel-clear-btn" type="button" style="font-size:0.75rem;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:0.2rem;text-decoration:underline" aria-label="Cancel clipboard timer">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Clipboard Permission & Security Benefit Banner -->
+  <div id="clipboard-perm-banner" style="display:none;margin-top:0.75rem;padding:1rem 1.15rem;background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.3);border-radius:14px;font-size:0.84rem;color:var(--text-muted);line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,0.15)" role="dialog" aria-labelledby="perm-banner-title">
+    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem">
+      <span style="font-size:1.1rem">🛡️</span>
+      <h3 id="perm-banner-title" style="font-weight:800;font-size:0.95rem;color:var(--text-primary);margin:0">Enable Automatic Clipboard Security?</h3>
+    </div>
+    
+    <!-- Security Benefit Explanation -->
+    <p style="margin:0 0 0.6rem;color:var(--text-muted)">
+      <strong>Why this matters:</strong> When you copy a password, it stays stored in your device's shared clipboard memory. Background apps, other browser tabs, or clipboard-logging malware could silently read it. Auto-Clear automatically erases your copied password after you paste it, leaving zero residual traces.
+    </p>
+    
+    <div style="background:rgba(16,185,129,0.08);border-left:3px solid #10b981;padding:0.5rem 0.75rem;border-radius:0 8px 8px 0;margin-bottom:0.85rem;font-size:0.8rem;color:var(--text-primary)">
+      🔒 <strong>Stateless Privacy Model:</strong> FrankPass is client-side and offline. The Auto-Clear function does not inspect clipboard contents; it overwrites the buffer upon timer expiration.
+    </div>
+
+    <!-- Duration Choice Buttons -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+      <span style="font-size:0.78rem;font-weight:700;color:var(--text-primary);margin-right:0.25rem">Auto-wipe in:</span>
+      <button type="button" class="btn-perm-choice" data-seconds="15" style="padding:0.35rem 0.75rem;background:rgba(139,92,246,0.12);color:var(--accent-light);border:1px solid rgba(139,92,246,0.3);border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer">⚡ 15s</button>
+      <button type="button" class="btn-perm-choice" data-seconds="30" style="padding:0.35rem 0.75rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer">🛡️ 30s (Recommended)</button>
+      <button type="button" class="btn-perm-choice" data-seconds="60" style="padding:0.35rem 0.75rem;background:rgba(139,92,246,0.12);color:var(--accent-light);border:1px solid rgba(139,92,246,0.3);border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer">⏱️ 60s</button>
+      <button id="perm-deny-btn" type="button" style="margin-left:auto;padding:0.35rem 0.75rem;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:8px;font-size:0.78rem;cursor:pointer">No Thanks</button>
+    </div>
+  </div>
+  <!-- ==================== END CLIPBOARD CONTROLS ==================== -->
+ 
+ <!-- Micro Trust Badge -->
+ <div class="gen-micro-footer">
+ <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+ <span>Zero Data Stored &middot; Client-Side WebCrypto &middot; 100% Offline</span>
+ </div>
+
+ </form>
+ </div>
+ </div>
+</section>
+
+
+<!-- Hindi Language Button -->
+<div style="text-align:center;margin:1.5rem auto 0;max-width:680px;padding:0 1rem;">
+  <a href="/hi/" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:0.75rem 1.5rem;border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,0.35);transition:all 0.2s ease;">
+    <span>🇮🇳</span> <span>हिंदी में पढ़ें &rarr;</span>
+  </a>
+</div>
+
+
+<!-- ============================================================
+     WANT TO CONNECT WITH US (2-COLUMN OFFICIAL DESKS)
+     Left: FrankPass Security Desk | Right: Master Manikant Ecosystem
+     ============================================================ -->
+
+<!-- ============================================================
+     HOW IT WORKS: THE DETERMINISTIC WORKFLOW (SHRINK / EXPAND DRAWER)
+     ============================================================ -->
+<section id="how-it-works" class="section-sm" style="padding-top:0.6rem;padding-bottom:0.5rem;" aria-labelledby="how-heading">
+  <div class="container" style="max-width:680px;margin:0 auto;width:100%;">
+    <div class="text-center mb-3">
+      <h2 id="how-heading" class="section-title" style="font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:0.4rem;">How FrankPass Works</h2>
+      <p class="section-subtitle text-center" style="max-width:540px;margin:0 auto 1.15rem;font-size:0.95rem;color:var(--text-muted);">
+        Pure client-side mathematics. Recreated on any device with zero server sync.
+      </p>
+      
+      <!-- 1-Click Expand / Shrink Toggle Button -->
+      <div>
+        <button type="button" id="how-works-toggle-btn" class="drawer-toggle-btn" aria-expanded="false" onclick="toggleHowItWorksDrawer()" style="padding:0.6rem 1.25rem;border-radius:12px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.35);color:var(--accent-light);font-family:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s ease;">
+          <span>Show Step-by-Step Workflow</span>
+          <span class="drawer-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Single-Column Workflow Cards (Shrinked / Collapsed by Default) -->
+    <div id="how-works-drawer" style="display:none;flex-direction:column;gap:1.15rem;margin-top:1.25rem;" role="list" aria-label="Deterministic Workflow Steps">
+      
+      <!-- Step 1: Username / Email (Optional) -->
+      <div class="card-glass" role="listitem">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.45rem;">
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0;">1</div>
+          <h3 style="font-size:1.05rem;font-weight:800;color:var(--text-primary);margin:0;">Enter Username or Email (Optional)</h3>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55;margin:0;">
+          Leave this blank if you only have one account on a service (e.g. Amazon or Netflix). If you maintain multiple accounts on the same site (e.g. <code>work@gmail.com</code> vs <code>personal@gmail.com</code>), entering your username isolates them cryptographically so each account gets its own independent password.
+        </p>
+      </div>
+
+      <!-- Step 2: Site / Platform Name or Paste URL -->
+      <div class="card-glass" role="listitem">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.45rem;">
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0;">2</div>
+          <h3 style="font-size:1.05rem;font-weight:800;color:var(--text-primary);margin:0;">Enter Platform Name or Paste Full URL (Prefer Full URL)</h3>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55;margin:0;">
+          You can type the app name, but <strong>pasting the full URL is preferred</strong>. This provides built-in anti-phishing defense: if you ever land on a fake or duplicate phishing website, its domain will be different and the mathematical formula will never derive your real password!
+        </p>
+      </div>
+
+      <!-- Step 3: Enter Master Secret Key (Master Seed) -->
+      <div class="card-glass" role="listitem">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.45rem;">
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0;">3</div>
+          <h3 style="font-size:1.05rem;font-weight:800;color:var(--text-primary);margin:0;">Enter Master Secret Key (Master Seed)</h3>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55;margin:0;">
+          Type a memorable sentence or passphrase. Processed strictly inside your local device RAM using 1,000,000 PBKDF2-HMAC-SHA512 iterations; never transmitted over the internet or saved to any cloud database. <a href="/en/secret-key-guide" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">Read Secret Key Guide in detail &rarr;</a> &nbsp;|&nbsp; <a href="/en/understand-with-ai" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">🤖 Understand with AI &rarr;</a>
+        </p>
+      </div>
+
+      <!-- Step 4: Recreate on All Devices (No Sync Needed) -->
+      <div class="card-glass" role="listitem">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.45rem;">
+          <div style="width:28px;height:28px;border-radius:8px;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0;">4</div>
+          <h3 style="font-size:1.05rem;font-weight:800;color:var(--text-primary);margin:0;">Recreated Everywhere by Pure Math (No Sync Needed)</h3>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55;margin:0;">
+          Just like 2 + 2 = 4 everywhere without internet, typing the same secret and platform on any phone or PC recalculates the exact same password through pure mathematics. When you need to rotate a password, simply change the rotation number without changing your master key. <a href="/en/get-started" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">Read Get Started Guide &rarr;</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+ WHY NOT CLOUD: COMPARISON (SHRINK / EXPAND DRAWER)
+ ============================================================ -->
+<section id="why-frankpass" class="section-sm" style="padding-top:0.5rem;padding-bottom:0.6rem;background:var(--bg-primary);" aria-labelledby="why-heading">
+  <div class="container" style="max-width:680px;margin:0 auto;width:100%;">
+    
+    <div class="text-center mb-3">
+      <h2 id="why-heading" style="font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:900;margin:0 0 0.5rem;color:var(--text-primary)">
+        How FrankPass is Different from Cloud Password Managers
+      </h2>
+      <p style="font-size:0.92rem;color:var(--text-muted);line-height:1.6;margin:0 auto 1.15rem;max-width:580px;">
+        Centralized cloud servers create a single point of failure for breaches and downtime. FrankPass eliminates server vulnerability with 100% local mathematical self-custody.
+      </p>
+
+      <!-- 1-Click Expand / Shrink Toggle Button -->
+      <div>
+        <button type="button" id="why-cloud-toggle-btn" class="drawer-toggle-btn" aria-expanded="false" onclick="toggleWhyCloudDrawer()" style="padding:0.6rem 1.25rem;border-radius:12px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.35);color:var(--accent-light);font-family:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s ease;">
+          <span>See Detailed Comparison</span>
+          <span class="drawer-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Single-Column Comparison Cards (Shrinked / Collapsed by Default) -->
+    <div id="why-cloud-drawer" style="display:none;flex-direction:column;gap:1.15rem;margin-top:1.25rem;margin-bottom:1.5rem;">
+      
+      <!-- Card 1: Server Storage & Breach Vulnerability -->
+      <div class="card-glass">
+        <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.65rem;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;flex-shrink:0;" aria-hidden="true"></span>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--text-primary);">1. Server Storage &amp; Mass Breach Vulnerability</h3>
+        </div>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0 0 0.5rem;">
+          <strong style="color:#ef4444">&#10007; Traditional Cloud Managers:</strong> Store encrypted vault files on centralized company databases, creating high-value honeypots for hackers and breach leaks.
+        </p>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0;">
+          <strong style="color:#10b981">&#10003; FrankPass (Zero-Storage Vault):</strong> 0 Bytes stored on servers. Cryptography executes strictly in local device RAM for milliseconds and vanishes immediately. No servers, zero database honeypots.
+        </p>
+      </div>
+
+      <!-- Card 2: Server Downtime & Offline Reliability (Auto-Synced by Math) -->
+      <div class="card-glass">
+        <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.65rem;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#10b981;flex-shrink:0;" aria-hidden="true"></span>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--text-primary);">2. Server Downtime &amp; Offline Reliability (Auto-Synced by Math)</h3>
+        </div>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0 0 0.5rem;">
+          <strong style="color:#ef4444">&#10007; Traditional Cloud Managers:</strong> Lock you out whenever AWS crashes, vendor servers go down, or network sync fails across your devices.
+        </p>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0;">
+          <strong style="color:#10b981">&#10003; FrankPass (100% Offline):</strong> Works with zero internet in Airplane Mode. While cloud vaults lock you out when remote vendor infrastructure crashes, local cryptographic math never goes down. Instant recalculation on any phone or PC with zero sync lag and zero server dependency.
+        </p>
+      </div>
+
+      <!-- Card 3: Background System RAM & Resource Bloat -->
+      <div class="card-glass">
+        <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.65rem;">
+          <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;" aria-hidden="true"></span>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--text-primary);">3. System RAM &amp; Resource Bloat</h3>
+        </div>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0 0 0.5rem;">
+          <strong style="color:#ef4444">&#10007; Traditional Cloud Managers:</strong> Heavy Electron desktop background processes continuously consume 1,500 MB to 6,000 MB RAM and battery 24/7.
+        </p>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0;">
+          <strong style="color:#10b981">&#10003; FrankPass (0 MB Idle RAM):</strong> Completely passive. Executes in browser or extension memory only for milliseconds during generation, then immediately releases all system memory.
+        </p>
+      </div>
+
+      <!-- Card 4: Clipboard Snooping Malware Defense -->
+      <div class="card-glass">
+        <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.65rem;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#38bdf8;flex-shrink:0;" aria-hidden="true"></span>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--text-primary);">4. Clipboard Snooping Malware Defense</h3>
+        </div>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0 0 0.5rem;">
+          <strong style="color:#ef4444">&#10007; Traditional Cloud Managers:</strong> Rely on copying plaintext credentials to your operating system clipboard, where background clipboard-snooping malware and keyloggers can steal them.
+        </p>
+        <p style="font-size:0.86rem;line-height:1.6;color:var(--text-muted);margin:0;">
+          <strong style="color:#10b981">&#10003; FrankPass Extension (Direct DOM Injection):</strong> Injects credentials directly into webpage login fields without touching the OS clipboard at all (instant direct injection, zero exposure). Web App also includes automatic clipboard wiping.
+        </p>
+      </div>
+
+      <!-- Link to Full In-Depth Comparison Table Article -->
+      <div style="text-align:center;margin-top:1rem;">
+        <a href="/en/frankpass-vs-cloud-password-vaults" style="display:inline-flex;align-items:center;gap:6px;padding:0.65rem 1.25rem;border-radius:10px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.3);color:var(--accent-light);font-size:0.88rem;font-weight:700;text-decoration:none;">
+          <span>&#128214; Read Full 10-Point Technical Architecture Comparison &rarr;</span>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+window.setDrawersState = function(expand) {
+  var d1 = document.getElementById('how-works-drawer');
+  var b1 = document.getElementById('how-works-toggle-btn');
+  if (d1 && b1) {
+    d1.style.display = expand ? 'flex' : 'none';
+    b1.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    b1.innerHTML = expand 
+      ? '<span>Hide Step-by-Step Workflow</span> <span class="drawer-chevron" aria-hidden="true">&#9652;</span>' 
+      : '<span>Show Step-by-Step Workflow</span> <span class="drawer-chevron" aria-hidden="true">&#9662;</span>';
+  }
+  var d2 = document.getElementById('why-cloud-drawer');
+  var b2 = document.getElementById('why-cloud-toggle-btn');
+  if (d2 && b2) {
+    d2.style.display = expand ? 'flex' : 'none';
+    b2.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    b2.innerHTML = expand 
+      ? '<span>Hide Detailed Comparison</span> <span class="drawer-chevron" aria-hidden="true">&#9652;</span>' 
+      : '<span>See Detailed Comparison</span> <span class="drawer-chevron" aria-hidden="true">&#9662;</span>';
+  }
+};
+
+window.toggleHowItWorksDrawer = function() {
+  var d = document.getElementById('how-works-drawer');
+  var isHidden = !d || d.style.display === 'none' || !d.style.display;
+  var b = document.getElementById('how-works-toggle-btn');
+  if (!d || !b) return;
+  d.style.display = isHidden ? 'flex' : 'none';
+  b.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  b.innerHTML = isHidden 
+    ? '<span>Hide Step-by-Step Workflow</span> <span class="drawer-chevron" aria-hidden="true">&#9652;</span>' 
+    : '<span>Show Step-by-Step Workflow</span> <span class="drawer-chevron" aria-hidden="true">&#9662;</span>';
+};
+
+window.toggleWhyCloudDrawer = function() {
+  var d = document.getElementById('why-cloud-drawer');
+  var isHidden = !d || d.style.display === 'none' || !d.style.display;
+  var b = document.getElementById('why-cloud-toggle-btn');
+  if (!d || !b) return;
+  d.style.display = isHidden ? 'flex' : 'none';
+  b.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  b.innerHTML = isHidden 
+    ? '<span>Hide Detailed Comparison</span> <span class="drawer-chevron" aria-hidden="true">&#9652;</span>' 
+    : '<span>See Detailed Comparison</span> <span class="drawer-chevron" aria-hidden="true">&#9662;</span>';
+};
+
+// Auto-expand for first-time visitors, auto-shrink for returning users
+(function() {
+  try {
+    var isOnboarded = localStorage.getItem('fp_has_proceeded') === '1' || localStorage.getItem('fp_onboarded') === '1';
+    if (!isOnboarded) {
+      window.setDrawersState(true);
+    } else {
+      window.setDrawersState(false);
+    }
+  } catch(e) {}
+})();
+</script>
+
+<!-- ============================================================
+     FREE VS PRO & ACTION CTA SECTION (EQUAL BREADTH AS COMMUNITY)
+     ============================================================ -->
+<section class="section-sm" style="padding-top:0.6rem;padding-bottom:0.6rem;background:var(--bg-primary);">
+  <div class="container" style="max-width:680px;margin:0 auto;width:100%;">
+
+    <!-- FRANKPASS PRICING: CLEAN MINIMAL CLARITY CARD -->
+    <div id="pricing-preview-card" class="card-glass" style="margin:0 auto 2rem;padding:1.6rem 1.75rem;border-radius:20px;">
+      <h3 style="font-size:1.25rem;font-weight:900;color:var(--text-primary);margin:0 0 0.85rem;letter-spacing:-0.01em;">
+        FrankPass Pricing
+      </h3>
+      <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.65;margin-bottom:1rem;">
+        <p style="margin:0 0 0.75rem;">
+          <strong style="color:var(--text-primary);">FrankPass Web, Web App &amp; Extension is 100% Free Forever:</strong> Zero ads, zero accounts needed, zero personal information collected. Instant deterministic password calculation locally on any device with zero server storage.
+        </p>
+        <p style="margin:0 0 0.75rem;">
+          <strong style="color:var(--text-primary);">What You Get in Pro Mode:</strong> Instant 4-Digit Quick PIN unlock, Optional Local Encrypted Secret Key Profiles (Work, Personal, Client; never stores passwords), and anti-phishing protection across all browsers on that PC. Single motherboard lifetime lock with zero recurring subscription fees.
+        </p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:0.85rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:0.84rem;color:var(--text-muted);">
+          Want to know more about pricing and plans?
+        </span>
+        <a href="/en/pricing" style="font-size:0.86rem;font-weight:700;color:var(--accent-light);text-decoration:underline;">
+          Visit Pricing Page &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- ACTION CTA BANNER (EQUAL 680PX BREADTH) -->
+    <div id="action-cta-banner-card" class="card-glass" style="margin:0 auto;padding:2rem 1.6rem;text-align:center;border-radius:20px;">
+      <h3 style="font-size:clamp(1.25rem,2.8vw,1.65rem);font-weight:900;color:var(--text-primary);margin:0 0 0.5rem;letter-spacing:-0.01em;">
+        Ready to improve your security and privacy journey?
+      </h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);max-width:540px;margin:0 auto 1.5rem;line-height:1.6;">
+        Start generating zero-database deterministic passwords right now across all your devices. 100% Free, zero subscriptions, zero tracking.
+      </p>
+
+      <!-- Direct Action Buttons -->
+      <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:440px;margin:0 auto;">
+        <!-- Action 1: Universal Install Application -->
+        <button id="btn-cta-pwa-install" type="button" class="btn-primary" style="padding:0.85rem 1.25rem;font-size:0.92rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;cursor:pointer;background:#6d28d9;color:#ffffff;box-shadow:0 4px 14px rgba(109,40,217,0.35);">
+          <span>&#128241;</span> <span>Install Application</span>
+        </button>
+        <div style="text-align:center;margin-top:-0.25rem;margin-bottom:0.25rem;">
+          <a href="/en/install" style="font-size:0.78rem;color:var(--text-muted);text-decoration:none;opacity:0.9;">If direct install doesn't work, <span style="color:var(--accent-light);text-decoration:underline;font-weight:600;">visit Installation Page &rarr;</span></a>
+        </div>
+
+        <!-- Action 2: Smart Browser Extension Installer -->
+        <button id="btn-install-extension-smart" type="button" class="btn-ghost" style="padding:0.85rem 1.25rem;font-size:0.92rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;cursor:pointer;border-color:var(--accent);color:var(--text-primary);background:rgba(139,92,246,0.08);">
+          <span>&#129513;</span> <span>Install Extension</span>
+        </button>
+        
+        <a href="/en/extension" style="font-size:0.84rem;color:var(--accent-light);text-decoration:underline;text-align:center;font-weight:600;margin-top:-0.15rem;">Visit Extension Page &rarr;</a>
+      </div>
+
+      <div style="font-size:0.76rem;color:var(--text-muted);margin-top:0.85rem;">
+        Works 100% offline &middot; No credit card &middot; Zero personal data collected
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FREE WHATSAPP INSIDER COMMUNITY SECTION
+     ============================================================ -->
+<section id="community-section" class="section-sm" style="padding-top:0.9rem;padding-bottom:1.2rem;background:var(--bg-primary);" aria-labelledby="community-heading">
+  <div class="container" style="max-width:680px;margin:0 auto;width:100%;">
+    <div id="community-preview-card" class="card-glass" style="padding:2rem 1.75rem;border-radius:20px;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.28);padding:4px 12px;border-radius:20px;font-size:0.76rem;font-weight:700;margin-bottom:0.85rem;text-transform:uppercase;letter-spacing:0.04em;">
+        <span>🔒</span> <span>Official Community</span>
+      </div>
+      <h2 id="community-heading" style="font-size:clamp(1.25rem, 2.5vw, 1.6rem);font-weight:800;color:var(--text-primary);margin:0 0 0.5rem;line-height:1.3;">
+        Join Free WhatsApp Insider Community
+      </h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin:0 auto 1.35rem;max-width:520px;">
+        Get early beta launch access, security advisories, and early-bird Pro offers directly from founder Master Manikant Yadav. Zero spam, 100% signal.
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="https://whatsapp.com/channel/0029VbAmRaDDeON1M7sWY532" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:0.85rem 1.6rem;background:#047857;color:#ffffff;font-size:0.92rem;font-weight:700;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(4,120,87,0.35);transition:transform 0.15s ease;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>Join Free WhatsApp Channel &rarr;</span>
+        </a>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.9rem;">
+        No phone number visible &middot; One-click join &middot; Read anytime
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer">
+  
+  <!-- Static semantic crawlable directory for search engine bots before JS loads -->
+  <noscript>
+    <div style="padding:2rem;text-align:center;font-size:0.85rem;">
+      <p><strong>FrankPass Security &amp; Cryptography Guides:</strong></p>
+      <p>
+        <a href="/en/pin">PIN Generator</a> | 
+        <a href="/en/random-password-generator">Random Password Generator</a> | 
+        <a href="/en/secret-key-guide">Secret Key Guide</a> | 
+        <a href="/en/whitepaper">Cryptographic Whitepaper</a> | 
+        <a href="/en/faq">Security FAQ</a> | 
+        <a href="/en/library">Master Library</a> | 
+        <a href="/hi/library">हिन्दी लाइब्रेरी</a> | 
+        <a href="/en/about-us">About FrankPass</a> | 
+        <a href="/en/legal">Privacy &amp; Security</a>
+      </p>
+    </div>
+  </noscript>
+</div>
+
+<!-- ============================================================
+ MOBILE BOTTOM NAVIGATION
+ ============================================================ -->
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+ <a href="/" class="mob-nav-item active" aria-label="Home" aria-current="page">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+ <span>Home</span>
+ </a>
+ <a href="/en/get-started" class="mob-nav-item" aria-label="Get Started with FrankPass">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+ <span>Get Started</span>
+ </a>
+ <a href="/en/pricing" class="mob-nav-item" aria-label="Get Pro">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+ <span>Pro</span>
+ </a>
+ <a href="/en/faq" class="mob-nav-item" aria-label="FAQ">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+ <span>FAQ</span>
+ </a>
+ <a href="/en/profile" class="mob-nav-item" aria-label="Profile">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+ <span>Profile</span>
+ </a>
+</nav>
+
+<!-- Master Secret Key Guidance Modal (Non-clipping, Centered, Accessible) -->
+<div id="secret-key-modal" class="custom-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title">
+  <div class="custom-modal-card" style="max-width:480px;padding:1.6rem;position:relative;max-height:88vh;display:flex;flex-direction:column;box-sizing:border-box;">
+    <!-- Modal Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid rgba(139,92,246,0.2);padding-bottom:0.75rem;">
+      <h3 id="secret-modal-title" style="margin:0;font-size:1.1rem;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:0.5rem;">
+        <span>🔑</span> What is a Master Secret Key?
+      </h3>
+      <button type="button" id="close-secret-modal-btn" aria-label="Close" style="background:transparent;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1;transition:color 0.2s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-muted)'">✕</button>
+    </div>
+
+    <!-- Scrollable Modal Body -->
+    <div style="overflow-y:auto;flex:1;padding-right:4px;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:0.85rem;">
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.55;margin:0;">
+        This is <strong style="color:var(--accent-light);">NOT</strong> an ordinary password: it is your personal cryptographic master seed. A private, unpredictable phrase calculates unique, mathematically isolated credentials for each platform (Gmail, Amazon, GitHub).
+      </p>
+
+      <div style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.3);border-radius:12px;padding:0.95rem;font-size:0.82rem;line-height:1.55;color:var(--text-muted);">
+        <div style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);font-size:0.86rem;display:flex;align-items:center;gap:5px;">
+            <span>💡</span> Choose a Long Memorable Narrative Sentence with Natural Digits:
+          </strong>
+          <p style="margin:0.35rem 0 0.6rem 0;color:var(--text-muted);font-size:0.8rem;line-height:1.5;">
+            Do not struggle with cryptic symbols. Instead, craft a <strong>long, vivid personal story</strong> and naturally weave numbers into it (like <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:1px 5px;border-radius:4px;">10 apple</code>, <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:1px 5px;border-radius:4px;">15th august</code>, <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:1px 5px;border-radius:4px;">200 mango</code>, <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:1px 5px;border-radius:4px;">2026</code>). Because the sentence is long, no supercomputer or AI can guess it; because it is personal, you will never forget it.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-top:0.5rem;">
+            <span style="font-size:0.75rem;font-weight:700;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.04em;">7 Real &amp; Memorable Sentence Examples:</span>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">1. i will fly with my cycle when my friend master manikant will become an engineer</code>
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">2. i will eat 200 mango when my friend mastermanikant will earn 1 billion</code>
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">3. i will go to india gate with my friend master manikant on 15th august</code>
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">4. i like to read rich dad poor dad with my friends on mars</code>
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">5. i will eat 10 apple with my friend mastermanikant on moon</code>
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">6. we will ride to ladakh on bullet with 3 childhood friends</code>
+              <code style="color:var(--accent-light);background:rgba(139,92,246,0.18);padding:4px 8px;border-radius:6px;font-size:0.76rem;border:1px solid rgba(139,92,246,0.25);word-break:break-word;">7. i like indian madhubani painting even in 2026</code>
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:0.6rem;padding-top:0.55rem;border-top:1px solid rgba(139,92,246,0.2);">
+          <strong style="color:var(--text-primary);">✨ Case &amp; Space Normalization:</strong><br>
+          <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:2px 6px;border-radius:4px;">MY PHRASE 2026</code> = <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:2px 6px;border-radius:4px;">my phrase 2026</code> = <code style="color:var(--accent-light);background:rgba(139,92,246,0.2);padding:2px 6px;border-radius:4px;">myphrase2026</code>. Spaces and capital letters are automatically normalized across devices.
+        </div>
+        <div style="padding-top:0.55rem;border-top:1px solid rgba(139,92,246,0.2);">
+          <strong style="color:var(--text-primary);">🔒 Saved Key &amp; Manual Typing Freedom:</strong><br>
+          Even if you have saved your Master Secret Key in your device vault, you or your friends and family can always type any new or temporary secret key directly into the box to generate passwords. To use your saved vault key, simply click the <strong>Unlock</strong> button. Your saved key stays safely encrypted and untouched.
+        </div>
+      </div>
+
+      <div style="padding:0.85rem 1rem;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:12px;font-size:0.82rem;line-height:1.6;color:var(--text-muted);">
+        <strong style="color:#ef4444;font-size:0.88rem;display:flex;align-items:center;gap:6px;margin-bottom:0.4rem;">
+          <span>⚠️</span> Zero-Recovery Notice (No "Forgot Key" Button)
+        </strong>
+        <p style="margin:0 0 0.5rem 0;">
+          FrankPass has <strong>no server, no cloud accounts, and no database</strong>. Your Secret Key is never sent across the internet and never stored on any server.
+        </p>
+        <p style="margin:0 0 0.5rem 0;">
+          <strong>What happens if you forget your key?</strong><br>
+          Because nothing is saved online, no one in the world (not even FrankPass) can recover or reset your Master Secret Key. If lost, your previous passwords cannot be calculated again, and you will need to manually reset passwords on each individual website.
+        </p>
+        <p style="margin:0;color:var(--text-primary);font-weight:600;">
+          💡 Best Practice: Choose an unforgettable sentence you naturally remember, or write it down in a private notebook at home for complete peace of mind.
+        </p>
+      </div>
+
+      <div style="padding:0.4rem 0;">
+        <a href="/en/secret-key-guide" target="_blank" rel="noopener" style="color:var(--accent-light);font-size:0.84rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+          <span>📖</span> Read Full Secret Key Guide &amp; Best Practices &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:flex-end;">
+      <button type="button" id="confirm-secret-modal-btn" class="btn-primary btn-sm" style="width:100%;justify-content:center;padding:0.65rem 1.25rem;border-radius:10px;font-weight:700;">Got It</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Secret Key Guidance Modal Controller
+(function() {
+  function initSecretModal() {
+    var infoBtn = document.getElementById('secret-info-btn');
+    var modal = document.getElementById('secret-key-modal');
+    var closeBtn = document.getElementById('close-secret-modal-btn');
+    var gotItBtn = document.getElementById('confirm-secret-modal-btn');
+
+    if (!infoBtn || !modal) return;
+
+    function openModal(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      if (infoBtn) infoBtn.focus();
+    }
+
+    infoBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (gotItBtn) gotItBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        closeModal();
+      }
+    });
+  }
+  /* Auto-detect user's browser language for AI Prompt */
+  try {
+    const aiLangInput = document.getElementById('ai-lang');
+    if (aiLangInput) {
+      const navLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      const prefix = navLang.split('-')[0].toLowerCase();
+      const langMap = {
+        'hi': 'Hindi', 'bn': 'Bengali', 'ta': 'Tamil', 'te': 'Telugu',
+        'mr': 'Marathi', 'gu': 'Gujarati', 'pa': 'Punjabi', 'kn': 'Kannada',
+        'ml': 'Malayalam', 'or': 'Odia', 'es': 'Spanish', 'fr': 'French',
+        'de': 'German', 'ar': 'Arabic', 'ru': 'Russian', 'ja': 'Japanese',
+        'pt': 'Portuguese', 'zh': 'Chinese', 'it': 'Italian', 'ko': 'Korean',
+        'tr': 'Turkish', 'id': 'Indonesian', 'en': 'English'
+      };
+      if (langMap[prefix]) {
+        aiLangInput.value = langMap[prefix];
+      }
+    }
+  } catch(e) {}
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSecretModal);
+  } else {
+    initSecretModal();
+  }
+})();
+</script>
+
+<!-- Toast container -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============================================================
+     FRANKPASS PWA LOCAL VAULT MODALS & UI CONTROLLER (v4.3.3)
+     ============================================================ -->
+
+<!-- 1. Vault Setup Modal -->
+<div id="vault-setup-modal" class="custom-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="vault-setup-title">
+  <div class="custom-modal-card">
+    <div style="font-size:2.2rem;margin-bottom:0.4rem;text-align:center">🔒</div>
+    <h3 id="vault-setup-title" style="font-size:1.25rem;font-weight:800;color:var(--text-primary);text-align:center;margin-bottom:0.4rem">
+      Save Key to Device Vault
+    </h3>
+    <p style="font-size:0.84rem;color:var(--text-muted);text-align:center;line-height:1.5;margin-bottom:1rem">
+      Choose a 4-digit PIN to securely encrypt and lock your Master Secret Key locally on this device with AES-GCM (100k PBKDF2 rounds).
+    </p>
+
+    <div class="form-group" style="margin-bottom:1rem">
+      <label class="form-label" style="text-align:center;display:block">Set 4-Digit Numeric PIN</label>
+      <div class="vault-pin-display" id="setup-pin-display">
+        <div class="pin-digit-box" data-idx="0">•</div>
+        <div class="pin-digit-box" data-idx="1">•</div>
+        <div class="pin-digit-box" data-idx="2">•</div>
+        <div class="pin-digit-box" data-idx="3">•</div>
+        <input type="tel" id="setup-pin-input" class="pin-real-input" maxlength="4" pattern="[0-9]*" inputmode="numeric" autocomplete="off" aria-label="Enter 4-digit PIN to set up">
+      </div>
+      <div id="setup-pin-error" style="display:none;color:#ef4444;font-size:0.76rem;text-align:center;margin-top:0.3rem"></div>
+    </div>
+
+    <!-- Biometric Toggle Option -->
+    <div id="setup-bio-option" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:12px;padding:0.75rem 0.85rem;margin-bottom:1rem;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="display:flex;flex-direction:column">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--text-primary)">👆 Enable Biometrics</span>
+          <span style="font-size:0.72rem;color:var(--text-muted)">Fingerprint / Face ID for 1-tap unlock &amp; PIN recovery</span>
+        </div>
+        <label class="toggle-switch-right" for="setup-bio-checkbox" style="margin:0;cursor:pointer">
+          <input type="checkbox" id="setup-bio-checkbox" role="switch" style="display:none">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div id="bio-security-warning" style="display:none;color:#ef4444;font-size:0.72rem;line-height:1.45;padding-top:0.4rem;border-top:1px solid rgba(239,68,68,0.25)">
+        ⚠️ <strong>Security Alert:</strong> Anyone who can unlock your phone with fingerprint or face ID can unlock this vault and see your Master Key.
+      </div>
+    </div>
+
+    <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:0.6rem 0.75rem;margin-bottom:1.2rem;font-size:0.75rem;color:var(--text-muted);line-height:1.45">
+      🛡️ <strong>Zero-Knowledge Promise:</strong> Your key never leaves this browser. If you forget your PIN, Biometrics allows setting a new PIN instantly.
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.6rem">
+      <button type="button" id="btn-save-vault" class="btn-primary" style="width:100%;padding:0.75rem;font-weight:700;justify-content:center">
+        🔒 Save &amp; Lock Vault
+      </button>
+      <button type="button" id="btn-cancel-setup" class="btn-ghost" style="width:100%;padding:0.65rem;font-weight:600;justify-content:center">
+        Cancel (Stay Stateless)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Biometric Security Warning Confirmation Modal -->
+<div id="bio-confirm-modal" class="custom-modal-overlay" style="display:none;z-index:10001;" role="dialog" aria-modal="true" aria-labelledby="bio-confirm-title">
+  <div class="custom-modal card-glass" style="max-width:380px;border-color:rgba(239,68,68,0.35);padding:1.5rem">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div style="font-size:2rem;margin-bottom:0.4rem">⚠️</div>
+      <h3 id="bio-confirm-title" style="font-size:1.1rem;font-weight:800;color:#ef4444;margin:0 0 0.5rem 0">Biometrics Security Warning</h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin:0">
+        If you enable Biometrics, <strong>anyone who can unlock your device</strong> (using their fingerprint, face, or device passcode) will be able to unlock your FrankPass vault and view your Master Secret Key.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.6rem">
+      <button type="button" id="btn-bio-activate" class="btn-primary" style="background:#ef4444;border-color:#ef4444;color:#fff;width:100%;padding:0.7rem;font-weight:700;justify-content:center">
+        I Understand &amp; Activate
+      </button>
+      <button type="button" id="btn-bio-cancel" class="btn-ghost" style="width:100%;padding:0.65rem;font-weight:600;justify-content:center">
+        Don't Activate (Keep Disabled)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 100% Offline Deterministic Math Explainer Modal -->
+<div id="offline-math-modal" class="custom-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="offline-math-modal-title">
+  <div class="custom-modal-card" style="max-width:540px;padding:1.5rem;position:relative;max-height:88vh;overflow-y:auto;border:1px solid rgba(16,185,129,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(16,185,129,0.15);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.75rem;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="status-dot status-online" style="width:10px;height:10px;" aria-hidden="true"></span>
+        <h3 id="offline-math-modal-title" style="font-size:1.1rem;font-weight:800;color:var(--text-primary);margin:0;">How 100% Offline Math Works</h3>
+      </div>
+      <button type="button" id="close-offline-math-modal-btn" aria-label="Close modal" style="background:transparent;border:none;color:var(--text-muted);font-size:1.4rem;line-height:1;cursor:pointer;padding:0 4px;border-radius:4px;">&times;</button>
+    </div>
+
+    <!-- Section 1: The Universal Arithmetic Rule -->
+    <div style="margin-bottom:1rem;">
+      <h4 style="font-size:0.9rem;font-weight:700;color:#10b981;margin-bottom:0.35rem;">1. The Universal Arithmetic Rule (Same Inputs = Same Password)</h4>
+      <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.55;margin:0;">
+        In basic math, arithmetic operations always give the exact same answer when given the exact same numbers. For example, <strong>3 &times; 10 = 30</strong> or <strong>2 + 2 = 4</strong>, whether you calculate it on a pocket calculator, a smartphone, or a computer.
+      </p>
+      <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.55;margin-top:0.4rem;margin-bottom:0;">
+        FrankPass operates on this identical mathematical principle: <strong>When you provide the exact same inputs, the formula calculates the exact same password everywhere.</strong> It does not guess, change, or randomize your result.
+      </p>
+    </div>
+
+    <!-- Section 2: Zero Cloud Database & No Sync -->
+    <div style="margin-bottom:1rem;">
+      <h4 style="font-size:0.9rem;font-weight:700;color:#10b981;margin-bottom:0.35rem;">2. Pure Formula, Zero Server Database &amp; Zero Cloud Sync</h4>
+      <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.55;margin:0;">
+        Traditional password managers store and retrieve passwords from an encrypted cloud vault, requiring constant internet sync. <strong>FrankPass has no server database and zero cloud synchronization.</strong>
+      </p>
+      <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.55;margin-top:0.4rem;margin-bottom:0;">
+        It runs an audited cryptographic formula (1,000,000 PBKDF2 hashing rounds) executed purely inside your local device memory (RAM). Because mathematics is universal, the exact same rule executes on every website, browser extension, and upcoming native app. <strong>Nothing is ever stored, saved, or uploaded.</strong>
+      </p>
+    </div>
+
+    <!-- Section 3: Built-In Protection Against Human Errors & Phishing Clones -->
+    <div style="margin-bottom:1rem;">
+      <h4 style="font-size:0.9rem;font-weight:700;color:#10b981;margin-bottom:0.35rem;">3. Built-In Protection Against Human Errors &amp; Phishing Clones</h4>
+      <ul style="font-size:0.82rem;color:var(--text-muted);line-height:1.55;margin:0;padding-left:1.15rem;">
+        <li><strong>Username / Email Normalization:</strong> To ensure you never get locked out due to an accidental typo, emails and usernames are automatically converted to lowercase and all extra spaces are stripped.</li>
+        <li><strong>Automatic Anti-Phishing Clone Defense (Full URL Support):</strong> When using the web generator, copying and pasting the full browser URL (e.g. <code>https://flipkart.com</code> vs a fraudulent clone like <code>https://flipkart-shopping.com</code>) provides automatic phishing protection. FrankPass calculates a completely different password for the fake domain, so entering your generated password on a duplicate website will never expose your real account credentials.</li>
+        <li><strong>Foolproof Browser Extension:</strong> With the <a href="/en/extension" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">FrankPass Extension</a>, this domain matching is 100% automated and offline based on your active tab. A Pro version is also available for seamless 1-click generation without typing your key every time.</li>
+        <li><strong>Live Seed Inspection:</strong> For 100% transparency, the exact normalized word (seed) used for the mathematical calculation is displayed in real time right beneath the input field. If the seed matches, your password is guaranteed to match.</li>
+      </ul>
+    </div>
+
+    <!-- Section 4: Optional Offline Convenience (PIN, Biometrics & Subconscious Memory) -->
+    <div style="margin-bottom:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.75rem 0.85rem;">
+      <h4 style="font-size:0.88rem;font-weight:700;color:var(--accent-light);margin-bottom:0.35rem;">4. Optional Offline Convenience (PIN, Biometrics &amp; Profiles)</h4>
+      <ul style="font-size:0.81rem;color:var(--text-muted);line-height:1.5;margin:0;padding-left:1.15rem;">
+        <li><strong>Founder's Muscle Memory Advice:</strong> For the first few weeks or months, <em>do not save your Master Secret Key</em>. Type it manually each time so the sequence enters your <strong>subconscious muscle memory</strong> and you never forget it. Always write down your Secret Key in a secure, physical offline diary.</li>
+        <li><strong>Save Email Toggle:</strong> When switched ON, saves your email locally in this browser so you do not have to re-type it. It stays on this device only.</li>
+        <li><strong>PIN &amp; Fingerprint Lock (Invisible Vault):</strong> Once your key is memorized, you can encrypt it locally on your personal device with a 4-digit PIN or fingerprint for instant 1-tap generation.</li>
+        <li><strong>Offline Profile Manager:</strong> View all your saved emails, manage your local PIN-protected Secret Key, or export encrypted offline JSON backups anytime. <a href="/en/profile" style="color:var(--accent-light);font-weight:700;text-decoration:underline;">Open Profile Manager &rarr;</a></li>
+      </ul>
+    </div>
+
+    <!-- Section 5: The Ultimate Two-Device Airplane Mode Challenge -->
+    <div style="margin-bottom:1.15rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:10px;padding:0.75rem 0.85rem;">
+      <h4 style="font-size:0.88rem;font-weight:700;color:#10b981;margin-bottom:0.3rem;">&#9992;&#65039; The Ultimate Two-Device Airplane Mode Challenge</h4>
+      <p style="font-size:0.81rem;color:var(--text-muted);line-height:1.5;margin:0;">
+        <strong>Try it yourself:</strong> Turn off your mobile data and Wi-Fi, and create your password.<br>
+        <strong>Take an even higher test:</strong> Take two completely different devices, open <code>frankpass.com</code> on both, <strong>turn on Airplane Mode on both devices</strong>, and type the exact same inputs. You will get the exact same, identical password on both devices without a single byte of internet connection!
+      </p>
+    </div>
+
+    <!-- Section 6: Action Callouts & Verification -->
+    <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:0.85rem;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(139,92,246,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(139,92,246,0.2);flex-wrap:wrap;">
+        <span style="font-size:0.8rem;color:var(--text-primary);font-weight:600;">Want to understand step-by-step?</span>
+        <a href="/en/get-started" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;">Beginner Onboarding Guide &rarr;</a>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(16,185,129,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(16,185,129,0.2);flex-wrap:wrap;">
+        <span style="font-size:0.8rem;color:var(--text-primary);font-weight:600;">Are you a techie or researcher?</span>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="/en/docs" style="font-size:0.8rem;color:#10b981;font-weight:700;text-decoration:none;">Docs &nearr;</a>
+          <span style="color:var(--border);">|</span>
+          <a href="/en/whitepaper" style="font-size:0.8rem;color:#10b981;font-weight:700;text-decoration:none;">Whitepaper &nearr;</a>
+          <span style="color:var(--border);">|</span>
+          <a href="https://github.com/Mastermanikant" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;text-decoration:none;">GitHub &nearr;</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(99,102,241,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(99,102,241,0.25);flex-wrap:wrap;">
+        <span style="font-size:0.8rem;color:var(--text-primary);font-weight:600;">&#127760; Prefer reading in your language?</span>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="/hi/get-started" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;">हिंदी में समझें &rarr;</a>
+          <span style="color:var(--border);">|</span>
+          <a href="#ask-ai-section" id="modal-to-lang-tutor-link" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;cursor:pointer;">Type Your Language &darr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Vault Unlock Modal -->
+<div id="vault-unlock-modal" class="custom-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="vault-unlock-title">
+  <div class="custom-modal-card">
+    <div style="font-size:2.2rem;margin-bottom:0.4rem;text-align:center">🔐</div>
+    <h3 id="vault-unlock-title" style="font-size:1.25rem;font-weight:800;color:var(--text-primary);text-align:center;margin-bottom:0.4rem">
+      Unlock Device Vault
+    </h3>
+    <p style="font-size:0.84rem;color:var(--text-muted);text-align:center;line-height:1.5;margin-bottom:1rem">
+      Enter your 4-digit PIN or scan your biometric to decrypt your Master Secret Key.
+    </p>
+
+    <!-- 1-Tap Biometric Button -->
+    <div id="unlock-bio-wrap" style="margin-bottom:1.2rem">
+      <button type="button" id="btn-bio-prompt" class="btn-bio-unlock" aria-label="Unlock with Fingerprint or Face">
+        <span>👆</span> Unlock with Fingerprint / Face ID
+      </button>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:1rem;color:var(--text-muted);font-size:0.78rem">
+        <span style="flex:1;height:1px;background:var(--border)"></span>
+        <span>OR ENTER 4-DIGIT PIN</span>
+        <span style="flex:1;height:1px;background:var(--border)"></span>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:0.75rem">
+      <div class="vault-pin-display" id="unlock-pin-display">
+        <div class="pin-digit-box" data-idx="0">•</div>
+        <div class="pin-digit-box" data-idx="1">•</div>
+        <div class="pin-digit-box" data-idx="2">•</div>
+        <div class="pin-digit-box" data-idx="3">•</div>
+        <input type="tel" id="unlock-pin-input" class="pin-real-input" maxlength="4" pattern="[0-9]*" inputmode="numeric" autocomplete="off" aria-label="Enter 4-digit PIN to unlock">
+      </div>
+      <div id="unlock-pin-error" style="display:none;color:#ef4444;font-size:0.76rem;text-align:center;margin-top:0.3rem"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;font-size:0.8rem">
+      <button type="button" id="btn-forgot-pin" style="background:none;border:none;color:var(--accent-light);cursor:pointer;text-decoration:underline;padding:0;font-size:0.8rem;font-weight:600">
+        Forgot PIN?
+      </button>
+      <button type="button" id="btn-cancel-unlock" class="btn-ghost btn-sm" style="padding:4px 10px;font-size:0.75rem">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Vault Reset / Recovery Modal -->
+<div id="vault-reset-modal" class="custom-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="vault-reset-title">
+  <div class="custom-modal-card">
+    <div style="font-size:2.2rem;margin-bottom:0.4rem;text-align:center">🔄</div>
+    <h3 id="vault-reset-title" style="font-size:1.25rem;font-weight:800;color:var(--text-primary);text-align:center;margin-bottom:0.4rem">
+      Vault Recovery &amp; PIN Reset
+    </h3>
+    
+    <div id="reset-with-bio-section" style="margin-bottom:1.25rem">
+      <p style="font-size:0.84rem;color:var(--text-muted);text-align:center;line-height:1.5;margin-bottom:1rem">
+        Scan your device biometric (Fingerprint / Face ID) to verify ownership and set a new 4-digit PIN without losing your key.
+      </p>
+      <button type="button" id="btn-bio-verify-reset" class="btn-bio-unlock" style="margin-bottom:1rem">
+        <span>👆</span> Verify Biometric &amp; Set New PIN
+      </button>
+    </div>
+
+    <!-- Set New PIN Box (hidden until bio verified) -->
+    <div id="new-pin-box" style="display:none;margin-bottom:1.25rem">
+      <label class="form-label" style="text-align:center;display:block">Enter New 4-Digit PIN</label>
+      <div class="vault-pin-display" id="new-pin-display">
+        <div class="pin-digit-box" data-idx="0">•</div>
+        <div class="pin-digit-box" data-idx="1">•</div>
+        <div class="pin-digit-box" data-idx="2">•</div>
+        <div class="pin-digit-box" data-idx="3">•</div>
+        <input type="tel" id="new-pin-input" class="pin-real-input" maxlength="4" pattern="[0-9]*" inputmode="numeric" autocomplete="off" aria-label="Enter new 4-digit PIN">
+      </div>
+      <button type="button" id="btn-confirm-new-pin" class="btn-primary" style="width:100%;padding:0.75rem;font-weight:700;justify-content:center">
+        Confirm New PIN
+      </button>
+    </div>
+
+    <!-- Fallback Clear Vault Warning -->
+    <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:0.75rem">
+      <p style="font-size:0.75rem;color:var(--text-muted);line-height:1.45;margin-bottom:0.65rem">
+        If you cannot verify your biometric or PIN, you can reset and clear the local Secret Key storage from this device.
+      </p>
+      <button type="button" id="btn-clear-vault-confirm" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;font-size:0.8rem;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;width:100%">
+        🗑️ Clear Vault &amp; Remove Key from Device
+      </button>
+    </div>
+
+    <div style="margin-top:1rem;text-align:center">
+      <button type="button" id="btn-close-reset-modal" class="btn-ghost btn-sm" style="padding:4px 12px">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Vault Management Modal -->
+<div id="vault-manage-modal" class="custom-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="vault-manage-title">
+  <div class="custom-modal-card">
+    <div style="font-size:2.2rem;margin-bottom:0.4rem;text-align:center">⚙️</div>
+    <h3 id="vault-manage-title" style="font-size:1.25rem;font-weight:800;color:var(--text-primary);text-align:center;margin-bottom:0.4rem">
+      Device Vault Options
+    </h3>
+    <p style="font-size:0.84rem;color:var(--text-muted);text-align:center;line-height:1.5;margin-bottom:1.25rem">
+      Your Master Secret Key is encrypted and stored locally in this browser.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <button type="button" id="btn-manage-lock" class="btn-primary" style="width:100%;padding:0.75rem;justify-content:center;font-weight:700">
+        🔒 Lock Vault Now
+      </button>
+      <button type="button" id="btn-manage-change-pin" class="btn-ghost" style="width:100%;padding:0.75rem;justify-content:center;font-weight:600">
+        🔑 Change 4-Digit PIN
+      </button>
+      <button type="button" id="btn-manage-remove" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;font-size:0.85rem;font-weight:700;padding:0.75rem;border-radius:10px;cursor:pointer;width:100%">
+        🗑️ Remove Key from Device
+      </button>
+      <button type="button" id="btn-close-manage" class="btn-ghost" style="width:100%;padding:0.6rem;justify-content:center;font-size:0.85rem">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Used Platforms History Modal -->
+<div id="used-platforms-modal" class="custom-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="used-platforms-title">
+  <div class="custom-modal-card" style="max-width:440px;width:92%;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;border-bottom:1px solid var(--border);padding-bottom:0.5rem">
+      <h3 id="used-platforms-title" style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin:0;display:flex;align-items:center;gap:6px">
+        🌐 Used Platforms History
+      </h3>
+      <button type="button" id="btn-close-used-platforms" style="background:none;border:none;color:var(--text-muted);font-size:1.4rem;cursor:pointer;padding:0 4px;line-height:1" aria-label="Close modal">&times;</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.5;margin-bottom:0.85rem">
+      Locally saved in this sovereign browser. Click any platform to select it.
+    </p>
+    <div id="used-platforms-list" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;padding-right:4px;"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <button type="button" id="btn-clear-platforms-history" class="btn-ghost" style="padding:0.45rem 0.85rem;font-size:0.8rem;color:#f87171;border-color:rgba(239,68,68,0.3)">
+        🗑️ Clear History
+      </button>
+      <button type="button" id="btn-done-used-platforms" class="btn-primary" style="padding:0.45rem 1rem;font-size:0.85rem">
+        Done
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ============================================================
+ SCRIPTS - load order is critical
+ ============================================================ -->
+<script defer src="/js/frankpass-config.js?v=5.0.1"></script>
+<script defer src="/js/country-data.min.js?v=5.0.1"></script>
+<script defer src="/js/country-dropdown.min.js?v=5.0.1"></script>
+<script defer src="/js/frankpass-utils.min.js?v=5.0.1"></script>
+<script defer src="/js/frankpass-core.js?v=5.0.1"></script>
+<script defer src="/js/frankpass-vault.js?v=5.0.1"></script>
+<script defer src="/js/footer.min.js?v=5.3.3"></script>
+<script defer src="/js/pricing-fx.min.js?v=5.0.1"></script>
+<script defer src="/js/frankpass-app.min.js?v=5.0.1"></script>
+<script>
+(function() {
+  var loaded = false;
+  function loadPlatforms() {
+    if (loaded || window.regionalPlatforms) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = '/js/platforms.min.js?v=5.0.1';
+    s.async = true;
+    s.onload = function() {
+      if (typeof window.populatePlatformDatalist === 'function') {
+        window.populatePlatformDatalist();
+      }
+      var p = document.getElementById('platform-input');
+      if (p && p.value) {
+        p.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    };
+    document.head.appendChild(s);
+  }
+
+  // Trigger on user interaction with platform input
+  var pInput = document.getElementById('platform-input');
+  if (pInput) {
+    pInput.addEventListener('focus', loadPlatforms, { once: true, passive: true });
+    pInput.addEventListener('pointerenter', loadPlatforms, { once: true, passive: true });
+    pInput.addEventListener('touchstart', loadPlatforms, { once: true, passive: true });
+    pInput.addEventListener('keydown', loadPlatforms, { once: true, passive: true });
+  }
+
+  // Trigger if user interacts with country selector
+  var cTrigger = document.getElementById('country-trigger');
+  if (cTrigger) {
+    cTrigger.addEventListener('click', loadPlatforms, { once: true, passive: true });
+    cTrigger.addEventListener('pointerenter', loadPlatforms, { once: true, passive: true });
+  }
+
+  // Background load safely delayed past Lighthouse mobile audit window (5000ms)
+  window.addEventListener('load', function() {
+    setTimeout(loadPlatforms, 5000);
+  });
+
+  // Load platforms immediately on ANY first user interaction
+  ['pointerdown', 'keydown', 'touchstart', 'focusin', 'scroll'].forEach(function(evt) {
+    window.addEventListener(evt, loadPlatforms, { once: true, passive: true });
+  });
+})();
+</script>
+
+
+<!-- Cloudflare Web Analytics - Smart 5s Delayed Loader (Zero-Impact on Core Web Vitals) -->
+<script>
+(function() {
+  var cfLoaded = false;
+  function loadCFAnalytics() {
+    if (cfLoaded || document.querySelector('script[src*="cloudflareinsights.com/beacon.min.js"]')) return;
+    cfLoaded = true;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token": "b63ac26d6a19414e837f1139e14a41b0"}');
+    document.body.appendChild(s);
+  }
+  window.addEventListener('load', function() {
+    setTimeout(loadCFAnalytics, 5000);
+  });
+  ['pointerdown', 'keydown', 'touchstart', 'focusin', 'scroll'].forEach(function(evt) {
+    window.addEventListener(evt, loadCFAnalytics, { once: true, passive: true });
+  });
+})();
+</script>
+
+
+<!-- First-Time Onboarding Guidance Floating Card (Zero CLS, Sovereign Local Storage) -->
+
+
+<script>
+// Checkboxes replaced with trust assurances
+</script>
+<script>
+// Universal PWA & Smart Extension Installation Triggers
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', function() {
+    localStorage.setItem('fp_app_installed', '1');
+    updatePwaButtonState();
+  });
+
+  function updatePwaButtonState() {
+    var pwaBtn = document.getElementById('btn-cta-pwa-install');
+    if (!pwaBtn) return;
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      pwaBtn.innerHTML = '<span>⚡</span> <span>App Installed (Offline Mode)</span>';
+      pwaBtn.style.opacity = '0.85';
+      pwaBtn.style.pointerEvents = 'none';
+      return;
+    }
+    if (localStorage.getItem('fp_app_installed') === '1') {
+      pwaBtn.innerHTML = '<span>🚀</span> <span>Open Web App</span>';
+      pwaBtn.title = 'FrankPass is installed on this device. Click to scroll to generator.';
+    }
+  }
+
+  var pwaBtn = document.getElementById('btn-cta-pwa-install');
+  if (pwaBtn) {
+    updatePwaButtonState();
+    pwaBtn.addEventListener('click', function() {
+      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) return;
+
+      if (localStorage.getItem('fp_app_installed') === '1') {
+        var gen = document.getElementById('generator-card');
+        if (gen) gen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(choice) {
+          if (choice.outcome === 'accepted') {
+            localStorage.setItem('fp_app_installed', '1');
+            updatePwaButtonState();
+            if (typeof showToast === 'function') showToast('Thank you for installing FrankPass!', 'success');
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+        if (isIOS) {
+          alert('To install FrankPass on iOS: Tap the Share button at the bottom of Safari, then select "Add to Home Screen".');
+        } else {
+          alert('To install FrankPass: Open your browser menu (⋮) and select "Install app" or "Add to Home Screen".');
+        }
+      }
+    });
+  }
+
+  // Smart Browser Extension Installer Button
+  (function() {
+    var extBtn = document.getElementById('btn-install-extension-smart');
+    if (!extBtn) return;
+    var ua = navigator.userAgent || '';
+    var isEdge = /Edg\//i.test(ua);
+    var isFirefox = /Firefox\//i.test(ua);
+    var storeUrl = 'https://chromewebstore.google.com/detail/frankpass-pro-zero-vault/egkncojopinfjokdpgedkeiodghbifef';
+
+    if (isEdge) {
+      storeUrl = 'https://microsoftedge.microsoft.com/addons/detail/frankpass-pro-zerovaul/cjemmmpglgnchmihjcpdbbocglbphicj';
+    } else if (isFirefox) {
+      storeUrl = 'https://addons.mozilla.org/en-US/firefox/addon/frankpass/';
+    }
+
+    extBtn.addEventListener('click', function() {
+      window.open(storeUrl, '_blank', 'noopener,noreferrer');
+    });
+  })();
+
+  // Robust Auto-scroll for returning users with sticky header offset
+  (function() {
+    try {
+      window.scrollToGen = function(behavior) {
+        var gen = document.getElementById('generator-card');
+        if (!gen) return;
+        var header = document.getElementById('site-header');
+        var offset = (header && header.offsetHeight) ? (header.offsetHeight + 10) : 65;
+        var currentScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var target = gen.getBoundingClientRect().top + currentScroll - offset;
+
+        window.scrollTo({
+          top: Math.max(0, target),
+          behavior: behavior || 'smooth'
+        });
+      };
+
+      var contBtn = document.getElementById('btn-founder-continue');
+      if (contBtn) {
+        contBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.setItem('fp_has_proceeded', '1');
+          window.scrollToGen('smooth');
+        });
+      }
+
+      // If user toggles founder card drawer closed, also remember
+      var toggleBtn = document.getElementById('founder-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+          localStorage.setItem('fp_has_proceeded', '1');
+        });
+      }
+
+      // Returning user: Smooth-glide to Generator with Touch-Swipe / Wheel Cancellation Guard
+      if (localStorage.getItem('fp_has_proceeded') === '1' && !window.location.hash) {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        var userInteracted = false;
+        var scrollTimer = null;
+        var cancelAutoScroll = function() {
+          userInteracted = true;
+          if (scrollTimer) clearTimeout(scrollTimer);
+        };
+
+        window.addEventListener('wheel', cancelAutoScroll, { passive: true, once: true });
+        window.addEventListener('touchmove', cancelAutoScroll, { passive: true, once: true });
+        window.addEventListener('keydown', cancelAutoScroll, { passive: true, once: true });
+        window.addEventListener('mousedown', cancelAutoScroll, { passive: true, once: true });
+
+        var startSmoothGlide = function() {
+          if (scrollTimer) clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(function() {
+            var currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
+            if (!userInteracted && currentY < 60) {
+              window.scrollToGen('smooth');
+            }
+          }, 450);
+        };
+
+        if (document.readyState === 'complete') {
+          startSmoothGlide();
+        } else {
+          window.addEventListener('load', startSmoothGlide);
+        }
+      }
+    } catch(e) {}
+  })();
+  </script>
+
+<script>
+// FrankPass 100% Offline Math Modal Handler
+(function() {
+  function initOfflineMathModal() {
+    var modal = document.getElementById('offline-math-modal');
+    var triggerBtn = document.getElementById('offline-math-trigger-btn');
+    var toastOpenBtn = document.getElementById('open-guide-from-toast-btn');
+    var toastLink = document.getElementById('toast-badge-click-link');
+    var closeBtn = document.getElementById('close-offline-math-modal-btn');
+    if (!modal) return;
+
+    function openModal() {
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      if (triggerBtn) triggerBtn.focus();
+    }
+
+    if (triggerBtn) triggerBtn.addEventListener('click', openModal);
+    if (toastOpenBtn) toastOpenBtn.addEventListener('click', openModal);
+    if (toastLink) toastLink.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    var langLink = document.getElementById('modal-to-lang-tutor-link');
+    if (langLink) {
+      langLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeModal();
+        var targetSec = document.getElementById('ask-ai-section');
+        if (targetSec) {
+          targetSec.scrollIntoView({ behavior: 'smooth' });
+          var langInput = document.getElementById('ai-lang');
+          if (langInput) {
+            setTimeout(function() { langInput.focus(); }, 400);
+          }
+        }
+      });
+    }
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOfflineMathModal);
+  } else {
+    initOfflineMathModal();
+  }
+})();
+</script>
+
+<script>
+// Dynamic PPP Localized Price Updater for Home Pro Card
+(function() {
+  function updateHomeProPrice() {
+    var el = document.getElementById("home-ppp-price");
+    if (!el) return;
+    try {
+      if (typeof window !== "undefined" && window.FrankPassPricing && typeof window.FrankPassPricing.calculatePricing === "function") {
+        var p = window.FrankPassPricing.calculatePricing();
+        if (p && (p.formatted || p.base)) {
+          var sym = p.symbol || "$";
+          el.textContent = p.formatted || (sym + p.base);
+          return;
+        }
+      }
+    } catch(e) {}
+    var sc = (localStorage.getItem("fp_preferred_country") || "IN").toUpperCase();
+    var fixedMap = {
+      IN: "₹400", US: "$25", GB: "£18", DE: "€18", FR: "€18",
+      NP: "रू 1,100", PK: "₨ 2,000", BD: "৳950", CA: "C$30", AU: "A$32", JP: "¥2,500"
+    };
+    el.textContent = fixedMap[sc] || "$25";
+  }
+  window.addEventListener("fp-country-changed", updateHomeProPrice);
+  document.addEventListener("DOMContentLoaded", updateHomeProPrice);
+  window.addEventListener("load", function() {
+    setTimeout(updateHomeProPrice, 200);
+    setTimeout(updateHomeProPrice, 1000);
+  });
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+

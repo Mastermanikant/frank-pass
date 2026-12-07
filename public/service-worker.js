@@ -1,0 +1,183 @@
+// FrankPass Service Worker v5.4.0 (Hyphen Phishing Protection, Redirect-Safe Navigate & /hi/ Cache)
+const CACHE_NAME = 'frankpass-v5.5.5';
+const CACHED_URLS = [
+    '/',
+    '/hi/',
+    '/en/profile',
+    '/hi/profile',
+    '/en/random-password-generator',
+    '/en/pin',
+    '/hi/pin',
+    '/en/where-password-managers-fail-and-invisible-vault',
+    '/hi/where-password-managers-fail-and-invisible-vault',
+    '/en/what-makes-a-password-strong-and-passphrase-guide',
+    '/hi/what-makes-a-password-strong-and-passphrase-guide',
+    '/en/frankpass-vs-cloud-password-vaults',
+    '/hi/frankpass-vs-cloud-password-vaults',
+    '/en/secret-key-guide',
+    '/hi/secret-key-guide',
+    '/en/get-started',
+    '/hi/get-started',
+    '/en/install',
+    '/hi/install',
+    '/en/pricing',
+    '/hi/pricing',
+    '/en/how-frankpass-is-free-without-selling-data',
+    '/hi/how-frankpass-is-free-without-selling-data',
+    '/en/library',
+    '/hi/library',
+    '/en/whitepaper',
+    '/hi/whitepaper',
+    '/en/docs',
+    '/hi/docs',
+    '/en/extension',
+    '/hi/extension',
+    '/en/faq',
+    '/hi/faq',
+    '/en/about-us',
+    '/hi/about-us',
+    '/en/founder-mastermanikant',
+    '/hi/founder-mastermanikant',
+    '/en/legal',
+    '/404.html',
+    '/.well-known/security.txt',
+    '/js/ai-prompt-bar.js',
+    '/js/ai-nav-chatbot.js',
+    '/fonts/inter-latin.woff2',
+    '/fonts/outfit-latin.woff2',
+    '/fonts/jetbrains-mono-latin.woff2',
+    '/css/style.css',
+    '/css/style.min.css?v=5.3.5',
+    '/js/frankpass-app.min.js',
+    '/js/platforms.min.js',
+    '/js/frankpass-utils.min.js',
+    '/ai-catalog.json',
+    '/.well-known/ai-catalog.json',
+    '/js/frankpass-config.js',
+    '/js/frankpass-utils.js',
+    '/js/footer.min.js',
+    '/js/footer.js',
+    '/js/frankpass-core.js',
+    '/js/frankpass-vault.js',
+    '/js/platforms.js',
+    '/js/country-data.min.js',
+    '/js/country-data.js',
+    '/js/country-dropdown.min.js',
+    '/js/country-dropdown.js',
+    '/llms.txt',
+    '/llms-full.txt',
+    '/icons/favicon.png',
+    '/icons/logo-key-64.webp',
+    '/icons/icon-192.png',
+    '/icons/icon-512.png',
+    '/icons/icon-512-maskable.png',
+    '/icons/founder-master-manikant-yadav.webp',
+    '/global_auth_registry.json',
+    '/manifest.json'
+];
+
+// Install: Cache all core assets
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => {
+            return cache.addAll(CACHED_URLS);
+        })
+    );
+    self.skipWaiting();
+});
+
+// Activate: Clean up old caches & claim clients immediately
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((cacheNames) => {
+            return Promise.all(
+                cacheNames
+                    .filter((name) => name !== CACHE_NAME)
+                    .map((name) => caches.delete(name))
+            );
+        })
+    );
+    self.clients.claim();
+});
+
+// Fetch: Network-First (with offline Cache Fallback)
+self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') return;
+    
+    // Ignore chrome-extension or external analytics
+    if (!event.request.url.startsWith(self.location.origin)) {
+        return;
+    }
+
+    // Let the browser handle online navigations & 301 redirects natively
+    if (event.request.mode === 'navigate' && (typeof navigator === 'undefined' || navigator.onLine)) {
+        return;
+    }
+
+    event.respondWith(
+        fetch(event.request)
+            .then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200 && !networkResponse.redirected) {
+                    const responseClone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => {
+                        cache.put(event.request, responseClone);
+                    });
+                }
+                return networkResponse;
+            })
+            .catch(() => {
+                return caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+                    if (cachedResponse) {
+                        if (event.request.mode === 'navigate' && cachedResponse.redirected) {
+                            return Response.redirect(cachedResponse.url, 302);
+                        }
+                        return cachedResponse;
+                    }
+                    if (event.request.mode === 'navigate') {
+                        return caches.match('/', { ignoreSearch: true }).then(res => res || caches.match('/', { ignoreSearch: true }) || new Response('Offline', { status: 503 }));
+                    }
+                    return new Response('', { status: 503 });
+                });
+            })
+    );
+});
+
+// Push Notifications Listener (For Product Launches, Security Tools & Articles)
+self.addEventListener('push', (event) => {
+    let data = { title: 'FrankPass Update', body: 'New security tool or update available.', url: '/' };
+    if (event.data) {
+        try {
+            data = event.data.json();
+        } catch (e) {
+            data.body = event.data.text();
+        }
+    }
+    const options = {
+        body: data.body,
+        icon: '/icons/icon-192.png',
+        badge: '/icons/favicon.png',
+        data: { url: data.url || '/' },
+        vibrate: [100, 50, 100]
+    };
+    event.waitUntil(
+        self.registration.showNotification(data.title || 'FrankPass Update', options)
+    );
+});
+
+// Notification Click Handler
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const targetUrl = (event.notification.data && event.notification.data.url) ? event.notification.data.url : '/';
+    event.waitUntil(
+        clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
+            for (let client of windowClients) {
+                if (client.url === targetUrl && 'focus' in client) {
+                    return client.focus();
+                }
+            }
+            if (clients.openWindow) {
+                return clients.openWindow(targetUrl);
+            }
+        })
+    );
+});

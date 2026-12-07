@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Profile &amp; Pre-Saved Accounts Manager - FrankPass</title>
+  <meta name="description" content="Manage your pre-saved emails, device vault security, clipboard preferences, and offline data backups locally. No cloud databases - 100% private to your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://frankpass.com/en/profile">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/en/profile">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/profile">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/profile">
+  
+  <meta property="og:title" content="Offline Profile &amp; Account Manager - FrankPass">
+  <meta property="og:description" content="Manage pre-saved usernames, device vault PINs, and No -cloud JSON backups.">
+  <meta property="og:url" content="https://frankpass.com/en/profile">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@frankpasshq">
+  <meta name="twitter:title" content="FrankPass Offline Profile Manager">
+  <meta name="twitter:description" content="Manage pre-saved emails, vault settings, and local JSON backups.">
+  <meta name="twitter:image" content="https://frankpass.com/icons/icon-512.png">
+
+  
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/favicon.png">
+
+  <style>
+    .profile-container {
+      max-width: 800px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+    }
+    .profile-header-card {
+      background: var(--card-glass-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-avatar-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(99,102,241,0.25));
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 20px rgba(139,92,246,0.25);
+    }
+    .profile-section-card {
+      background: var(--card-glass-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s;
+    }
+    .profile-section-card:hover {
+      border-color: rgba(139,92,246,0.4);
+    }
+    .profile-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      gap: 0.5rem;
+    }
+    .profile-account-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.6rem;
+      transition: all 0.2s ease;
+    }
+    .profile-account-item:hover {
+      border-color: rgba(139,92,246,0.3);
+      transform: translateY(-1px);
+    }
+    .profile-account-item.is-pinned {
+      border-color: rgba(234, 179, 8, 0.4);
+      background: rgba(234, 179, 8, 0.05);
+    }
+    .pin-star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .pin-star-btn.active {
+      color: #eab308;
+    }
+    .pin-star-btn:hover {
+      transform: scale(1.15);
+    }
+    .account-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .account-del-btn:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .profile-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .profile-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .profile-header-card {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FrankPass Offline Profile Manager",
+    "url": "https://frankpass.com/profile.html",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "All modern browsers",
+    "browserRequirements": "Requires Web Cryptography API support",
+    "description": "Manage pre-saved emails, hardware vault credentials, and offline JSON backups locally in volatile browser storage with No cloud databases.",
+    "creator": {
+      "@type": "Person",
+      "name": "Master Manikant Yadav",
+      "url": "https://mastermanikant.com"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- Skip to main content -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu navigation">
+  <div class="mobile-section-label">⚡ Tools</div>
+  <a href="/" class="mobile-nav-link"><span>⚡</span> Stateless Generator</a>
+  <a href="/en/random-password-generator" class="mobile-nav-link"><span>🎲</span> Random Generator</a>
+  <a href="/en/pin" class="mobile-nav-link"><span>🔢</span> PIN Generator</a>
+  <a href="/en/library" class="mobile-nav-link"><span>⚖️</span> Compare All Tools</a>
+  
+  <div class="mobile-section-label">📚 Resources &amp; Guides</div>
+  <a href="/en/library" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>🏛️</span> Master Library</a>
+  <a href="/en/whitepaper" class="mobile-nav-link"><span>📄</span> Technical Whitepaper</a>
+  <a href="/en/secret-key-guide" class="mobile-nav-link"><span>🔑</span> Secret Key Guide</a>
+  <a href="/en/faq" class="mobile-nav-link"><span>❓</span> Security FAQ</a>
+  <a href="/en/docs" class="mobile-nav-link"><span>📖</span> Documentation</a>
+
+  <div class="mobile-section-label">💎 Plans &amp; Extension</div>
+  <a href="/en/pricing" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>💎</span> Pricing &amp; Plans</a>
+  
+  <button type="button" class="pwa-install-btn btn-primary" style="margin-top:0.85rem;width:100%;text-align:center;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0.75rem 1rem;border-radius:10px;color:var(--text-primary);font-weight:700;cursor:pointer;">
+    <span>📲</span> <span>Install Offline App</span>
+  </button>
+  
+  <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main-content" class="profile-container" role="main">
+  
+  <!-- Header Card -->
+  <div class="profile-header-card">
+    <div class="profile-avatar-circle">👤</div>
+    <h1 style="font-size:1.75rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0">Offline Profile &amp; Accounts</h1>
+    <p style="font-size:0.92rem;color:var(--text-muted);margin:0 auto;max-width:560px;line-height:1.55">
+      Manage your pre-saved emails, device vault security, and offline data backups locally. NO cloud databases - 100% private to this device.
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:1.25rem;flex-wrap:wrap">
+      <span class="trust-pill" style="font-size:0.76rem;border:1px solid var(--border);padding:4px 10px;border-radius:999px;color:var(--text-muted)">
+        🔒 100% Client-Side RAM
+      </span>
+      <span class="trust-pill" style="font-size:0.76rem;border:1px solid var(--border);padding:4px 10px;border-radius:999px;color:var(--text-muted)">
+        🚫 Zero Telemetry
+      </span>
+      <span class="trust-pill" style="font-size:0.76rem;border:1px solid var(--border);padding:4px 10px;border-radius:999px;color:var(--text-muted)">
+        💾 LocalStorage Sandbox
+      </span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: PRE-SAVED ACCOUNTS & EMAILS -->
+  <section class="profile-section-card" aria-labelledby="accounts-section-title">
+    <div class="profile-card-title">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <span>📧</span>
+        <h2 id="accounts-section-title" style="font-size:inherit;font-weight:inherit;margin:0;display:inline;">Pre-Saved Usernames &amp; Emails</h2>
+      </div>
+      <span id="profile-accounts-badge" style="font-size:0.75rem;font-weight:700;background:rgba(139,92,246,0.15);color:var(--accent-light);border:1px solid rgba(139,92,246,0.3);padding:3px 8px;border-radius:999px">0 Saved</span>
+    </div>
+
+    <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1.15rem;line-height:1.5">
+      Add your frequent emails and usernames in advance. They will automatically appear in autocomplete suggestions and quick 1-tap chips on the generator.
+    </p>
+
+    <!-- Add Account Input Form -->
+    <div style="display:flex;gap:8px;margin-bottom:0.75rem;flex-wrap:wrap">
+      <input type="text" id="new-account-input" aria-label="Add new account or service name" class="form-input" placeholder="e.g. work@company.com, personal, user_01" style="flex:1;min-width:220px;text-transform:lowercase" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button type="button" id="btn-add-account" class="btn-primary" style="padding:8px 16px;border-radius:8px;font-weight:700;font-size:0.85rem">
+        + Add Account
+      </button>
+      <button type="button" id="btn-toggle-bulk-input" class="btn-ghost" style="padding:8px 12px;border-radius:8px;font-size:0.82rem;font-weight:600;border:1px solid var(--border)">
+        Paste Multiple ▾
+      </button>
+    </div>
+
+    <!-- Bulk Paste Box (Collapsed by default) -->
+    <div id="bulk-input-container" style="display:none;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem">
+      <label class="form-label" for="bulk-accounts-textarea" style="font-size:0.78rem">Paste multiple emails / usernames (separated by commas or new lines):</label>
+      <textarea id="bulk-accounts-textarea" class="form-input" rows="3" placeholder="work@gmail.com, personal@yahoo.com, user_test" style="width:100%;box-sizing:border-box;font-family:monospace;font-size:0.82rem;margin-bottom:0.6rem;text-transform:lowercase"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" id="btn-bulk-cancel" class="btn-ghost" style="padding:5px 10px;font-size:0.78rem;border:1px solid var(--border);border-radius:6px">Cancel</button>
+        <button type="button" id="btn-bulk-save" class="btn-primary" style="padding:5px 14px;font-size:0.78rem;font-weight:700;border-radius:6px">Add All to List</button>
+      </div>
+    </div>
+
+    <!-- Search/Filter Input if > 5 accounts -->
+    <div id="account-search-wrap" style="display:none;margin-bottom:0.75rem">
+      <input type="search" id="account-filter-input" aria-label="Search saved accounts" class="form-input" placeholder="🔍 Search saved accounts..." style="font-size:0.82rem;padding:6px 10px">
+    </div>
+
+    <!-- List of Saved Accounts -->
+    <div id="profile-accounts-list-container" style="margin-top:1rem">
+      <!-- Populated via JavaScript -->
+    </div>
+
+    <!-- No -Cloud Backup & Portability Actions -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);flex-wrap:wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="btn-export-accounts" class="btn-ghost" style="padding:6px 12px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);border-radius:8px;display:inline-flex;align-items:center;gap:5px" title="Export saved accounts to a JSON file">
+          <span>Export Accounts JSON</span>
+        </button>
+        <button type="button" id="btn-import-trigger" class="btn-ghost" style="padding:6px 12px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);border-radius:8px;display:inline-flex;align-items:center;gap:5px" title="Import accounts from JSON file">
+          <span>Import JSON</span>
+        </button>
+        <input type="file" id="import-accounts-file" aria-label="Import accounts JSON file" accept=".json,.frankpass,application/json,text/plain" style="display:none">
+      </div>
+
+      <button type="button" id="btn-profile-clear-all" style="background:transparent;border:none;color:var(--text-muted);font-size:0.78rem;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px;transition:color 0.2s" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+        ✕ Clear All Accounts
+      </button>
+    </div>
+
+    <!-- 30-Day Recycle Bin Drawer -->
+    <div id="profile-trash-card" style="margin-top:1.25rem;background:var(--bg-tertiary);border:1px dashed var(--border);border-radius:12px;padding:0.9rem 1.15rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" id="btn-toggle-trash">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;color:var(--text-primary)">
+          <span>🗑️</span>
+          <span>30-Day Recycle Bin (<span id="trash-accounts-count">0</span>)</span>
+        </div>
+        <span id="trash-toggle-arrow" style="font-size:0.75rem;color:var(--text-muted);transition:transform 0.2s">▾ Show</span>
+      </div>
+      <div id="profile-trash-container" style="display:none;margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--border)">
+        <p style="font-size:0.75rem;color:var(--text-muted);margin:0 0 0.75rem;line-height:1.45">
+          Deleted accounts stay here for 30 days before permanent auto-removal. Restore anytime with 1 click.
+        </p>
+        <div id="trash-accounts-list" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:0.85rem;padding-top:0.6rem;border-top:1px solid var(--border)">
+          <button type="button" id="btn-trash-restore-all" class="btn-ghost" style="padding:4px 10px;font-size:0.75rem;border:1px solid var(--border);border-radius:6px">Restore All</button>
+          <button type="button" id="btn-trash-empty" style="background:transparent;border:none;color:#ef4444;font-size:0.75rem;font-weight:600;cursor:pointer;padding:4px 8px">Empty Bin</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DEVICE VAULT & MASTER KEY SECURITY -->
+  <section class="profile-section-card" aria-labelledby="vault-section-title">
+    <div class="profile-card-title">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <span>🔒</span>
+        <h2 id="vault-section-title" style="font-size:inherit;font-weight:inherit;margin:0;display:inline;">Device Vault &amp; Master Key</h2>
+      </div>
+      <span id="vault-state-pill" class="vault-status-pill status-none">Not Configured</span>
+    </div>
+
+    <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1.15rem;line-height:1.5">
+      Optionally save your Master Secret Key encrypted with a local 4-digit PIN or Device Biometrics (FaceID / Fingerprint). Your key never leaves your local browser RAM.
+    </p>
+
+    <div id="vault-details-box" style="background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1.15rem;margin-bottom:1rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem">
+        <span style="font-size:0.82rem;color:var(--text-muted)">Vault Configuration:</span>
+        <strong id="vault-status-desc" style="font-size:0.84rem;color:var(--text-primary)">No key saved on this device</strong>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem">
+        <span style="font-size:0.82rem;color:var(--text-muted)">Biometric Unlock:</span>
+        <strong id="vault-bio-desc" style="font-size:0.84rem;color:var(--text-primary)">Disabled</strong>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:0.82rem;color:var(--text-muted)">Encryption Iterations:</span>
+        <strong style="font-size:0.84rem;color:var(--accent-light)">1,000,000 PBKDF2-SHA512</strong>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="/" class="btn-primary" style="padding:7px 14px;font-size:0.82rem;font-weight:700;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+        <span>🔑</span> <span>Open Generator &amp; Manage Vault</span>
+      </a>
+      <a href="/en/secret-key-guide" class="btn-ghost" style="padding:7px 12px;font-size:0.82rem;font-weight:600;border:1px solid var(--border);border-radius:8px;text-decoration:none">
+        📖 Secret Key Best Practices
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION 3: APP & PRIVACY PREFERENCES -->
+  <section class="profile-section-card" aria-labelledby="prefs-section-title">
+    <div class="profile-card-title">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <span>⚙️</span>
+        <h2 id="prefs-section-title" style="font-size:inherit;font-weight:inherit;margin:0;display:inline;">App &amp; Privacy Preferences</h2>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.15rem">
+      
+      <!-- Toggle: Auto-Save Usernames -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Auto-Save Usernames on Generate</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted)">Automatically record used emails to suggestions when generating passwords.</span>
+        </div>
+        <label class="torch-switch-wrap" for="pref-autosave-check">
+          <div class="torch-switch">
+            <input type="checkbox" id="pref-autosave-check" checked>
+            <span class="torch-slider"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Clipboard Auto-Clear Timeout -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px">
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Clipboard Auto-Clear Delay</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted)">Automatically wipe copied passwords from OS clipboard for privacy.</span>
+        </div>
+        <select id="pref-clipboard-select" aria-label="Clipboard timeout preference" class="form-input" style="width:auto;padding:5px 10px;font-size:0.82rem;font-weight:600;border-radius:8px">
+          <option value="15">15 Seconds</option>
+          <option value="30" selected>30 Seconds (Default)</option>
+          <option value="60">60 Seconds</option>
+          <option value="120">2 Minutes</option>
+          <option value="0">Never (Manual Clear)</option>
+        </select>
+      </div>
+
+      <!-- Tab-Switch Auto-Lock Grace Timeout -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px">
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Auto-Lock on Tab Switch</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted)">Grace period before locking memory vault when switching tabs.</span>
+        </div>
+        <select id="pref-tablock-select" aria-label="Tab lock timeout preference" class="form-input" style="width:auto;padding:5px 10px;font-size:0.82rem;font-weight:600;border-radius:8px">
+          <option value="30" selected>30 Seconds (Recommended)</option>
+          <option value="60">60 Seconds (1 Min)</option>
+          <option value="0">Immediately (0s)</option>
+          <option value="-1">Never (Only on Window Close)</option>
+        </select>
+      </div>
+
+      <!-- Default Country / Region Selector -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px">
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Default Country / Region</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted)">Default location for regional services, currency, and platforms.</span>
+        </div>
+        <select id="pref-country-select" class="form-input" style="width:auto;max-width:220px;padding:5px 10px;font-size:0.82rem;font-weight:600;border-radius:8px" aria-label="Default Country">
+          <option value="in">India (IN)</option>
+        </select>
+      </div>
+
+      <!-- Quick Reset All Cache -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Reset All Local Application Cache</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted)">Clear saved emails, settings, and theme preferences from this browser.</span>
+        </div>
+        <button type="button" id="btn-reset-all-prefs" class="btn-ghost" style="color:#ef4444;border-color:rgba(239,68,68,0.3);padding:6px 12px;font-size:0.78rem;font-weight:700;border-radius:8px" onmouseover="this.style.background='rgba(239,68,68,0.1)'" onmouseout="this.style.background='transparent'">
+          Reset All Preferences
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: ABOUT, FOUNDER & CRYPTOGRAPHIC BLUEPRINTS -->
+  <section class="profile-section-card" aria-labelledby="about-section-title">
+    <div class="profile-card-title">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <span>🏢</span>
+        <h2 id="about-section-title" style="font-size:inherit;font-weight:inherit;margin:0;display:inline;">About FrankPass &amp; Founder</h2>
+      </div>
+    </div>
+
+    <div class="profile-grid-2">
+      <a href="https://frankpass.com/en/founder-mastermanikant" style="text-decoration:none;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;align-items:flex-start;gap:10px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="font-size:1.4rem">👨‍💻</span>
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Founder Story</strong>
+          <span style="font-size:0.76rem;color:var(--text-muted)">Read Master Manikant Yadav's cryptographic journey &amp; research memoirs.</span>
+        </div>
+      </a>
+
+      <a href="/en/about-us" style="text-decoration:none;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;align-items:flex-start;gap:10px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="font-size:1.4rem">🏢</span>
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">About Project</strong>
+          <span style="font-size:0.76rem;color:var(--text-muted)">Why stateless math eliminates centralized database breach exposure.</span>
+        </div>
+      </a>
+
+      <a href="/en/whitepaper" style="text-decoration:none;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;align-items:flex-start;gap:10px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="font-size:1.4rem">📄</span>
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Cryptographic Specs</strong>
+          <span style="font-size:0.76rem;color:var(--text-muted)">Mathematical whitepaper on PBKDF2-HMAC-SHA512 iteration proofs.</span>
+        </div>
+      </a>
+
+      <a href="/en/library" style="text-decoration:none;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;align-items:flex-start;gap:10px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="font-size:1.4rem">🏛️</span>
+        <div>
+          <strong style="font-size:0.88rem;color:var(--text-primary);display:block">Master Library</strong>
+          <span style="font-size:0.76rem;color:var(--text-muted)">Complete directory of all 42+ guides, whitepapers, and CBT tools.</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+<section aria-label="Version and Mathematical Invariance" style="max-width:860px;margin:24px auto 32px;padding:16px 20px;border:1px solid rgba(148,163,184,0.22);border-radius:12px;background:rgba(15,23,42,0.45);font-size:0.88rem;line-height:1.6;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;">
+    <strong>FrankPass Version: v2.0.0</strong>
+    <span style="opacity:0.85;">Last Updated: 2026-12-07 19:12 IST</span>
+  </div>
+  <p style="margin:0 0 6px;"><strong>What Never Changes (Immutable Core):</strong> PBKDF2-HMAC-SHA512 at 1,000,000 iterations, platform normalization rules, and deterministic password output. Your passwords will always generate identically across all versions.</p>
+  <p style="margin:0;"><strong>What Can Change:</strong> UI/UX improvements, language translations, new platform entries, and SEO/documentation updates.</p>
+</section>
+</main>
+
+<!-- SHARED FOOTER -->
+<div id="site-footer"></div>
+
+<!-- MOBILE BOTTOM NAVIGATION (With Profile as 5th Active Tab) -->
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+  <a href="/" class="mob-nav-item" aria-label="Home">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="/en/get-started" class="mob-nav-item" aria-label="Get Started with FrankPass">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>Get Started</span>
+  </a>
+  <a href="/en/pricing" class="mob-nav-item" aria-label="Pro">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <span>Pro</span>
+  </a>
+  <a href="/en/faq" class="mob-nav-item" aria-label="FAQ">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>FAQ</span>
+  </a>
+  <a href="/en/profile" class="mob-nav-item active" aria-label="Profile" aria-current="page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profile</span>
+  </a>
+</nav>
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Core Scripts -->
+<script src="/js/frankpass-config.js?v=5.0.1"></script>
+<script src="/js/frankpass-vault.js?v=5.0.1"></script>
+<script src="/js/footer.min.js?v=5.0.1"></script>
+<script defer src="/js/country-data.min.js?v=5.0.1"></script>
+<script defer src="/js/country-dropdown.min.js?v=5.0.1"></script>
+
+<script>
+/* ── Offline Profile Page Controller ── */
+(function initProfilePage() {
+  const RECENT_USERNAMES_KEY = 'fp_recent_usernames';
+  const TRASH_USERNAMES_KEY = 'fp_trash_usernames';
+  const PINNED_USERNAMES_KEY = 'fp_pinned_usernames';
+  const SAVE_USERNAMES_PREF_KEY = 'fp_save_usernames_enabled';
+  const CLIPBOARD_AUTOCLEAR_KEY = 'fp_clipboard_autoclear';
+  const MAX_ACCOUNTS = 50;
+  const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Days
+
+  // Toast Helper
+  function showToast(msg, type = '') {
+    const t = document.createElement('div');
+    t.className = 'toast' + (type ? ' ' + type : '');
+    t.textContent = msg;
+    const container = document.getElementById('toast-container');
+    if (container) {
+      container.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+  }
+
+  function showToastWithUndo(msg, undoCallback, durationMs = 8000) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const t = document.createElement('div');
+    t.className = 'toast info';
+    t.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-width:280px;background:#1e1b4b;border:1px solid var(--accent);box-shadow:0 8px 25px rgba(0,0,0,0.5);border-radius:8px;pointer-events:auto;z-index:10000;';
+    
+    const span = document.createElement('span');
+    span.textContent = msg;
+    span.style.cssText = 'font-size:0.82rem;font-weight:600;color:#f8fafc;';
+    
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.textContent = '↩ Undo';
+    undoBtn.style.cssText = 'background:var(--accent);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background 0.2s;';
+    undoBtn.onmouseover = () => { undoBtn.style.background = '#4338ca'; };
+    undoBtn.onmouseout = () => { undoBtn.style.background = 'var(--accent)'; };
+    undoBtn.onclick = () => {
+      t.remove();
+      if (typeof undoCallback === 'function') undoCallback();
+    };
+    
+    t.appendChild(span);
+    t.appendChild(undoBtn);
+    container.appendChild(t);
+    setTimeout(() => { if (t.parentNode) t.remove(); }, durationMs);
+  }
+
+  // Storage Getters / Setters
+  function getAccounts() {
+    try {
+      const raw = localStorage.getItem(RECENT_USERNAMES_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setAccounts(list) {
+    try {
+      localStorage.setItem(RECENT_USERNAMES_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function getPinnedAccounts() {
+    try {
+      const raw = localStorage.getItem(PINNED_USERNAMES_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setPinnedAccounts(list) {
+    try {
+      localStorage.setItem(PINNED_USERNAMES_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  // 30-Day Recycle Bin Getters / Setters
+  function getTrashAccounts() {
+    try {
+      const raw = localStorage.getItem(TRASH_USERNAMES_KEY);
+      if (!raw) return [];
+      let items = JSON.parse(raw);
+      if (!Array.isArray(items)) return [];
+      const now = Date.now();
+      const valid = items.filter(it => it && it.username && (now - (it.deletedAt || 0) <= TRASH_RETENTION_MS));
+      if (valid.length !== items.length) {
+        localStorage.setItem(TRASH_USERNAMES_KEY, JSON.stringify(valid));
+      }
+      return valid;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function moveAccountsToTrash(list, pinnedList = []) {
+    if (!Array.isArray(list) || list.length === 0) return;
+    try {
+      let trash = getTrashAccounts();
+      const now = Date.now();
+      list.forEach(acc => {
+        trash = trash.filter(t => t.username !== acc);
+        trash.unshift({
+          username: acc,
+          deletedAt: now,
+          wasPinned: pinnedList.includes(acc)
+        });
+      });
+      localStorage.setItem(TRASH_USERNAMES_KEY, JSON.stringify(trash));
+    } catch (e) {}
+  }
+
+  function restoreTrashAccount(acc) {
+    try {
+      let trash = getTrashAccounts();
+      const item = trash.find(t => t.username === acc);
+      if (!item) return;
+      trash = trash.filter(t => t.username !== acc);
+      localStorage.setItem(TRASH_USERNAMES_KEY, JSON.stringify(trash));
+      let current = getAccounts();
+      if (!current.includes(acc)) {
+        current.unshift(acc);
+        setAccounts(current);
+      }
+      if (item.wasPinned) {
+        let pinned = getPinnedAccounts();
+        if (!pinned.includes(acc)) {
+          pinned.push(acc);
+          setPinnedAccounts(pinned);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function deleteTrashAccountPermanently(acc) {
+    try {
+      let trash = getTrashAccounts().filter(t => t.username !== acc);
+      localStorage.setItem(TRASH_USERNAMES_KEY, JSON.stringify(trash));
+    } catch (e) {}
+  }
+
+  function emptyTrash() {
+    try {
+      localStorage.removeItem(TRASH_USERNAMES_KEY);
+    } catch (e) {}
+  }
+
+  function restoreAllTrashAccounts() {
+    try {
+      let trash = getTrashAccounts();
+      if (trash.length === 0) return;
+      let current = getAccounts();
+      let pinned = getPinnedAccounts();
+      trash.forEach(it => {
+        if (!current.includes(it.username)) {
+          current.push(it.username);
+        }
+        if (it.wasPinned && !pinned.includes(it.username)) {
+          pinned.push(it.username);
+        }
+      });
+      setAccounts(current);
+      setPinnedAccounts(pinned);
+      localStorage.removeItem(TRASH_USERNAMES_KEY);
+    } catch (e) {}
+  }
+
+  // Sanitizer
+  function cleanUsername(u) {
+    if (!u || typeof u !== 'string') return '';
+    return u.trim().toLowerCase().replace(/\s+/g, '');
+  }
+
+  // Render Saved Accounts
+  function renderAccountsList(filter = '') {
+    const listContainer = document.getElementById('profile-accounts-list-container');
+    const badge = document.getElementById('profile-accounts-badge');
+    const searchWrap = document.getElementById('account-search-wrap');
+    if (!listContainer) return;
+
+    const allAccounts = getAccounts();
+    const pinnedAccounts = getPinnedAccounts();
+
+    if (badge) {
+      badge.textContent = `${allAccounts.length} Saved`;
+    }
+
+    if (searchWrap) {
+      searchWrap.style.display = allAccounts.length > 5 ? 'block' : 'none';
+    }
+
+    // Filter if search query exists
+    let displayList = allAccounts;
+    if (filter) {
+      const q = filter.toLowerCase();
+      displayList = allAccounts.filter(acc => acc.toLowerCase().includes(q));
+    }
+
+    if (displayList.length === 0) {
+      if (filter) {
+        listContainer.innerHTML = '<div style="text-align:center;padding:2rem 1rem;color:var(--text-muted);font-size:0.86rem">No matching accounts found for "' + filter + '"</div>';
+      } else {
+        listContainer.innerHTML = '<div style="text-align:center;padding:2.5rem 1rem;background:var(--bg-tertiary);border:1px dashed var(--border);border-radius:12px;color:var(--text-muted);font-size:0.88rem"><span style="font-size:2rem;display:block;margin-bottom:0.5rem">📭</span>No pre-saved accounts yet. Add your main email above to get started.</div>';
+      }
+      return;
+    }
+
+    listContainer.innerHTML = '';
+    displayList.forEach((account) => {
+      const isPinned = pinnedAccounts.includes(account);
+      const row = document.createElement('div');
+      row.className = 'profile-account-item' + (isPinned ? ' is-pinned' : '');
+
+      const left = document.createElement('div');
+      left.style.cssText = 'display:flex;align-items:center;gap:10px;overflow:hidden;text-overflow:ellipsis;';
+
+      const icon = document.createElement('span');
+      icon.textContent = account.includes('@') ? '✉️' : '👤';
+      icon.style.fontSize = '1.1rem';
+
+      const textWrap = document.createElement('div');
+      const name = document.createElement('span');
+      name.textContent = account;
+      name.style.cssText = 'font-size:0.88rem;font-weight:700;color:var(--text-primary);display:block;word-break:break-all;';
+
+      const tag = document.createElement('span');
+      tag.style.cssText = 'font-size:0.72rem;color:var(--text-muted);';
+      tag.textContent = isPinned ? '⭐ Pinned to Top' : 'Local Account';
+
+      textWrap.appendChild(name);
+      textWrap.appendChild(tag);
+      left.appendChild(icon);
+      left.appendChild(textWrap);
+
+      const right = document.createElement('div');
+      right.style.cssText = 'display:flex;align-items:center;gap:6px;';
+
+      // Pin button
+      const pinBtn = document.createElement('button');
+      pinBtn.type = 'button';
+      pinBtn.className = 'pin-star-btn' + (isPinned ? ' active' : '');
+      pinBtn.innerHTML = isPinned ? '★' : '☆';
+      pinBtn.title = isPinned ? 'Unpin account' : 'Pin to top of suggestions';
+      pinBtn.onclick = () => {
+        let pinned = getPinnedAccounts();
+        if (pinned.includes(account)) {
+          pinned = pinned.filter(a => a !== account);
+          showToast('Account unpinned', 'info');
+        } else {
+          pinned.push(account);
+          // Move pinned item to front of accounts list
+          let accs = getAccounts().filter(a => a !== account);
+          accs.unshift(account);
+          setAccounts(accs);
+          showToast('Account pinned to top ⭐', 'info');
+        }
+        setPinnedAccounts(pinned);
+        renderAccountsList(document.getElementById('account-filter-input')?.value || '');
+      };
+
+      // Delete button (Moves to 30-Day Recycle Bin with Instant Undo)
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'account-del-btn';
+      delBtn.textContent = '✕ Remove';
+      delBtn.title = 'Move ' + account + ' to 30-Day Recycle Bin';
+      delBtn.onclick = () => {
+        let isPinned = getPinnedAccounts().includes(account);
+        let accs = getAccounts().filter(a => a !== account);
+        let pinned = getPinnedAccounts().filter(a => a !== account);
+        moveAccountsToTrash([account], isPinned ? [account] : []);
+        setAccounts(accs);
+        setPinnedAccounts(pinned);
+        renderAccountsList(document.getElementById('account-filter-input')?.value || '');
+        renderTrashList();
+        showToastWithUndo(`Moved "${account}" to 30-Day Recycle Bin`, () => {
+          restoreTrashAccount(account);
+          renderAccountsList(document.getElementById('account-filter-input')?.value || '');
+          renderTrashList();
+          showToast(`Restored "${account}"`, 'success');
+        }, 8000);
+      };
+
+      right.appendChild(pinBtn);
+      right.appendChild(delBtn);
+      row.appendChild(left);
+      row.appendChild(right);
+      listContainer.appendChild(row);
+    });
+  }
+
+  // Add Account Action
+  function handleAddAccount(rawInput) {
+    const clean = cleanUsername(rawInput);
+    if (!clean || clean.length < 2) {
+      showToast('Please enter a valid email or username (min 2 chars)', 'warning');
+      return false;
+    }
+
+    let accs = getAccounts();
+    if (accs.includes(clean)) {
+      showToast('Account is already saved in your list', 'info');
+      return false;
+    }
+
+    if (accs.length >= MAX_ACCOUNTS) {
+      showToast('Maximum 50 saved accounts reached', 'warning');
+      return false;
+    }
+
+    accs.push(clean);
+    setAccounts(accs);
+    renderAccountsList();
+    showToast(`Added "${clean}" to saved accounts`, 'success');
+    return true;
+  }
+
+  // 1. Single Add
+  const btnAdd = document.getElementById('btn-add-account');
+  const inputNew = document.getElementById('new-account-input');
+  if (btnAdd && inputNew) {
+    btnAdd.addEventListener('click', () => {
+      if (handleAddAccount(inputNew.value)) {
+        inputNew.value = '';
+      }
+    });
+    inputNew.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (handleAddAccount(inputNew.value)) {
+          inputNew.value = '';
+        }
+      }
+    });
+  }
+
+  // 2. Bulk Add
+  const btnToggleBulk = document.getElementById('btn-toggle-bulk-input');
+  const bulkContainer = document.getElementById('bulk-input-container');
+  const bulkTextarea = document.getElementById('bulk-accounts-textarea');
+  const btnBulkSave = document.getElementById('btn-bulk-save');
+  const btnBulkCancel = document.getElementById('btn-bulk-cancel');
+
+  if (btnToggleBulk && bulkContainer) {
+    btnToggleBulk.addEventListener('click', () => {
+      const isClosed = bulkContainer.style.display === 'none';
+      bulkContainer.style.display = isClosed ? 'block' : 'none';
+      btnToggleBulk.textContent = isClosed ? 'Hide Bulk ▴' : 'Paste Multiple ▾';
+      if (isClosed && bulkTextarea) bulkTextarea.focus();
+    });
+  }
+  if (btnBulkCancel && bulkContainer) {
+    btnBulkCancel.addEventListener('click', () => {
+      bulkContainer.style.display = 'none';
+      if (btnToggleBulk) btnToggleBulk.textContent = 'Paste Multiple ▾';
+    });
+  }
+  if (btnBulkSave && bulkTextarea) {
+    btnBulkSave.addEventListener('click', () => {
+      const rawText = bulkTextarea.value || '';
+      const items = rawText.split(/[\n,;]+/).map(cleanUsername).filter(a => a.length >= 2);
+      if (items.length === 0) {
+        showToast('No valid usernames or emails found in paste box', 'warning');
+        return;
+      }
+      let accs = getAccounts();
+      let addedCount = 0;
+      items.forEach(item => {
+        if (!accs.includes(item) && accs.length < MAX_ACCOUNTS) {
+          accs.push(item);
+          addedCount++;
+        }
+      });
+      setAccounts(accs);
+      renderAccountsList();
+      bulkTextarea.value = '';
+      bulkContainer.style.display = 'none';
+      if (btnToggleBulk) btnToggleBulk.textContent = 'Paste Multiple ▾';
+      showToast(`Added ${addedCount} new accounts successfully!`, 'success');
+    });
+  }
+
+  // 3. Search filter listener
+  const filterInput = document.getElementById('account-filter-input');
+  if (filterInput) {
+    filterInput.addEventListener('input', (e) => {
+      renderAccountsList(e.target.value);
+    });
+  }
+
+  // 4. Export JSON (Universal Sovereign Backup)
+  const btnExport = document.getElementById('btn-export-accounts');
+  if (btnExport) {
+    btnExport.addEventListener('click', () => {
+      const accounts = getAccounts();
+      const pinned = getPinnedAccounts();
+      const saveUsernamesPref = localStorage.getItem(SAVE_USERNAMES_PREF_KEY) !== 'false';
+      const clipboardAutoclear = parseInt(localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY) || '30', 10);
+      
+      const data = {
+        app: "FrankPass",
+        formatVersion: "4.4.0",
+        exportSource: "website",
+        exportedAt: new Date().toISOString(),
+        accounts: accounts,
+        pinnedAccounts: pinned,
+        savedUsernames: accounts,
+        profiles: [],
+        sitePreferences: {},
+        vaultSettings: {
+          saveUsernamesEnabled: saveUsernamesPref,
+          clipboardAutoClear: clipboardAutoclear
+        }
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `frankpass-backup-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Universal Backup JSON exported successfully!', 'success');
+    });
+  }
+
+  // 5. Universal Tolerant Import (Accepts Website JSON, Extension .frankpass, Legacy formats)
+  const importTrigger = document.getElementById('btn-import-trigger');
+  const importFile = document.getElementById('import-accounts-file');
+  if (importTrigger && importFile) {
+    importTrigger.addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Invalid file format');
+          }
+
+          // Smart Extraction from all possible sources
+          let collected = [];
+          
+          if (Array.isArray(parsed)) {
+            collected = parsed;
+          } else {
+            if (Array.isArray(parsed.accounts)) collected.push(...parsed.accounts);
+            if (Array.isArray(parsed.savedUsernames)) collected.push(...parsed.savedUsernames);
+            if (Array.isArray(parsed.usernames)) collected.push(...parsed.usernames);
+            if (Array.isArray(parsed.profiles)) {
+              parsed.profiles.forEach(p => {
+                if (p && typeof p.name === 'string' && p.name.includes('@')) {
+                  collected.push(p.name);
+                }
+              });
+            }
+          }
+
+          const cleanAccounts = collected
+            .map(cleanUsername)
+            .filter(a => typeof a === 'string' && a.length >= 2);
+
+          if (cleanAccounts.length === 0) {
+            showToast('No valid accounts found in backup file', 'warning');
+            return;
+          }
+
+          let current = getAccounts();
+          let merged = Array.from(new Set([...current, ...cleanAccounts])).slice(0, MAX_ACCOUNTS);
+          setAccounts(merged);
+
+          // Pinned accounts extraction
+          const pinnedSource = Array.isArray(parsed.pinnedAccounts) ? parsed.pinnedAccounts : (Array.isArray(parsed.pinned) ? parsed.pinned : []);
+          if (pinnedSource.length > 0) {
+            let currentPins = getPinnedAccounts();
+            let mergedPins = Array.from(new Set([...currentPins, ...pinnedSource.map(cleanUsername)])).filter(p => merged.includes(p));
+            setPinnedAccounts(mergedPins);
+          }
+
+          // Vault Settings extraction if present
+          if (parsed.vaultSettings && typeof parsed.vaultSettings === 'object') {
+            if (typeof parsed.vaultSettings.saveUsernamesEnabled === 'boolean') {
+              localStorage.setItem(SAVE_USERNAMES_PREF_KEY, String(parsed.vaultSettings.saveUsernamesEnabled));
+              const toggle = document.getElementById('pref-save-usernames-toggle');
+              if (toggle) toggle.checked = parsed.vaultSettings.saveUsernamesEnabled;
+            }
+            if (typeof parsed.vaultSettings.clipboardAutoClear === 'number') {
+              localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, String(parsed.vaultSettings.clipboardAutoClear));
+              const select = document.getElementById('pref-clipboard-autoclear');
+              if (select) select.value = String(parsed.vaultSettings.clipboardAutoClear);
+            }
+          }
+
+          renderAccountsList();
+          showToast(`Imported ${cleanAccounts.length} accounts & settings successfully!`, 'success');
+        } catch (err) {
+          showToast('Invalid JSON / Backup file format', 'error');
+        }
+      };
+      reader.readAsText(file);
+      importFile.value = '';
+    });
+  }
+
+  // 6. Clear All (Moves to 30-Day Recycle Bin with Undo)
+  const btnClearAll = document.getElementById('btn-profile-clear-all');
+  if (btnClearAll) {
+    btnClearAll.addEventListener('click', () => {
+      const accs = getAccounts();
+      if (accs.length === 0) {
+        showToast('No saved accounts to clear', 'info');
+        return;
+      }
+      if (confirm('Move all saved accounts to the 30-Day Recycle Bin? You can restore them anytime within 30 days.')) {
+        const pinned = getPinnedAccounts();
+        moveAccountsToTrash(accs, pinned);
+        setAccounts([]);
+        setPinnedAccounts([]);
+        renderAccountsList();
+        renderTrashList();
+        showToastWithUndo('All accounts moved to 30-Day Recycle Bin', () => {
+          restoreAllTrashAccounts();
+          renderAccountsList();
+          renderTrashList();
+          showToast('Restored all accounts', 'success');
+        }, 10000);
+      }
+    });
+  }
+
+  // 6b. 30-Day Recycle Bin UI Renderer & Listeners
+  function renderTrashList() {
+    const trashListEl = document.getElementById('trash-accounts-list');
+    const trashCountBadge = document.getElementById('trash-accounts-count');
+    if (!trashListEl || !trashCountBadge) return;
+
+    const trash = getTrashAccounts();
+    trashCountBadge.textContent = trash.length;
+
+    if (trash.length === 0) {
+      trashListEl.innerHTML = '<div style="text-align:center;padding:1rem;color:var(--text-muted);font-size:0.8rem">Recycle bin is empty</div>';
+      return;
+    }
+
+    trashListEl.innerHTML = '';
+    const now = Date.now();
+    trash.forEach(item => {
+      const daysLeft = Math.max(1, Math.ceil((TRASH_RETENTION_MS - (now - (item.deletedAt || now))) / (24 * 60 * 60 * 1000)));
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;';
+
+      const left = document.createElement('div');
+      left.style.cssText = 'display:flex;align-items:center;gap:8px;overflow:hidden;';
+      const icon = document.createElement('span');
+      icon.textContent = '🗑️';
+      icon.style.fontSize = '0.9rem';
+      const textWrap = document.createElement('div');
+      const name = document.createElement('span');
+      name.textContent = item.username;
+      name.style.cssText = 'font-size:0.82rem;font-weight:700;color:var(--text-primary);display:block;word-break:break-all;';
+      const tag = document.createElement('span');
+      tag.textContent = `${daysLeft} days remaining`;
+      tag.style.cssText = 'font-size:0.7rem;color:#f59e0b;';
+      textWrap.appendChild(name);
+      textWrap.appendChild(tag);
+      left.appendChild(icon);
+      left.appendChild(textWrap);
+
+      const right = document.createElement('div');
+      right.style.cssText = 'display:flex;align-items:center;gap:6px;';
+
+      const restoreBtn = document.createElement('button');
+      restoreBtn.type = 'button';
+      restoreBtn.textContent = 'Restore';
+      restoreBtn.className = 'btn-ghost';
+      restoreBtn.style.cssText = 'padding:3px 8px;font-size:0.72rem;font-weight:700;border:1px solid var(--border);border-radius:6px;';
+      restoreBtn.onclick = () => {
+        restoreTrashAccount(item.username);
+        renderAccountsList();
+        renderTrashList();
+        showToast(`Restored "${item.username}"`, 'success');
+      };
+
+      const permDelBtn = document.createElement('button');
+      permDelBtn.type = 'button';
+      permDelBtn.textContent = '✕';
+      permDelBtn.title = 'Delete Permanently';
+      permDelBtn.style.cssText = 'background:transparent;border:none;color:var(--text-muted);font-size:0.85rem;cursor:pointer;padding:2px 6px;';
+      permDelBtn.onmouseover = () => { permDelBtn.style.color = '#ef4444'; };
+      permDelBtn.onmouseout = () => { permDelBtn.style.color = 'var(--text-muted)'; };
+      permDelBtn.onclick = () => {
+        deleteTrashAccountPermanently(item.username);
+        renderTrashList();
+        showToast('Account permanently deleted', 'info');
+      };
+
+      right.appendChild(restoreBtn);
+      right.appendChild(permDelBtn);
+      row.appendChild(left);
+      row.appendChild(right);
+      trashListEl.appendChild(row);
+    });
+  }
+
+  // Trash Accordion & Action Listeners
+  const toggleTrashBtn = document.getElementById('btn-toggle-trash');
+  const trashContainer = document.getElementById('profile-trash-container');
+  const trashToggleArrow = document.getElementById('trash-toggle-arrow');
+  if (toggleTrashBtn && trashContainer) {
+    toggleTrashBtn.addEventListener('click', () => {
+      const isClosed = trashContainer.style.display === 'none';
+      trashContainer.style.display = isClosed ? 'block' : 'none';
+      if (trashToggleArrow) trashToggleArrow.textContent = isClosed ? '▴ Hide' : '▾ Show';
+    });
+  }
+
+  const btnTrashRestoreAll = document.getElementById('btn-trash-restore-all');
+  if (btnTrashRestoreAll) {
+    btnTrashRestoreAll.addEventListener('click', () => {
+      restoreAllTrashAccounts();
+      renderAccountsList();
+      renderTrashList();
+      showToast('All accounts restored from Recycle Bin', 'success');
+    });
+  }
+
+  const btnTrashEmpty = document.getElementById('btn-trash-empty');
+  if (btnTrashEmpty) {
+    btnTrashEmpty.addEventListener('click', () => {
+      if (confirm('Permanently empty the 30-Day Recycle Bin? This action cannot be undone.')) {
+        emptyTrash();
+        renderTrashList();
+        showToast('Recycle bin emptied', 'info');
+      }
+    });
+  }
+
+  // 7. Vault Status Sync
+  function syncVaultStatus() {
+    const pill = document.getElementById('vault-state-pill');
+    const desc = document.getElementById('vault-status-desc');
+    const bioDesc = document.getElementById('vault-bio-desc');
+
+    if (typeof FrankPassVault !== 'undefined') {
+      const isConfigured = FrankPassVault.isConfigured();
+      const isUnlocked = FrankPassVault.isUnlocked();
+      const hasBio = FrankPassVault.hasBiometrics();
+
+      if (pill) {
+        if (!isConfigured) {
+          pill.className = 'vault-status-pill status-none';
+          pill.textContent = '🔒 Not Configured';
+        } else if (isUnlocked) {
+          pill.className = 'vault-status-pill status-unlocked';
+          pill.textContent = '🔓 Unlocked';
+        } else {
+          pill.className = 'vault-status-pill status-locked';
+          pill.textContent = '🔒 Locked (PIN Protected)';
+        }
+      }
+
+      if (desc) {
+        desc.textContent = isConfigured ? (isUnlocked ? 'Key Active in RAM' : 'Encrypted with 4-Digit PIN') : 'No key saved on this device';
+      }
+      if (bioDesc) {
+        bioDesc.textContent = hasBio ? 'Enabled (FaceID / Fingerprint)' : 'Disabled (PIN Only)';
+      }
+    }
+  }
+
+  // 8. Preferences Handlers
+  const autoSaveCheck = document.getElementById('pref-autosave-check');
+  if (autoSaveCheck) {
+    const saved = localStorage.getItem(SAVE_USERNAMES_PREF_KEY);
+    autoSaveCheck.checked = saved === null ? true : saved === 'true';
+    autoSaveCheck.addEventListener('change', (e) => {
+      localStorage.setItem(SAVE_USERNAMES_PREF_KEY, e.target.checked ? 'true' : 'false');
+      showToast(e.target.checked ? 'Auto-Save enabled' : 'Auto-Save disabled', 'info');
+    });
+  }
+
+  const clipSelect = document.getElementById('pref-clipboard-select');
+  if (clipSelect) {
+    const saved = localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY);
+    if (saved !== null) clipSelect.value = saved;
+    clipSelect.addEventListener('change', (e) => {
+      localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, e.target.value);
+      showToast('Clipboard timeout updated to ' + (e.target.value === '0' ? 'Never' : e.target.value + 's'), 'info');
+    });
+  }
+
+  const tabLockSelect = document.getElementById('pref-tablock-select');
+  if (tabLockSelect) {
+    const savedTabLock = localStorage.getItem('fp_tab_lock_delay');
+    if (savedTabLock !== null) tabLockSelect.value = savedTabLock;
+    tabLockSelect.addEventListener('change', (e) => {
+      localStorage.setItem('fp_tab_lock_delay', e.target.value);
+      showToast('Tab-switch lock grace period updated', 'info');
+    });
+  }
+
+  const btnResetPrefs = document.getElementById('btn-reset-all-prefs');
+  if (btnResetPrefs) {
+    btnResetPrefs.addEventListener('click', () => {
+      if (confirm('Reset all FrankPass settings, preferences, and cached accounts on this browser?')) {
+        localStorage.clear();
+        showToast('All preferences reset to default', 'info');
+        setTimeout(() => location.reload(), 1000);
+      }
+    });
+  }
+
+  // Country Preference Handler
+  const countrySelect = document.getElementById('pref-country-select');
+  if (countrySelect) {
+    function populateCountrySelect() {
+      if (!window.COUNTRY_LIST || !window.COUNTRY_LIST.length) {
+        setTimeout(populateCountrySelect, 60);
+        return;
+      }
+      var saved = localStorage.getItem('fp_preferred_country') || 'in';
+      countrySelect.innerHTML = '';
+      window.COUNTRY_LIST.forEach(function(c) {
+        var opt = document.createElement('option');
+        opt.value = c.code;
+        opt.textContent = c.label;
+        if (c.code === saved) opt.selected = true;
+        countrySelect.appendChild(opt);
+      });
+    }
+    populateCountrySelect();
+
+    countrySelect.addEventListener('change', function(e) {
+      var code = e.target.value;
+      if (window.FrankPassCountry && typeof window.FrankPassCountry.select === 'function') {
+        window.FrankPassCountry.select(code);
+      } else {
+        localStorage.setItem('fp_preferred_country', code);
+      }
+      showToast('Default region updated', 'success');
+    });
+
+    window.addEventListener('fp-country-changed', function(e) {
+      if (e.detail && e.detail.code && countrySelect.value !== e.detail.code) {
+        countrySelect.value = e.detail.code;
+      }
+    });
+  }
+
+  // Initial Run
+  renderAccountsList();
+  renderTrashList();
+  syncVaultStatus();
+})();
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"b63ac26d6a19414e837f1139e14a41b0","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

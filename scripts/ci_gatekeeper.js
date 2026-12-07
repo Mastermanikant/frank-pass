@@ -14,7 +14,8 @@ const path = require('path');
 const vm = require('vm');
 const { execSync } = require('child_process');
 
-const rootDir = path.join(__dirname, '..');
+const rootDir = path.join(__dirname, '..', 'public');
+const jsDir = path.join(rootDir, 'js');
 let failures = 0;
 
 console.log('================================================================');
@@ -25,16 +26,18 @@ console.log('================================================================\n'
 // PHASE 1: JAVASCRIPT SYNTAX & INLINE SCRIPT VERIFICATION
 // -------------------------------------------------------------
 console.log('Phase 1: Validating JavaScript Syntax across all files and HTML...');
-const jsFiles = fs.readdirSync(rootDir).filter(f => f.endsWith('.js'));
+const jsFiles = [
+    ...fs.readdirSync(rootDir).filter(f => f.endsWith('.js')).map(f => ({ name: f, full: path.join(rootDir, f) })),
+    ...fs.readdirSync(jsDir).filter(f => f.endsWith('.js')).map(f => ({ name: 'js/' + f, full: path.join(jsDir, f) }))
+];
 let jsErrors = 0;
 
 jsFiles.forEach(file => {
-    const filePath = path.join(rootDir, file);
-    const code = fs.readFileSync(filePath, 'utf8');
+    const code = fs.readFileSync(file.full, 'utf8');
     try {
-        new vm.Script(code, { filename: file });
+        new vm.Script(code, { filename: file.name });
     } catch (err) {
-        console.error(`  ❌ [SYNTAX ERROR in JS] ${file}: ${err.message}`);
+        console.error(`  ❌ [SYNTAX ERROR in JS] ${file.name}: ${err.message}`);
         jsErrors++;
         failures++;
     }
@@ -122,16 +125,16 @@ if (!fs.existsSync(indexPath)) {
             uiErrors++;
             failures++;
         }
-        const scriptDiskPath = path.join(rootDir, script);
+        const scriptDiskPath = path.join(jsDir, script);
         if (!fs.existsSync(scriptDiskPath)) {
-            console.error(`  ❌ Script file does not exist on disk: ${script}`);
+            console.error(`  ❌ Script file does not exist on disk: js/${script}`);
             uiErrors++;
             failures++;
         }
     });
 
     // Verify key functions in frankpass-app.min.js
-    const appMinPath = path.join(rootDir, 'frankpass-app.min.js');
+    const appMinPath = path.join(jsDir, 'frankpass-app.min.js');
     if (fs.existsSync(appMinPath)) {
         const appCode = fs.readFileSync(appMinPath, 'utf8');
         const requiredTokens = [

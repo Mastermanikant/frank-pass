@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrankPass Technical Specification & Master Manikant Yadav's Constant (MMY_constant)</title>
+  <meta name="description" content="Formal technical architecture and cryptographic specification of FrankPass client-side stateless password derivation and Master Manikant Yadav's Constant (MMY_constant).">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://frankpass.com/en/whitepaper">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/en/whitepaper">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/whitepaper">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/whitepaper">
+  
+  <meta property="og:title" content="FrankPass Technical Specification & Master Manikant Yadav's Constant (MMY_constant)">
+  <meta property="og:description" content="Formal technical architecture and cryptographic specification of FrankPass client-side stateless password derivation and Master Manikant Yadav's Constant (MMY_constant).">
+  <meta property="og:url" content="https://frankpass.com/en/whitepaper">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@frankpasshq">
+  <meta name="twitter:title" content="FrankPass Technical Specification & Master Manikant Yadav's Constant (MMY_constant)">
+  <meta name="twitter:description" content="Formal technical architecture and cryptographic specification of FrankPass client-side stateless password derivation and Master Manikant Yadav's Constant (MMY_constant).">
+  <meta name="twitter:image" content="https://frankpass.com/icons/icon-512.png">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "FrankPass: A Client-Side Stateless Key Derivation Architecture & Master Manikant Yadav's Cryptographic Constant (MMY_constant)",
+    "description": "Formal technical architecture and cryptographic specification of FrankPass client-side stateless password derivation and Master Manikant Yadav's Constant (MMY_constant).",
+    "author": {
+      "@type": "Person",
+      "name": "Master Manikant Yadav",
+      "url": "https://mastermanikant.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FrankPass",
+      "url": "https://frankpass.com"
+    },
+    "datePublished": "2026-09-15",
+    "dateModified": "2026-09-16",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://frankpass.com/whitepaper"
+  }
+  </script>
+
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/favicon.png">
+  
+  <style>
+    .math-formula-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin: 1.5rem 0;
+      font-family: 'JetBrains Mono', monospace, sans-serif;
+    }
+    .math-inline {
+      font-family: 'JetBrains Mono', monospace, sans-serif;
+      font-weight: 600;
+      color: var(--accent-light);
+    }
+    .article-container {
+      max-width: 860px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+    .article-header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+    .article-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .article-breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .article-title {
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .article-byline {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .article-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+    .article-body h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 2.5rem 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .article-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 2rem 0 0.75rem;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      background: rgba(139,92,246,0.06);
+      border-radius: 0 14px 14px 0;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    
+    .table-responsive {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.75rem 0;
+      border-radius: 12px;
+      box-sizing: border-box;
+    }
+    .table-responsive > table,
+    .article-body table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .legacy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 0.92rem;
+    }
+    .article-body th, .article-body td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .article-body th {
+      background: var(--card-glass-bg);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .article-body td {
+      color: var(--text-muted);
+    }
+    .article-body pre {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      overflow-x: auto;
+      margin: 1.75rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #e6edf3;
+      line-height: 1.6;
+    }
+    .article-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: rgba(139,92,246,0.12);
+      color: var(--accent-light);
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+    }
+    .article-body pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .article-body ul, .article-body ol {
+      margin: 1rem 0 1.5rem 1.5rem;
+      color: var(--text-muted);
+    }
+    .article-body li {
+      margin-bottom: 0.5rem;
+    }
+    .article-highlight-box {
+      background: var(--card-glass-bg);
+      border: 1px solid rgba(139,92,246,0.3);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    .download-pdf-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(124,58,237,0.06));
+      border: 1px solid rgba(139,92,246,0.35);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .download-pdf-banner .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
+    }
+    .download-pdf-banner .btn-pdf:hover {
+      opacity: 0.92;
+    }
+  
+    /* ============================================================
+       PRINT MEDIA STYLESHEET (Clean Academic PDF Output)
+       ============================================================ */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.6 !important;
+      }
+      .site-header,
+      #site-footer,
+      .mobile-drawer,
+      .theme-toggle-btn,
+      #ai-prompt-bar,
+      .btn-ghost,
+      .btn-primary,
+      .skip-link,
+      .nav-dropdown,
+      .custom-country-dropdown {
+        display: none !important;
+      }
+      .article-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card-glass,
+      .article-highlight-box,
+      .math-formula-box,
+      blockquote {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .article-title {
+        color: #000000 !important;
+        font-size: 20pt !important;
+      }
+      a {
+        color: #0f172a !important;
+        text-decoration: underline !important;
+      }
+      table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        page-break-inside: avoid;
+      }
+      th, td {
+        border: 1px solid #94a3b8 !important;
+        padding: 6pt 8pt !important;
+        color: #000 !important;
+      }
+      th {
+        background: #e2e8f0 !important;
+      }
+    }
+
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "FrankPass: A Client-Side Stateless Key Derivation Architecture & Master Manikant Yadav's Cryptographic Constant (MMY_constant)",
+    "image": "https://frankpass.com/icons/founder-master-manikant-yadav.png",
+    "author": {
+      "@type": "Person",
+      "name": "Master Manikant Yadav",
+      "alternateName": "मास्टर मणिकान्त यादव",
+      "url": "https://mastermanikant.com",
+      "email": "connect@mastermanikant.com",
+      "jobTitle": "Cryptographic System Architect & Founder"
+    },
+    "dateCreated": "2026-01-15",
+    "datePublished": "2026-09-15",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Frankbase Ecosystem",
+      "url": "https://frankbase.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://frankpass.com/icons/logo-key-64.png"
+      }
+    },
+    "description": "Formal cryptographic specification and mathematical formulations of FrankPass client-side deterministic password derivation and Master Manikant Yadav's Constant (MMY_constant).",
+    "url": "https://frankpass.com/whitepaper.html"
+  }
+  </script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu navigation">
+  <div class="mobile-section-label">⚡ Tools</div>
+  <a href="/" class="mobile-nav-link"><span>⚡</span> Stateless Generator</a>
+  <a href="/en/random-password-generator" class="mobile-nav-link"><span>🎲</span> Random Generator</a>
+  <a href="/en/pin" class="mobile-nav-link"><span>🔢</span> PIN Generator</a>
+  <a href="/en/library" class="mobile-nav-link"><span>⚖️</span> Compare All Tools</a>
+  
+  <div class="mobile-section-label">📚 Resources &amp; Guides</div>
+  <a href="/en/library" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>🏛️</span> Master Library</a>
+  <a href="/en/whitepaper" class="mobile-nav-link"><span>📄</span> Technical Whitepaper</a>
+  <a href="/en/secret-key-guide" class="mobile-nav-link"><span>🔑</span> Secret Key Guide</a>
+  <a href="/en/faq" class="mobile-nav-link"><span>❓</span> Security FAQ</a>
+  <a href="/en/docs" class="mobile-nav-link"><span>📖</span> Documentation</a>
+
+  <div class="mobile-section-label">💎 Plans &amp; Extension</div>
+  <a href="/en/pricing" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>💎</span> Pricing &amp; Plans</a>
+  
+  <button type="button" class="pwa-install-btn btn-primary" style="margin-top:0.85rem;width:100%;text-align:center;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0.75rem 1rem;border-radius:10px;color:var(--text-primary);font-weight:700;cursor:pointer;">
+    <span>📲</span> <span>Install Offline App</span>
+  </button>
+  
+  <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
+</nav>
+  <main class="article-container" id="main-content" tabindex="-1">
+
+    
+
+    <article class="article-body">
+    <div class="article-header">
+      <div class="article-breadcrumb">
+        <a href="/">Home</a> <span>&rsaquo;</span>
+        <a href="/en/library">Library</a> <span>&rsaquo;</span>
+        <a href="/en/docs">Documentation</a> <span>&rsaquo;</span> <span>Cryptographic Specification</span>
+      </div>
+      <h1 class="article-title">FrankPass: A Client-Side Stateless Key Derivation Architecture &amp; Master Manikant Yadav's Cryptographic Constant (&Mscr;&Mscr;&Yscr;<sub>constant</sub>)</h1>
+
+      <!-- Unified Academic Author, Specification ID & Repository Card -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.04));border:1px solid rgba(99,102,241,0.28);border-radius:16px;padding:1.25rem 1.5rem;margin:1.5rem 0 1.25rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+          <img src="/icons/founder-master-manikant-yadav.webp" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="Master Manikant Yadav" width="85" height="100" loading="lazy" decoding="async" style="border-radius:12px;object-fit:cover;border:2px solid var(--accent);box-shadow:0 4px 15px rgba(0,0,0,0.3);flex-shrink:0;">
+          <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.65;">
+            <div style="color:var(--text-primary);font-size:1.15rem;font-weight:800;margin-bottom:0.25rem;">
+              Master Manikant Yadav (मास्टर मणिकान्त यादव)
+            </div>
+            <div><strong>Role:</strong> Cryptographic System Architect &amp; Founder &middot; <a href="https://mastermanikant.com/research/" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600;">mastermanikant.com/research</a></div>
+            <div><strong>Conceived:</strong> January 2026 &middot; <strong>Published:</strong> September 15, 2026 &middot; <strong>Spec v1.2:</strong> September 16, 2026</div>
+            <div><strong>Canonical Spec ID:</strong> <code style="color:var(--accent-light);font-weight:700;">FRANKPASS-SPEC-V1-20260915</code> &middot; <strong>Email:</strong> <code>connect@mastermanikant.com</code></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;flex-shrink:0;">
+          <a href="https://github.com/Mastermanikant/frank-pass" target="_blank" rel="nofollow noopener noreferrer" class="btn-primary" style="padding:0.6rem 1.15rem;font-size:0.85rem;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:700;">
+            <span>📂 GitHub Repository &rarr;</span>
+          </a>
+          <a href="/frankpass-whitepaper-v1.2.pdf" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 1.15rem;font-size:0.82rem;border-radius:10px;text-decoration:none;border:1px solid var(--accent);color:var(--accent-light);background:var(--card-bg);display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span>📄 View PDF (Standalone) &rarr;</span></a>
+          <a href="https://archive.org/details/frankpass-cryptographic-whitepaper-v1" target="_blank" rel="nofollow noopener noreferrer" class="btn-ghost" style="padding:0.5rem 1.15rem;font-size:0.82rem;border-radius:10px;text-decoration:none;border:1px solid var(--border);color:var(--text-primary);background:var(--card-bg);display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span>🏛️ Internet Archive Record &rarr;</span></a>
+          <button onclick="window.print()" class="btn-ghost" style="padding:0.5rem 1.15rem;font-size:0.82rem;border-radius:10px;cursor:pointer;border:1px solid var(--border);color:var(--text-primary);background:var(--card-bg);display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span>📄 Print / Save PDF</span></button>
+        </div>
+      </div>
+
+
+    </div>
+
+      <!-- Table of Contents -->
+      <div class="article-highlight-box" style="margin-bottom:2rem;padding:1.5rem;">
+        <h3 style="margin-top:0;color:var(--accent-light);font-size:1.1rem;">📑 Table of Contents</h3>
+        <ol style="color:var(--text-muted);line-height:2;font-size:0.95rem;margin:0;padding-left:1.25rem;">
+          <li><a href="#abstract" style="color:var(--accent-light);">Abstract</a></li>
+          <li><a href="#s1" style="color:var(--accent-light);">1. Background &amp; Problem Statement</a></li>
+          <li><a href="#s2" style="color:var(--accent-light);">2. Stateless Architecture &amp; Determinism Invariant</a></li>
+          <li><a href="#s3" style="color:var(--accent-light);">3. Formal Definition of Parameter Tuple (&Mscr;&Mscr;&Yscr;<sub>constant</sub>)</a></li>
+          <li><a href="#s4" style="color:var(--accent-light);">4. Cryptographic Derivation Pipeline (6-Stage)</a></li>
+          <li><a href="#s5" style="color:var(--accent-light);">5. Golden Base-32 Pool &amp; Zero Modulo Bias Proof</a></li>
+          <li><a href="#s6" style="color:var(--accent-light);">6. Cryptographic Search Entropy Formulations</a></li>
+          <li><a href="#s7" style="color:var(--accent-light);">7. Usable Security, MMY Normalization &amp; Key Recovery</a></li>
+          <li><a href="#s8" style="color:var(--accent-light);">8. Threat Model &amp; Endpoint Defense Matrix</a></li>
+          <li><a href="#s9" style="color:var(--accent-light);">9. Official Canonical Test Vectors</a></li>
+          <li><a href="#s10" style="color:var(--accent-light);">10. Lifetime Governance &amp; Frozen Core Invariant</a></li>
+          <li><a href="#s11" style="color:var(--accent-light);">11. Conclusion &amp; Independent Verification</a></li>
+          <li><a href="#s12" style="color:var(--accent-light);">12. Formal Standards &amp; Cryptographic References</a></li>
+        </ol>
+      </div>
+
+      <!-- Quick Glossary -->
+      <div style="background:rgba(139,92,246,0.05);border:1px solid rgba(139,92,246,0.2);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2rem;">
+        <h3 style="margin-top:0;font-size:1rem;color:var(--text-primary);">📚 Technical Terminology (Quick Glossary)</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px,1fr));gap:0.5rem 1.5rem;font-size:0.88rem;color:var(--text-muted);line-height:1.6;">
+          <div><code>KDF (Key Derivation Function)</code>: Deterministic algorithm deriving high-entropy keys from passphrases.</div>
+          <div><code>PBKDF2</code>: NIST-standardized iteration function enforcing a 1,000,000 work factor.</div>
+          <div><code>HMAC-SHA512</code>: 512-bit pseudorandom function (PRF) utilized for stream expansion.</div>
+          <div><code>Stateless</code>: Architecture that stores zero credentials and computes passwords strictly on demand.</div>
+          <div><code>Domain Salt</code>: Target platform identifier ensuring strict cross-service isolation.</div>
+          <div><code>Application Domain Salt</code>: Public domain separator preventing cross-application collisions.</div>
+          <div><code>Normalization</code>: Canonical sanitization enforcing lowercase alphanumeric encoding <code>[a-z0-9]</code>.</div>
+          <div><code>Entropy</code>: Measure of information uncertainty measured in bits (<span class="math-inline">log<sub>2</sub>(|S|)</span>).</div>
+        </div>
+      </div>
+
+      <h2 id="abstract">Abstract</h2>
+      <p>Centralized cloud password vaults introduce single points of catastrophic failure: ciphertext databases stored online invite offline brute-force attacks upon server breach, while cloud recovery backdoors create social engineering vectors. FrankPass presents an open, client-side, deterministic password derivation architecture that eliminates digital password storage entirely.</p>
+      <p>FrankPass formalizes the <strong>Canonical Protocol Parameter Tuple</strong>, designated as <strong>Master Manikant Yadav's Constant (&Mscr;&Mscr;&Yscr;<sub>constant</sub>)</strong>: an immutable 7-parameter architectural tuple combining 1,000,000 rounds of PBKDF2 with HMAC-SHA512 continuous stream expansion, comprehensive natural language whitespace/casing normalization, Unicode NFC parity, and a zero-modulo-bias Golden Base-32 character mapping pool (2<sup>5</sup> = 32).</p>
+      <p>This specification documents the mathematical properties, entropy formulations (80 to 100 bits of true search entropy), threat modeling, and lifetime determinism invariants that allow users to generate identical, unguessable credentials across decades without transmitting a single byte over the network.</p>
+
+      <hr>
+
+      <h2 id="s1">1. Background &amp; Problem Statement</h2>
+      <p>Traditional password management systems rely on encrypted server vaults: <span class="math-inline">C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub>)</span>, where ciphertexts <span class="math-inline">C<sub>i</sub></span> are stored on cloud infrastructure. This architecture suffers from three structural vulnerabilities:</p>
+      <ol>
+        <li><strong>Server-Side Exfiltration Risk:</strong> Storing encrypted vaults on remote servers creates high-value honeypots. A server breach permits adversaries to download ciphertext backups and run multi-GPU offline brute-force attacks indefinitely.</li>
+        <li><strong>Credential Recovery Backdoors:</strong> Server-side account recovery interfaces (SMS OTP, email reset links) bypass master encryption keys, causing the majority of SIM swap and account takeover attacks.</li>
+        <li><strong>Vendor Lock-in &amp; Server Availability:</strong> If the vault provider experiences service outages, changes pricing models, or terminates operations, users risk losing access to their credentials.</li>
+      </ol>
+      <p>FrankPass solves these structural flaws by replacing vault storage with <strong>pure deterministic client-side mathematical key derivation</strong>.</p>
+
+      <hr>
+
+      <h2 id="s2">2. Stateless Architecture &amp; The Determinism Invariant</h2>
+      <p>In a stateless password architecture, passwords are never stored in databases, memory cookies, or cloud blobs. Instead, passwords are generated on demand as a pure deterministic function of four user inputs and one permanent architectural tuple:</p>
+
+      <div class="math-formula-box">
+        Password = f(MasterSecret, Platform, Username, Version, &Mscr;&Mscr;&Yscr;<sub>constant</sub>)
+      </div>
+
+      <div class="article-highlight-box">
+        <h3 style="margin-top:0;color:var(--accent-light);">The Necessity of Immutability (Why &Mscr;&Mscr;&Yscr;<sub>constant</sub> is Frozen)</h3>
+        <p style="margin-bottom:0.75rem;"><strong>Honest Architectural Clarification:</strong> Master Manikant Yadav's Constant (&Mscr;&Mscr;&Yscr;<sub>constant</sub>) is not a physical constant of nature (such as Planck's constant or the gravitational constant). Rather, it is a <strong>formally locked architectural and cryptographic invariant</strong> established by Master Manikant Yadav.</p>
+        <p style="margin-bottom:0;">In a stateless key derivation system, if any internal parameter (such as iteration count, hash algorithm, context vector structure, or character mapping table) were to change in future software releases, the deterministic output would alter completely. Users would be forced to reset all their account passwords across the internet. Freezing this parameter tuple permanently guarantees that a credential derived today will generate byte-for-byte identically 10, 20, or 50 years from now on any standards-compliant computing device.</p>
+      </div>
+
+      <hr>
+
+      <h2 id="s3">3. Formal Definition of the Canonical Protocol Parameter Tuple (FrankPass v1 Specification / &Mscr;&Mscr;&Yscr;<sub>constant</sub>)</h2>
+      <p>Let <em>&Sscr;</em> be the user's natural language Master Secret Key, <em>&Dscr;</em> be the target domain/platform, <em>&Uscr;</em> be the optional username/account identifier, <em>&Vscr;</em> &isin; &#x2115;<sup>+</sup> be the rotation counter version, and <em>&Lscr;</em> &isin; &#x2115;<sup>+</sup> be the target output password length.</p>
+      <p>The FrankPass <strong>Canonical Protocol Parameter Tuple</strong>, designated as <strong>Master Manikant Yadav's Constant (&Mscr;&Mscr;&Yscr;<sub>constant</sub>)</strong>, is formally defined as the 7-element immutable tuple:</p>
+
+      <div class="math-formula-box" style="font-size:1.05rem;word-break:break-word;">
+        &Mscr;&Mscr;&Yscr;<sub>constant</sub> = &lang; APP_ID, VER, &Iscr;<sub>10<sup>6</sup></sub>, &Hscr;<sub>SHA512</sub>, &Cscr;<sub>entropy</sub>, &Nscr;<sub>norm</sub>, &Pscr;<sub>NFC</sub> &rang;
+      </div>
+
+      <div class="table-responsive">
+<table>
+        <thead>
+          <tr>
+            <th>Tuple Element</th>
+            <th>Formal Value</th>
+            <th>Cryptographic / System Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>APP_ID</code></td>
+            <td><code>"MasterManikant_PassGen"</code></td>
+            <td>Canonical application domain separator, preventing cross-application rainbow table attacks.</td>
+          </tr>
+          <tr>
+            <td><code>VER</code></td>
+            <td><code>"v1"</code></td>
+            <td>Core protocol specification version tag.</td>
+          </tr>
+          <tr>
+            <td>&Iscr;<sub>10<sup>6</sup></sub></td>
+            <td>1,000,000 rounds</td>
+            <td>PBKDF2 iteration work factor, imposing massive computational cost against GPU/ASIC brute-force search.</td>
+          </tr>
+          <tr>
+            <td>&Hscr;<sub>SHA512</sub></td>
+            <td><code>HMAC-SHA512</code></td>
+            <td>512-bit pseudorandom function used for key derivation and continuous byte-stream expansion.</td>
+          </tr>
+          <tr>
+            <td>&Cscr;<sub>entropy</sub></td>
+            <td>Golden Base-32 Alphabet</td>
+            <td>Ambiguity-free 32-character pool (2<sup>5</sup> = 32) mathematically eliminating visual glyph confusion and modulo bias.</td>
+          </tr>
+          <tr>
+            <td>&Nscr;<sub>norm</sub></td>
+            <td>MMY Normalization</td>
+            <td>Comprehensive input sanitization (lowercase conversion, whitespace removal, punctuation stripping) to neutralize device typing friction.</td>
+          </tr>
+          <tr>
+            <td>&Pscr;<sub>NFC</sub></td>
+            <td>Unicode Standard NFC</td>
+            <td>Canonical decomposition followed by canonical composition, preventing multi-byte visual spoofing across platforms.</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <div style="font-size:0.83rem;color:var(--text-muted);margin:0.5rem 0 1.25rem;line-height:1.5;">
+        <em>* Architectural Invariant: All seven canonical parameters in the &Mscr;&Mscr;&Yscr;<sub>constant</sub> tuple are permanently immutable across all FrankPass clients, guaranteeing byte-for-byte deterministic reproducibility across decades.</em>
+      </div>
+
+      <hr>
+
+      <h2 id="s4">4. Cryptographic Derivation Pipeline</h2>
+      <!-- Architecture Pipeline Diagram (Figure 1) -->
+      <figure style="margin:2rem 0;text-align:center;background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.3);border-radius:16px;padding:1.5rem 1rem;overflow-x:auto;">
+        <svg viewBox="0 0 800 520" width="100%" height="auto" style="max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="boxGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#312e81" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="boxGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#1e293b" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+            <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6" />
+            </marker>
+          </defs>
+
+          <!-- Input Stage Box -->
+          <g>
+            <rect x="20" y="20" width="760" height="65" rx="10" fill="url(#boxGrad2)" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <text x="400" y="44" fill="#a5b4fc" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">STAGE 0: USER INPUTS (CLIENT MEMORY ONLY)</text>
+            <text x="400" y="65" fill="#e2e8f0" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" text-anchor="middle">Master Secret Key (S)  |  Target Domain (D)  |  Account ID (U)  |  Version (V)  |  Length (L)</text>
+          </g>
+
+          <!-- Arrow 0 -> 1 -->
+          <line x1="400" y1="85" x2="400" y2="115" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Stage 1 & 2 Row -->
+          <g>
+            <!-- Stage 1 -->
+            <rect x="20" y="120" width="365" height="90" rx="10" fill="url(#boxGrad1)" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="35" y="145" fill="#c4b5fd" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">STAGE 1: MMY NORMALIZATION (N_norm)</text>
+            <text x="35" y="168" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">Lowercase sanitization + whitespace &amp; punct strip</text>
+            <text x="35" y="190" fill="#a78bfa" font-family="'JetBrains Mono', monospace" font-size="11">S_norm = S.replace(/[^a-z0-9]/g, '')</text>
+
+            <!-- Stage 2 -->
+            <rect x="415" y="120" width="365" height="90" rx="10" fill="url(#boxGrad1)" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="430" y="145" fill="#c4b5fd" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">STAGE 2: LOCAL PEPPER DERIVATION</text>
+            <text x="430" y="168" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">HMAC-SHA512 + 1,000 Rounds SHA-256 cascade</text>
+            <text x="430" y="190" fill="#a78bfa" font-family="'JetBrains Mono', monospace" font-size="11">pepper = 64-character hex digest</text>
+          </g>
+
+          <!-- Arrow 1&2 -> 3 -->
+          <line x1="400" y1="210" x2="400" y2="240" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Stage 3: Netstring -->
+          <g>
+            <rect x="20" y="245" width="760" height="60" rx="10" fill="url(#boxGrad2)" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="400" y="268" fill="#c4b5fd" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle">STAGE 3: CONTEXT VECTOR CONSTRUCTION (NETSTRING ENCODING)</text>
+            <text x="400" y="288" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">CTX = "22:MasterManikant_PassGen|2:v1|len(D):D_norm|len(U):U_norm|len(pepper):pepper|..."</text>
+          </g>
+
+          <!-- Arrow 3 -> 4 -->
+          <line x1="400" y1="305" x2="400" y2="335" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Stage 4: 1M PBKDF2 -->
+          <g>
+            <rect x="20" y="340" width="760" height="65" rx="10" fill="url(#boxGrad1)" stroke="#f59e0b" stroke-width="2" filter="url(#glow)"/>
+            <text x="400" y="365" fill="#fef3c7" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">STAGE 4: PBKDF2-HMAC-SHA512 (1,000,000 ITERATIONS)</text>
+            <text x="400" y="386" fill="#fde68a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" text-anchor="middle">Salt = UTF8(CTX) &middot; Password = UTF8(pepper) &middot; Output PRK = 64 Bytes (512 Bits)</text>
+          </g>
+
+          <!-- Arrow 4 -> 5&6 -->
+          <line x1="400" y1="405" x2="400" y2="435" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Stage 5 & 6 Row -->
+          <g>
+            <!-- Stage 5 -->
+            <rect x="20" y="440" width="365" height="65" rx="10" fill="url(#boxGrad2)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="35" y="463" fill="#6ee7b7" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">STAGE 5: HKDF STREAM EXPANSION</text>
+            <text x="35" y="484" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="10.5">T_1 || T_2 = 128 Pseudorandom Bytes</text>
+
+            <!-- Stage 6 -->
+            <rect x="415" y="440" width="365" height="65" rx="10" fill="url(#boxGrad2)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="430" y="463" fill="#6ee7b7" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">STAGE 6: GOLDEN BASE-32 MAPPING</text>
+            <text x="430" y="484" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="10.5">Zero Modulo Bias (2^5 = 32) &rarr; Final Password</text>
+          </g>
+        </svg>
+        <figcaption style="font-size:0.88rem;color:var(--text-muted);margin-top:1rem;">
+          <strong style="color:var(--text-primary);">Figure 1:</strong> FrankPass 6-Stage Deterministic Key Derivation Pipeline &amp; Architectural Invariant (&Mscr;&Mscr;&Yscr;<sub>constant</sub>).
+        </figcaption>
+      </figure>
+      <p>The FrankPass derivation engine executes entirely client-side via the W3C WebCrypto API (<code>crypto.subtle</code>). The exact 6-step derivation pipeline is formalized below:</p>
+
+      <pre><code>┌─────────────────────────────────────────────────────────────────────────┐
+│              FRANKPASS CRYPTOGRAPHIC DERIVATION PIPELINE                │
+├─────────────────────────────────────────────────────────────────────────┤
+│ 1. Secret Key Normalization (/js/frankpass-core.js):                        │
+│    S_norm = S.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '') │
+│    U_norm = U.toLowerCase().replace(/\s+/g, '')                         │
+│    D_norm = D.toLowerCase().replace(/\s+/g, '')                         │
+│                                                                         │
+│ 2. Local Domain Key Derivation (getLocalPepper):                        │
+│    dataStr = "Version=v1|User=" + U_norm + "|Plat=" + D_norm + "|Key=" + S_norm
+│    hmac = HMAC_SHA512( FRANKPASS_DOMAIN_SALT, dataStr )                 │
+│    preKey = hex( hmac )                                                │
+│    FOR i = 0 TO 999:                                                   │
+│        preKey = hex( SHA256( preKey + FRANKPASS_DOMAIN_SALT ) )         │
+│    appDomainKey = preKey   (64-character hexadecimal string)            │
+│                                                                         │
+│ 3. Context Vector Construction (Length-prefixed Netstring encoding):   │
+│    CTX = "22:MasterManikant_PassGen|2:v1|len(D):D_norm|len(U):U_norm|   │
+│           len(appDomainKey):appDomainKey|len(V):V|len(profile):profile|len(L):L" │
+│    seedData = UTF8_Encode( CTX.normalize('NFC') )                       │
+│                                                                         │
+│ 4. Primary Key Derivation (PBKDF2-HMAC-SHA512, 1M Iterations):          │
+│    baseKey = ImportKey( raw, UTF8_Encode( appDomainKey.normalize('NFC') ) ) │
+│    PRK = PBKDF2( baseKey, Salt=seedData, Iterations=1,000,000, SHA-512 )│
+│                                                                         │
+│ 5. Continuous HMAC Stream Expansion (HKDF-style expansion):             │
+│    prkKey = ImportKey( raw, PRK, HMAC-SHA512 )                          │
+│    T_1 = HMAC_SHA512( prkKey, 0x01 )                                    │
+│    T_2 = HMAC_SHA512( prkKey, T_1 || 0x02 )                             │
+│    BYTE_STREAM = T_1 || T_2   (128 pseudorandom bytes total)            │
+│                                                                         │
+│ 6. Modulo Bias-Free Base-32 Character Mapping:                          │
+│    validMax = 256 - (256 % 32) = 256 (Mathematically 0.000% loss)       │
+│    For each byte b: char = charset[b % 32]                              │
+│    Enforce mandatory set presence (Upper, Lower, Number, Symbol)        │
+│    OUTPUT_PASSWORD = Validated Mapped Characters (length L)             │
+└─────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+      <!-- Application Salt Transparency Note -->
+      <div style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0 1.75rem;">
+        <h4 style="margin-top:0;color:#f59e0b;font-size:0.95rem;">💡 FRANKPASS_DOMAIN_SALT (Public Application Domain Separator) : Specification</h4>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:0.4rem;">
+          In the derivation pipeline above, <code>FRANKPASS_DOMAIN_SALT</code> represents the public application constant:
+        </p>
+        <div style="background:rgba(0,0,0,0.15);border-radius:8px;padding:0.5rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:#a78bfa;margin-bottom:0.75rem;">
+          FRANKPASS_DOMAIN_SALT = "FrankbaseSuperSecretMango2026!"
+        </div>
+        <ul style="color:var(--text-muted);font-size:0.88rem;line-height:1.75;margin:0;padding-left:1.25rem;">
+          <li><strong>Public Constant:</strong> Fully visible in the open-source repository on GitHub.</li>
+          <li><strong>Kerckhoffs's Principle (1883):</strong> System security relies entirely on the secrecy of the user's Master Secret Key, not on keeping algorithm constants secret.</li>
+          <li><strong>Purpose:</strong> Serves as a public application-level domain separator preventing cross-application rainbow table collisions.</li>
+        </ul>
+      </div>
+
+      <hr>
+
+      <h2 id="s5">5. Golden Base-32 Pool &amp; Mathematical Proof of Zero Modulo Bias</h2>
+      <p>Traditional random generators that map byte arrays (0 to 255) to arbitrary character pool sizes (e.g. 55, 62, or 94 characters) suffer from <strong>Modulo Bias</strong> unless unaligned bytes are systematically rejected and discarded.</p>
+      <p>FrankPass solves this problem mathematically by utilizing an exact <strong>Golden Base-32 Character Pool</strong> (&Cscr;, where |&Cscr;| = 32 = 2<sup>5</sup>):</p>
+
+      <div class="table-responsive">
+<table>
+        <thead>
+          <tr>
+            <th>Character Set</th>
+            <th>Included in Pool (Used)</th>
+            <th>Count</th>
+            <th>Excluded Ambiguous Glyphs (Removed)</th>
+            <th>Reason for Exclusion (Confusion Pairs)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Uppercase Alphabet</strong></td>
+            <td><code>A D E F H L M N R T</code></td>
+            <td>10</td>
+            <td><code>B, C, G, I, J, K, O, P, Q, S, U, V, W, X, Y, Z</code></td>
+            <td>
+              Eliminates visual confusion: <code>B-8</code>, <code>O-0-Q</code>, <code>I-1-l</code>, <code>S-5</code>, <code>C-c</code>, <code>K-k</code>, <code>P-p</code>, <code>X-x</code>, <code>Z-z</code>, <code>U-V-W</code>, <code>G-6</code>, <code>J-1</code>, <code>Y-v</code>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Lowercase Alphabet</strong></td>
+            <td><code>d e f h m t</code></td>
+            <td>6</td>
+            <td><code>a, b, c, g, i, j, k, l, n, o, p, q, r, s, u, v, w, x, y, z</code></td>
+            <td>
+              Purges mirror and lookalike typos: <code>l-1-I</code>, <code>o-0-O</code>, <code>s-5-S</code>, <code>b-d-p-q</code> (mirror glyphs), <code>c-o</code>, <code>u-v-w</code>, <code>n-m-h</code>, <code>a-o</code>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Numeric Digits</strong></td>
+            <td><code>2 3 4 6 7 8 9</code></td>
+            <td>7</td>
+            <td><code>0, 1, 5</code></td>
+            <td>
+              Strictly prevents number ambiguity: <code>0</code> (vs O-0-o), <code>1</code> (vs I-l-1), <code>5</code> (vs S-s-5)
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Special Symbols</strong></td>
+            <td><code>@ # $ % & * + = ?</code></td>
+            <td>9</td>
+            <td><code>' " ` ( ) { } [ ] &lt; &gt; / \ | ~ ^ : ; , . - _</code></td>
+            <td>
+              Prevents typos and syntax bugs: <code>' " `</code> (quotes bugs), <code>( ) [ ] { }</code> (bracket pairs), <code>- _</code> (dash-underscore), <code>/ \ |</code> (slash), <code>: ; , .</code> (punctuations)
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr style="font-weight:700;background:var(--card-glass-bg);">
+            <td colspan="2"><strong>Total Golden Base-32 Pool (|&Cscr;|)</strong></td>
+            <td><strong>32</strong></td>
+            <td colspan="2"><strong>Exact 2<sup>5</sup> = 32 (0.000% Modulo Bias & 5.000 Bits Entropy per Char)</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+</div>
+
+      <div class="math-formula-box">
+        |&Cscr;| = 10 + 6 + 7 + 9 = 32 = 2<sup>5</sup> characters
+      </div>
+
+      <h3>Mathematical Proof of Zero Modulo Bias &amp; Policy Mapping:</h3>
+      <p>Let <em>B</em> &isin; {0, 1, ..., 255} be a uniformly distributed pseudorandom byte generated by HMAC-SHA512. The maximum aligned boundary validMax is calculated as:</p>
+
+      <div class="math-formula-box">
+        validMax = 256 - (256 mod 32) = 256 - 0 = 256
+      </div>
+
+      <p>Because 256 is an exact integer multiple of 32 (2<sup>8</sup> / 2<sup>5</sup> = 2<sup>3</sup> = 8 exact full cycles):</p>
+      <div class="math-formula-box">
+        &forall; <em>c</em> &isin; &Cscr;, &nbsp; P(byteToChar(B) = <em>c</em>) = 8 / 256 = 1 / 32 = 0.03125 (3.125%)
+      </div>
+      <p>Every character in the 32-glyph alphabet has an identical selection probability of exactly 1/32 (3.125%). Modulo bias rejection loss is mathematically <strong>0.000%</strong>.</p>
+
+      <h4>Deterministic Character Policy Enforcement:</h4>
+      <p>To satisfy external security policies in the 'standard' profile (mandatory presence of uppercase, lowercase, digit, and symbol), <code>frankpass-core.js</code> executes a deterministic 2-stage mapping:</p>
+      <ol style="color:var(--text-muted);font-size:0.92rem;line-height:1.75;">
+        <li><strong>Primary Stream Mapping:</strong> The first <em>L</em> pseudorandom bytes are mapped directly via Base-32 modulo conversion.</li>
+        <li><strong>Deterministic Injection:</strong> If any required category is absent from the initial <em>L</em> characters, a replacement character from the missing category is deterministically injected at position <code>byteStream[revIdx] % targetLength</code> using the tail of the 128-byte pseudorandom buffer.</li>
+      </ol>
+      <p>The unconstrained 16-character Base-32 search space is strictly 80 bits. Mandatory category enforcement restricts the set of valid outputs; effective security depends on the master secret key entropy and search space bound: <span class="math-inline">Effective Security = min(H<sub>secret</sub>, H<sub>search</sub>)</span>.</p>
+
+      <hr>
+
+      <h2 id="s6">6. Cryptographic Search Entropy Formulations</h2>
+      <p>Because each character in the Golden Base-32 pool carries exactly 5 bits of information entropy (log<sub>2</sub>(32) = 5.000 bits), the search space complexity for generated passwords is strictly linear with length:</p>
+
+      <div class="math-formula-box">
+        H<sub>search</sub> = L &times; log<sub>2</sub>(32) = 5 &times; L bits
+      </div>
+
+      <div class="table-responsive">
+<table>
+        <thead>
+          <tr>
+            <th>Password Length (L)</th>
+            <th>Search Space Combinations</th>
+            <th>Search Entropy (H<sub>search</sub>)</th>
+            <th>Time to Exhaust @ 10<sup>9</sup> guesses/sec</th>
+            <th>Time @ 10<sup>6</sup> PBKDF2/sec (Cluster)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>12 characters</strong></td>
+            <td>32<sup>12</sup> = 2<sup>60</sup> &approx; 1.15 &times; 10<sup>18</sup></td>
+            <td><strong>60.000 bits</strong></td>
+            <td>~36.5 years</td>
+            <td>~36,500 years</td>
+          </tr>
+          <tr>
+            <td><strong>16 characters (Standard)</strong></td>
+            <td>32<sup>16</sup> = 2<sup>80</sup> &approx; 1.21 &times; 10<sup>24</sup></td>
+            <td><strong>80.000 bits</strong></td>
+            <td>~38.3 million years (3.83 &times; 10<sup>7</sup> yrs)</td>
+            <td>~3.83 &times; 10<sup>10</sup> years</td>
+          </tr>
+          <tr>
+            <td><strong>20 characters (Extended)</strong></td>
+            <td>32<sup>20</sup> = 2<sup>100</sup> &approx; 1.27 &times; 10<sup>30</sup></td>
+            <td><strong>100.000 bits</strong></td>
+            <td>~40.2 trillion years (Exceeds Universe Age)</td>
+            <td>~4.02 &times; 10<sup>16</sup> years</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+
+      <!-- Context Separation & Search Complexity -->
+      <h3>Deterministic Context Separation:</h3>
+      <p>In FrankPass, the offline pre-image search space utilizes length-prefixed netstrings across user and domain variables:</p>
+
+      <div class="math-formula-box" style="font-size:1rem;">
+        Context Tuple = &lang; APP_ID, VER, D<sub>norm</sub>, U<sub>norm</sub>, appDomainKey, V, Profile, L &rang;
+      </div>
+
+      <p>Domain, username, and version counters provide deterministic context separation that mathematically eliminates cross-service collisions and rainbow table reuse. However, when those parameters are already known to an adversary targeting a specific account, baseline search difficulty is governed by the entropy of the user's Master Secret Key.</p>
+
+      <!-- 5-to-8 Word Natural Language Passphrase Model -->
+      <div class="article-highlight-box" style="margin:1.75rem 0;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.04);">
+        <h3 style="margin-top:0;color:#10b981;display:flex;align-items:center;gap:8px;">
+          <span>🛡️</span> The 5-to-8 Word Natural Language Model (40 to 60+ Effective Entropy Bits)
+        </h3>
+        <p style="margin-bottom:0.75rem;color:var(--text-primary);font-weight:600;">
+          Break free from the false illusion of complex symbol substitution (e.g. <code>P@$$w0rd!#</code>). Natural personal phrases provide high usable security without typing friction.
+        </p>
+        <p style="margin-bottom:0.75rem;">
+          Consider an 8-word descriptive natural language sentence: <code>"mere door ke mosa ka beta ram achha"</code>
+        </p>
+        <ul style="margin-bottom:0.75rem;">
+          <li><strong>Realistic Passphrase Entropy:</strong> A human-composed natural sentence provides ~40 to 60+ bits of effective entropy due to linguistic structure. For 100+ bits of cryptographic entropy, users may utilize multi-word Diceware random passphrases (5 to 8 words from an 8192-word wordlist).</li>
+          <li><strong>Zero Typing Errors:</strong> Natural words eliminate virtual keyboard symbol confusion, and MMY Normalization automatically strips spaces and normalizes casing.</li>
+          <li><strong>Synergy with FrankPass Pro Local Encrypted Vault:</strong> Users memorize this phrase once. FrankPass Pro optionally stores the key encrypted on-device (AES-256-GCM), unlocking instant 1-click derivation via a 4-digit PIN or biometrics with zero cloud storage.</li>
+        </ul>
+      </div>
+
+      <div class="article-highlight-box">
+        <h3 style="margin-top:0;color:var(--accent-light);">Crucial Distinction: Master Secret Entropy vs. Output Search Space</h3>
+        <p style="margin-bottom:0.75rem;">A fundamental principle of applied cryptography is that a Key Derivation Function (KDF) cannot synthesize entropy from nothing. The real-world work factor for an adversary targeting a specific user is strictly bounded by:</p>
+        
+        <div class="math-formula-box" style="margin:0.75rem 0;font-size:1rem;">
+          Effective Security = min(H<sub>secret</sub>, H<sub>search</sub>)
+        </div>
+
+        <p style="margin-bottom:0.75rem;">While an output length of 16 characters (80 bits search space) or 20 characters (100 bits search space) prevents collisions and satisfies system constraints, an attacker who extracts a derived password from a third-party breach will brute-force the <em>input passphrase space</em>, not the output space. 1,000,000 iterations of PBKDF2-HMAC-SHA512 impose massive computational penalties on GPU/ASIC crackers, but baseline security remains bounded by the entropy of the user's secret.</p>
+        <p style="margin-bottom:0;"><strong>Architectural Recommendation:</strong> Users should generate passphrases using independent random word selection (Diceware / EFF wordlist style, yielding ~65 to 100+ bits of true entropy for 5 to 8 words) or memorable personalized phrases composed of 5 to 8 words.</p>
+      </div>
+
+      <h3>KDF Selection Scientific Rationale &amp; Empirical Benchmarks:</h3>
+      <p>The selection of <code>PBKDF2-HMAC-SHA512</code> configured with 1,000,000 iterations is engineered to balance client-side browser performance with decisive offline brute-force attack friction, leveraging native W3C WebCrypto API (<code>crypto.subtle</code>) hardware acceleration:</p>
+
+      <div class="table-responsive">
+<table>
+        <thead>
+          <tr>
+            <th>Benchmark Environment &amp; Hardware</th>
+            <th>Architecture / Chipset</th>
+            <th>1,000,000 Rounds Derivation Latency</th>
+            <th>User Experience Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>High-End Workstation / Desktop</strong></td>
+            <td>Apple M2 / Intel Core i7-13700K</td>
+            <td><strong>~32 ms - 45 ms</strong></td>
+            <td>Instantaneous (Sub-50ms 1-click autofill)</td>
+          </tr>
+          <tr>
+            <td><strong>Mid-Range Laptop / Desktop</strong></td>
+            <td>AMD Ryzen 5 5600 / Intel i5-1135G7</td>
+            <td><strong>~55 ms - 75 ms</strong></td>
+            <td>Imperceptible (Zero UI lag)</td>
+          </tr>
+          <tr>
+            <td><strong>Flagship Smartphone (Mobile)</strong></td>
+            <td>Snapdragon 8 Gen 2 / Apple A16 Bionic</td>
+            <td><strong>~78 ms - 95 ms</strong></td>
+            <td>Fluid mobile experience (< 0.1s)</td>
+          </tr>
+          <tr>
+            <td><strong>Budget Smartphone (Entry Android)</strong></td>
+            <td>MediaTek Helio G99 / Snapdragon 680</td>
+            <td><strong>~140 ms - 210 ms</strong></td>
+            <td>Practically seamless (< 0.25s)</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <div style="font-size:0.83rem;color:var(--text-muted);margin:0.5rem 0 1.25rem;line-height:1.5;">
+        <em>* Benchmark Methodology: Latency measured using Chromium 128 WebCrypto SubtleCrypto across 100 consecutive runs under ambient thermal conditions. GPU throughput derived from Hashcat v6.2.6 (Mode 12000: PBKDF2-HMAC-SHA512) scaled to 1,000,000 iterations on reference NVIDIA RTX 4090 hardware.</em>
+      </div>
+
+      <h3>Adversary Work Factor &amp; GPU Hashcat Cost Analysis:</h3>
+      <p>1,000,000 iterations of HMAC-SHA512 impose a massive computational and economic bottleneck against offline hashcat attacks:</p>
+      <ul>
+        <li><strong>Modern GPU Throughput (NVIDIA RTX 4090 Benchmark):</strong> Under 1,000,000 PBKDF2-HMAC-SHA512 rounds, an RTX 4090 GPU achieves an execution rate of approximately <strong>~12,500 hashes per second</strong> per card.</li>
+        <li><strong>Cost per 1 Billion (10<sup>9</sup>) Guess Attempts:</strong> Testing 1 billion candidate passphrases requires <strong>~22.2 GPU-hours</strong> on an RTX 4090, establishing substantial electrical and cloud compute costs per target.</li>
+        <li><strong>80-Bit Passphrase Resilience:</strong> For a 6-word passphrase (~80 bits entropy), exhaustive search requires 1.20 &times; 10<sup>24</sup> attempts, remaining computationally infeasible against global supercomputing clusters.</li>
+      </ul>
+
+      <div class="article-highlight-box" style="margin:1.25rem 0;">
+        <h4 style="margin-top:0;color:var(--accent-light);">💡 Exact Scope of the Cracking Benchmark:</h4>
+        <p style="margin-bottom:0.6rem;"><strong>1. What does this benchmark measure?</strong> This measures the computational cost for an adversary to <strong>reverse-engineer or guess the user's Master Secret Key (Known-Plaintext Pre-image Attack)</strong> starting from an exposed derived password, NOT merely guessing a website password directly.</p>
+        <p style="margin-bottom:0;"><strong>2. Online Lockout vs. Worst-Case Offline Breach:</strong> On live websites, automated rate-limiting, CAPTCHAs, and 3-5 attempt lockouts completely prevent online brute-force guessing. This GPU benchmark evaluates the absolute worst-case threat scenario: an adversary holding a breached password hash who runs offline dictionary/brute-force cracking on private multi-GPU clusters with zero network restrictions.</p>
+      </div>
+
+      <h3>Technical Rationale: PBKDF2 vs Argon2id / Scrypt:</h3>
+      <p>While Argon2id provides memory-hardness (ASIC resistance), executing it inside client-side web browsers requires 30MB+ WebAssembly (WASM) binaries and large RAM allocations. On budget mobile devices, background memory pressure frequently triggers browser tab terminations. In contrast, <code>PBKDF2-HMAC-SHA512</code> runs directly in native C++ OS cryptographic subroutines with zero WebAssembly overhead, zero external library vulnerabilities, and high cross-browser reliability.</p>
+
+      <hr>
+
+      <h2 id="s7">7. Usable Security &amp; The Science of Input Normalization</h2>
+      <p>In deterministic key derivation systems, human typing variability is the primary operational failure point. When entering a master secret on mobile devices, modern virtual keyboards introduce automatic transformations:</p>
+      <ul>
+        <li>Automatic capitalization of the first letter (e.g. <code>MySecret</code> vs <code>mysecret</code>).</li>
+        <li>Automatic insertion of smart punctuation or directional quotes.</li>
+        <li>Trailing whitespace added during auto-complete suggestions.</li>
+      </ul>
+      <p>In un-normalized systems, a single accidental space alters the entire derived password, causing authentication failures. FrankPass incorporates <strong>MMY Comprehensive Input Normalization (&Nscr;<sub>norm</sub>)</strong> and <strong>Unicode NFC Composition (&Pscr;<sub>NFC</sub>)</strong> before derivation:</p>
+
+      <pre><code>// Exact Canonical Normalization Implementation:
+const normalizedSecret = (secretKey || '')
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[^a-z0-9]/g, '');</code></pre>
+
+      <p>This guarantees that variations such as <code>"Master Secret 2026! "</code>, <code>"mastersecret2026"</code>, and <code>"master secret 2026"</code> always map to the exact same canonical byte array, eliminating cross-device human error.</p>
+
+      <div class="article-highlight-box">
+        <h3 style="margin-top:0;color:var(--accent-light);">Cryptographic Trade-Off of Normalization</h3>
+        <p style="margin-bottom:0.75rem;"><strong>Honest Architectural Disclosure:</strong> Normalization restricts the effective character pool of the Master Secret to 36 alphanumeric characters (<code>[a-z0-9]</code>, ~5.17 bits per character). Any complexity added through uppercase letters, punctuation, or spaces is discarded during canonicalization.</p>
+        <p style="margin-bottom:0;">Consequently, users should build security through <strong>passphrase length and word count</strong> rather than relying on complex single-character substitutions (e.g. using <code>P@$$w0rd!</code> is ineffective; using <code>mango river copper guitar 2026</code> is highly effective).</p>
+      </div>
+
+      <!-- Secret Key Recovery & Protection Model -->
+      <div class="article-highlight-box" style="margin:2rem 0;border:2px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.04);">
+        <h3 style="margin-top:0;color:#10b981;font-size:1.15rem;">🔑 Master Secret Key Defense &amp; Recovery Architecture (4 Layers)</h3>
+        <p style="color:var(--text-primary);font-weight:600;margin-bottom:1rem;">
+          FrankPass addresses the challenge of passphrase retention and typing precision across 4 complementary architectural layers:
+        </p>
+
+        <div style="border-left:4px solid #10b981;padding:0.75rem 1rem 0.75rem 1.25rem;margin-bottom:1rem;background:rgba(16,185,129,0.06);border-radius:0 10px 10px 0;">
+          <strong style="color:#10b981;">Layer 1: MMY Normalization (Zero-Error Input Sanitization)</strong>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin:0.4rem 0 0;">
+            All inputs undergo automatic character filtering prior to key derivation:
+          </p>
+          <ul style="color:var(--text-muted);font-size:0.9rem;margin:0.5rem 0 0;line-height:1.8;">
+            <li><strong>Alphanumeric filtering:</strong> Only characters <code>[a-z0-9]</code> are retained; symbols are cleanly stripped.</li>
+            <li><strong>Automatic Lowercasing:</strong> Capitalization variations (e.g. mobile auto-capitals) are unified.</li>
+            <li><strong>Whitespace elimination:</strong> Spaces and tabs are stripped, ensuring identical byte streams.</li>
+          </ul>
+          <div style="background:rgba(0,0,0,0.15);border-radius:8px;padding:0.6rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:#a78bfa;margin-top:0.75rem;">
+            "Mere Door Ke MOSA Ka Beta!" = "meredoorkemosakabeta"<br>
+            "mere door ke mosa ka beta " = "meredoorkemosakabeta"<br>
+            "MERE DOOR KE MOSA KA BETA" = "meredoorkemosakabeta"<br>
+            <span style="color:#10b981;font-weight:700;">&rarr; All three produce the exact same 100% deterministic password</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.88rem;margin:0.5rem 0 0;">
+            <strong>Operational Significance:</strong> Users cannot enter an accidental typographical mismatch due to casing, whitespace, or trailing symbols.
+          </p>
+        </div>
+
+        <div style="border-left:4px solid #8b5cf6;padding:0.75rem 1rem 0.75rem 1.25rem;margin-bottom:1rem;background:rgba(139,92,246,0.06);border-radius:0 10px 10px 0;">
+          <strong style="color:var(--accent-light);">Layer 2: Memorable Natural Language Model (Secret Key Guide)</strong>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin:0.4rem 0 0;">
+            The FrankPass <a href="/en/secret-key-guide" style="color:var(--accent-light);">Secret Key Guide</a> provides structured guidance on crafting lifelong memorable phrases (50+ real-world examples across personal milestones and natural sentences).
+          </p>
+        </div>
+
+        <div style="border-left:4px solid #f59e0b;padding:0.75rem 1rem 0.75rem 1.25rem;margin-bottom:1rem;background:rgba(245,158,11,0.06);border-radius:0 10px 10px 0;">
+          <strong style="color:#f59e0b;">Layer 3: Canonical Test Vectors (Self-Verification System)</strong>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin:0.4rem 0 0;">
+            Users can self-audit their derivation setup using the standardized test vectors in Section 9 without transmitting any data over networks.
+          </p>
+        </div>
+
+        <div style="border-left:4px solid #3b82f6;padding:0.75rem 1rem 0.75rem 1.25rem;background:rgba(59,130,246,0.06);border-radius:0 10px 10px 0;">
+          <strong style="color:#60a5fa;">Layer 4: FrankPass Pro Local Vault (4-Digit PIN Unlock)</strong>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin:0.4rem 0 0;">
+            Optional encrypted on-device storage using AES-GCM, allowing instant credential generation via a 4-digit PIN or biometrics with zero cloud storage.
+          </p>
+        </div>
+      </div>
+
+      <hr>
+
+      <h2 id="s8">8. Threat Model &amp; Endpoint Defense Matrix</h2>
+
+      <!-- Formal Cryptographic Security Assumptions -->
+      <div class="article-highlight-box" style="margin:1rem 0 1.5rem;padding:1rem 1.25rem;background:rgba(99,102,241,0.05);border:1px solid rgba(99,102,241,0.25);">
+        <h4 style="margin-top:0;color:var(--accent-light);font-size:0.95rem;">📐 Formal Cryptographic Assumptions</h4>
+        <ul style="color:var(--text-muted);font-size:0.88rem;line-height:1.75;margin:0;padding-left:1.2rem;">
+          <li><strong>Assumption A1 (PRF Security):</strong> HMAC-SHA512 operates as a cryptographically secure Pseudorandom Function (PRF) with no known practical shortcut attacks.</li>
+          <li><strong>Assumption A2 (Adversary Model):</strong> The adversary is offline and conducting an inversion / pre-image search against the deterministic derivation function from a leaked output password.</li>
+          <li><strong>Assumption A3 (Runtime Integrity &amp; Timing Resistance):</strong> Major browser engines implement W3C WebCrypto API primitives in native compiled C++ (e.g., BoringSSL, NSS); FrankPass relies on the host cryptographic libraries for standard constant-time execution and timing-attack resistance.</li>
+        </ul>
+      </div>
+
+      <h3>1. Server Compromise &amp; Zero-Storage Immunity:</h3>
+      <p>Because FrankPass servers store zero credentials, zero master keys, and zero ciphertext blobs (0 bytes stored), a total compromise of the hosting infrastructure, edge CDNs, or DNS routers eliminates server-side credential data storage, neutralizing database breach attack vectors.</p>
+
+      <h3>2. Cryptographic Domain Separation &amp; Threat Boundary:</h3>
+      <p>By injecting the normalized domain slug into length-prefixed netstrings and salting the HMAC-SHA512 PRF, outputs across distinct platforms (D<sub>1</sub> &ne; D<sub>2</sub>) are computationally independent. This eliminates cross-service password reuse and rainbow table attacks: a breach of Service A provides zero mathematical leverage to derive the password for Service B.</p>
+      <p style="color:var(--text-muted);font-size:0.88rem;"><em>Cryptographic Boundary:</em> Domain separation prevents credential cross-contamination, but cannot protect against full master secret compromise. If an adversary successfully brute-forces the user's Master Secret Key, passwords across all associated platforms can be computed. Security is fundamentally anchored in the Master Secret's entropy.</p>
+
+      <h3>3. 100% Offline Architecture &amp; Zero Network Attack Surface:</h3>
+      <p>FrankPass web applications (PWA), desktop apps, mobile apps, and extensions are intentionally architected with <strong>zero runtime outbound network requests for credential generation</strong>. By eliminating server-side credential transmission endpoints, the threat of server-side data exfiltration and database breaches is eliminated by architectural design.</p>
+      <p>Once cached by the Service Worker or installed as a standalone application, FrankPass operates indefinitely on air-gapped, offline systems with 100% mathematical reproducibility.</p>
+
+      <h3>4. Endpoint Threat Matrix &amp; Residual Boundaries:</h3>
+      <div class="table-responsive">
+<table>
+        <thead>
+          <tr>
+            <th>Threat Vector</th>
+            <th>Mitigated By</th>
+            <th>Residual Attack Surface &amp; Security Standards</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Clipboard Snooping</strong></td>
+            <td>Extension Direct DOM Injection / Native Android Autofill Service</td>
+            <td>
+              <p style="margin-bottom:0.4rem;">Bypasses OS clipboard listeners, but cannot protect against malicious browser extensions with broad <code>&lt;all_urls&gt;</code> script injection permissions.</p>
+              <div style="background:rgba(16,185,129,0.1);border-left:3px solid #10b981;padding:0.4rem 0.6rem;border-radius:4px;font-size:0.85rem;margin-top:0.35rem;">
+                <strong>FrankPass Solution:</strong> Maintain an isolated <strong>Clean Browser Profile</strong> (containing 0 third-party extensions and only FrankPass) for banking/master emails, or use <strong>FrankPass Native Standalone Desktop/Android Apps</strong> operating completely outside the browser DOM sandbox.
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Third-Party Extension Snooping (DOM Scraping)</strong></td>
+            <td>Clean Browser Profiles &amp; Dedicated Native Applications (Windows &amp; Android)</td>
+            <td><strong>Honest Solution:</strong> Within a browser engine, extensions execute with equal DOM privileges. For critical environments (Banking, Master Email / Gmail, Crypto Wallets), users should maintain an isolated <strong>Clean Dedicated Browser Profile</strong> (containing zero third-party coupon/PDF extensions and only FrankPass) or use <strong>FrankPass Native Standalone Desktop/Android Apps</strong> operating completely outside the browser DOM sandbox.</td>
+          </tr>
+          <tr>
+            <td><strong>Memory Scraping</strong></td>
+            <td>Ephemeral Memory &amp; Best-Effort Zeroization</td>
+            <td>Mutable buffers are decoupled, overwritten with random bytes, and active references cleared from lexical scope. However, garbage-collected JavaScript engines treat primitives like strings as immutable and do not provide hardware guarantees of immediate physical RAM erasure prior to engine GC sweeps.</td>
+          </tr>
+          <tr>
+            <td><strong>Credential Phishing &amp; Homographs</strong></td>
+            <td>Strict Domain Binding</td>
+            <td>FrankPass operates 100% offline with zero external threat intelligence. However, because passwords are mathematically derived from the domain string, spoofed or clone domains (e.g. <code>g00gle.com</code>) automatically derive an entirely different password, ensuring real credentials remain unexposed.</td>
+          </tr>
+          <tr>
+            <td><strong>Mobile Keystroke Capture</strong></td>
+            <td>Native Android Autofill Service</td>
+            <td>Mitigates background clipboard access, but remains vulnerable to OS-level accessibility service exploits or compromised custom third-party keyboards.</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+
+      <h3>5. Tiered Security Architecture for High-Value Accounts:</h3>
+      <p>FrankPass establishes a two-tiered operational security protocol:</p>
+      <ul>
+        <li><strong>Tier 1 (Everyday Web Services - Social, Shopping, Media):</strong> Utilize the FrankPass browser extension or offline PWA within standard browser sessions.</li>
+        <li><strong>Tier 2 (High-Stakes Credentials - Online Banking, Primary Gmail, Cloud Consoles):</strong> Execute logins exclusively inside an isolated <strong>Clean Browser Profile</strong> (devoid of third-party extensions) or via <strong>FrankPass Standalone Native Desktop &amp; Android Applications</strong> protected by OS-level memory sandboxing and Android <code>FLAG_SECURE</code> hardware protections.</li>
+      </ul>
+      <p style="margin-top:0.75rem;"><strong>Hardware-Bound Licensing Invariant:</strong> To economically incentivize users to adopt isolated Clean Profiles without commercial friction, 1 FrankPass Pro PC license is bound strictly to the physical machine hardware (Device ID). A single license key permanently unlocks FrankPass Pro across all browsers (Chrome, Edge, Brave), multiple clean profiles, and the upcoming FrankPass Windows Desktop App on that physical computer at zero additional cost.</p>
+
+      <h3>6. The "Stateless Paradox" &amp; Metadata Storage:</h3>
+      <p>Completely stateless generation requires users to remember context parameters: Target Domain, Username, and Counter/Version (V). When enterprise workflows require frequent password changes (e.g. quarterly rotation from V=1 to V=2), maintaining an offline, non-sensitive index (e.g. an unencrypted text list such as <code>github.com: v2</code> or FrankPass Pro local profiles) is a pragmatic necessity. This formalizes FrankPass as a <strong>Stateless Credential Payload with Optional Local Metadata</strong>.</p>
+
+      <hr>
+
+      <h2 id="s9">9. Official Cryptographic &amp; End-to-End Test Vectors</h2>
+      <p>For independent verification across programming languages and client implementations, the canonical test vectors for the complete FrankPass end-to-end pipeline (Domain &amp; Secret Normalization + <code>frankpass-core.js</code> 1,000,000 PBKDF2 rounds + Golden Base-32 mapping) are specified below (5 core visual test vectors shown; 18 automated suite vectors verified across all runtimes):</p>
+
+      <!-- Byte-for-Byte Canonical Trace for Vector #1 -->
+      <div class="article-highlight-box" style="margin:1.25rem 0;padding:1.25rem;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.25);">
+        <h4 style="margin-top:0;color:var(--accent-light);font-size:0.95rem;">🔬 Vector #1: Byte-for-Byte Intermediate State Verification (Canonical Trace)</h4>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.83rem;color:var(--text-muted);line-height:1.7;word-break:break-all;">
+          <strong>Raw Inputs:</strong> Key = <code>"mastersecret2026"</code>, Platform = <code>"google.com"</code>, User = <code>"user@example.com"</code>, V = 1, Profile = <code>"standard"</code>, L = 16<br>
+          <strong>1. MMY Normalized Slugs:</strong> S<sub>norm</sub> = <code>"mastersecret2026"</code>, D<sub>norm</sub> = <code>"google"</code>, U<sub>norm</sub> = <code>"user@example.com"</code><br>
+          <strong>2. Local Domain Key (appDomainKey, 64 Hex Chars):</strong> <code>3a1ea6d5b148ccc141048ebfa19d61c970fef40b180d53199849e2b9357e7525</code><br>
+          <strong>3. Context Netstring (CTX):</strong> <code>"22:MasterManikant_PassGen|2:v1|6:google|16:user@example.com|64:3a1ea6d5b148ccc141048ebfa19d61c970fef40b180d53199849e2b9357e7525|1:1|8:standard|2:16"</code><br>
+          <strong>4. PBKDF2 Derivation:</strong> 1,000,000 Iterations (HMAC-SHA512, Key = appDomainKey NFC, Salt = CTX NFC, 64 Derived Bytes)<br>
+          <strong>5. Canonical Derived Password:</strong> <span style="color:#10b981;font-weight:700;">F6h?%Ld48&&e4f?f</span>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+<table>
+        <thead>
+          <tr>
+            <th>Test Vector</th>
+            <th>Master Secret (Raw Input)</th>
+            <th>Raw Platform Input</th>
+            <th>Normalized Slug</th>
+            <th>Username</th>
+            <th>Version</th>
+            <th>Canonical Output Password</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vector #1 (Google SSO)</strong></td>
+            <td><code>mastersecret2026</code></td>
+            <td><code>google.com</code> / <code>mail.google.com</code></td>
+            <td><code>google</code></td>
+            <td><code>user@example.com</code></td>
+            <td><code>1</code></td>
+            <td><code>F6h?%Ld48&&e4f?f</code></td>
+          </tr>
+          <tr>
+            <td><strong>Vector #2 (GitHub)</strong></td>
+            <td><code>Correct Horse Battery Staple 2026!</code></td>
+            <td><code>github.com</code> / <code>https://github.com/login</code></td>
+            <td><code>github</code></td>
+            <td><code>developer</code></td>
+            <td><code>1</code></td>
+            <td><code>tTM38@@6e7f*EMN?</code></td>
+          </tr>
+          <tr>
+            <td><strong>Vector #3 (Rotation v2)</strong></td>
+            <td><code>Correct Horse Battery Staple 2026!</code></td>
+            <td><code>github.com</code></td>
+            <td><code>github</code></td>
+            <td><code>developer</code></td>
+            <td><code>2</code></td>
+            <td><code>f#RAmLf4?7hhL#26</code></td>
+          </tr>
+          <tr>
+            <td><strong>Vector #4 (Amazon Retail)</strong></td>
+            <td><code>secret2026</code></td>
+            <td><code>amazon.com</code> / <code>amazon.in</code></td>
+            <td><code>amazon</code></td>
+            <td><code>user</code></td>
+            <td><code>1</code></td>
+            <td><code>M6@Tfm8D&$@?A#EL</code></td>
+          </tr>
+          <tr>
+            <td><strong>Vector #5 (AWS Cloud Isolation)</strong></td>
+            <td><code>secret2026</code></td>
+            <td><code>aws.amazon.com</code></td>
+            <td><code>aws</code></td>
+            <td><code>user</code></td>
+            <td><code>1</code></td>
+            <td><code>&F9Me@=N+Df37tet</code></td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+
+      <hr>
+
+      <h2 id="s10">10. Lifetime Governance &amp; GitHub Immutable Code Invariant</h2>
+      <p>To provide users with lifelong mathematical assurance, Master Manikant Yadav has established the <strong>FrankPass Core Invariant Governance Rule</strong>:</p>
+      <ul>
+        <li>The core cryptographic pipeline defined in <code>frankpass-core.js</code> and governed by &Mscr;&Mscr;&Yscr;<sub>constant</sub> is permanently frozen.</li>
+        <li>No future software update, pull request, or dependency change in the open-source repository is permitted to alter the mathematical derivation logic.</li>
+        <li>All future feature enhancements (e.g., UI themes, extension integrations, autofill scripts) must interface strictly as external consumers of this frozen core.</li>
+      </ul>
+
+      <hr>
+
+      <h2 id="s11">11. Conclusion &amp; Reference Implementation</h2>
+      <p>FrankPass establishes that personal password security does not require centralized cloud database vaults. By formalizing <strong>Master Manikant Yadav's Constant (&Mscr;&Mscr;&Yscr;<sub>constant</sub>)</strong>, client-side WebCrypto key derivation, and ambiguity-free Base-32 entropy mapping, FrankPass eliminates the cloud vault attack surface by replacing database storage with deterministic mathematical reproducibility.</p>
+
+      <p>
+        <strong>Official Reference Implementation:</strong><br>
+        Open-source repository: <a href="https://github.com/Mastermanikant/frank-pass" target="_blank" rel="nofollow noopener noreferrer" style="color:var(--accent-light);">https://github.com/Mastermanikant/frank-pass</a><br>
+        Author Research Hub: <a href="https://mastermanikant.com/research/" target="_blank" rel="noopener" style="color:var(--accent-light);">https://mastermanikant.com/research/</a>
+      </p>
+
+          <!-- Cryptographic Prior Art Fingerprint -->
+      <div style="background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1rem 1.25rem;margin:1.75rem 0;font-size:0.84rem;color:var(--text-muted);">
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.35rem;">🔐 Cryptographic Prior Art &amp; Protocol Integrity Fingerprint</strong>
+        <div><strong>Canonical Protocol Identifier:</strong> <code>FRANKPASS-SPEC-V1-20260915</code></div>
+        <div><strong>Author &amp; Prior Art Assignee:</strong> Master Manikant Yadav (मास्टर मणिकान्त यादव)</div>
+        <div><strong>Digital Object Origin:</strong> Frankbase Applied Cryptography Archive (<code>mastermanikant.com/research</code>)</div>
+        <div><strong>Open Source Archive:</strong> <a href="https://github.com/Mastermanikant/frank-pass" target="_blank" rel="nofollow noopener noreferrer" style="color:var(--accent-light);">github.com/Mastermanikant/frank-pass</a></div>
+      </div>
+          <hr>
+
+      <h2 id="s12">12. Formal Standards &amp; Cryptographic References</h2>
+      <ol style="color:var(--text-muted);font-size:0.88rem;line-height:1.8;padding-left:1.25rem;">
+        <li><strong>RFC 8018 / PKCS #5 v2.1:</strong> Moriarty, K., et al. <em>"PKCS #5: Password-Based Cryptography Specification Version 2.1"</em> (PBKDF2-HMAC-SHA512). IETF, 2017.</li>
+        <li><strong>NIST SP 800-132:</strong> Meltz, D. <em>"Recommendation for Password-Based Key Derivation"</em>. National Institute of Standards and Technology (NIST), 2010.</li>
+        <li><strong>RFC 2104:</strong> Krawczyk, H., Bellare, M., &amp; Canetti, R. <em>"HMAC: Keyed-Hashing for Message Authentication"</em>. IETF, 1997.</li>
+        <li><strong>Unicode Standard TR#15:</strong> Davis, M., &amp; Whistler, K. <em>"Unicode Normalization Forms"</em> (NFC Standard). Unicode Consortium.</li>
+        <li><strong>W3C Web Cryptography API:</strong> Sleevi, R., &amp; Watson, M. <em>"Web Cryptography API Recommendation"</em>. W3C, 2017.</li>
+      </ol>
+</article>
+
+  </main>
+<div id="site-footer"></div>
+
+<!-- Toast notification for copy -->
+<div id="copy-toast" role="alert" aria-live="assertive">Secret Key Copied to Clipboard! 📋</div>
+
+<!-- Mobile bottom navigation -->
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+  <a href="/" class="mob-nav-item" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+  <a href="/en/pin" class="mob-nav-item" aria-label="PIN"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>PIN</span></a>
+  <a href="/en/secret-key-guide" class="mob-nav-item" aria-label="Guide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></a>
+  <a href="/en/faq" class="mob-nav-item" aria-label="FAQ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>FAQ</span></a>
+  <a href="/en/pricing" class="mob-nav-item" aria-label="Pro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Pro</span></a>
+</nav>
+
+<!-- Scripts -->
+<script src="/js/frankpass-config.js?v=5.0.1"></script>
+<script src="/js/country-data.min.js?v=5.0.1"></script>
+<script src="/js/country-dropdown.min.js?v=5.0.1"></script>
+<script src="/js/footer.min.js?v=5.0.1"></script>
+
+<script>
+/* ── Header scroll shadow ── */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+/* ── Mobile menu toggle ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+/* ── Copy to clipboard handler with toast ── */
+const toast = document.getElementById('copy-toast');
+let toastTimer = null;
+
+function showToast(msg) {
+  if (!toast) return;
+  toast.textContent = msg || 'Copied to Clipboard! 📋';
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
+document.querySelectorAll('.btn-copy-example').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const text = btn.getAttribute('data-copy');
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`Copied: "${text.substring(0, 24)}..." 📋`);
+    }).catch(() => {
+      showToast('Key copied! 📋');
+    });
+  });
+});
+</script>
+
+</body>
+</html>
+

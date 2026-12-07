@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Manikant Yadav - Founder of FrankPass, FrankBase &amp; EnglishVidya</title>
+  <meta name="description" content="Official profile of Master Manikant Yadav (मास्टर मणिकान्त यादव) - Software Architect, Founder of FrankPass, FrankBase, and EnglishVidya digital ecosystems.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Master Manikant Yadav - Founder of FrankPass, FrankBase &amp; EnglishVidya">
+  <meta property="og:description" content="Official profile of Master Manikant Yadav - Software Architect, Founder of FrankPass, FrankBase, and EnglishVidya digital ecosystems.">
+  <meta property="og:url" content="https://frankpass.com/en/founder-mastermanikant">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://frankpass.com/icons/founder-master-manikant-yadav.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@frankpasshq">
+  <meta name="twitter:title" content="Master Manikant Yadav - Founder of FrankPass">
+  <meta name="twitter:description" content="Official profile of Master Manikant Yadav - Founder of FrankPass, FrankBase &amp; EnglishVidya">
+  <meta name="twitter:image" content="https://frankpass.com/icons/founder-master-manikant-yadav.png">
+  <link rel="canonical" href="https://frankpass.com/en/founder-mastermanikant">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/en/founder-mastermanikant">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/founder-mastermanikant">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/founder-mastermanikant">
+
+  <!-- Google Knowledge Graph / Person Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Master Manikant Yadav",
+    "alternateName": [
+      "Master Manikant",
+      "मास्टर मणिकान्त यादव",
+      "Manikant Yadav"
+    ],
+    "url": "https://mastermanikant.com",
+    "image": "https://frankpass.com/icons/founder-master-manikant-yadav.png",
+    "jobTitle": "Founder & Software Architect",
+    "description": "Founder of FrankPass, FrankBase, and EnglishVidya. Passionate about zero-knowledge cryptography, privacy-first computing, and accessible education.",
+    "worksFor": [
+      {
+        "@type": "Organization",
+        "name": "FrankPass",
+        "url": "https://frankpass.com"
+      },
+      {
+        "@type": "Organization",
+        "name": "FrankBase",
+        "url": "https://frankbase.com"
+      },
+      {
+        "@type": "Organization",
+        "name": "EnglishVidya",
+        "url": "https://englishvidya.com"
+      }
+    ],
+    "sameAs": [
+      "https://x.com/mastermanikant",
+      "https://linkedin.com/in/mastermanikant",
+      "https://github.com/Mastermanikant",
+      "https://instagram.com/mastermanikant",
+      "https://youtube.com/@mastermanikant",
+      "https://facebook.com/mastermanikant",
+      "https://threads.net/@mastermanikant",
+      "https://mastodon.social/@mastermanikant",
+      "https://whatsapp.com/channel/0029VbAmRaDDeON1M7sWY532"
+    ]
+  }
+  </script>
+
+  
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon-192.png">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu navigation">
+  <div class="mobile-section-label">⚡ Tools</div>
+  <a href="/" class="mobile-nav-link"><span>⚡</span> Stateless Generator</a>
+  <a href="/en/random-password-generator" class="mobile-nav-link"><span>🎲</span> Random Generator</a>
+  <a href="/en/pin" class="mobile-nav-link"><span>🔢</span> PIN Generator</a>
+  <a href="/en/library" class="mobile-nav-link"><span>⚖️</span> Compare All Tools</a>
+  
+  <div class="mobile-section-label">📚 Resources &amp; Guides</div>
+  <a href="/en/library" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>🏛️</span> Master Library</a>
+  <a href="/en/whitepaper" class="mobile-nav-link"><span>📄</span> Technical Whitepaper</a>
+  <a href="/en/secret-key-guide" class="mobile-nav-link"><span>🔑</span> Secret Key Guide</a>
+  <a href="/en/faq" class="mobile-nav-link"><span>❓</span> Security FAQ</a>
+  <a href="/en/docs" class="mobile-nav-link"><span>📖</span> Documentation</a>
+
+  <div class="mobile-section-label">💎 Plans &amp; Extension</div>
+  <a href="/en/pricing" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>💎</span> Pricing &amp; Plans</a>
+  
+  <button type="button" class="pwa-install-btn btn-primary" style="margin-top:0.85rem;width:100%;text-align:center;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0.75rem 1rem;border-radius:10px;color:var(--text-primary);font-weight:700;cursor:pointer;">
+    <span>📲</span> <span>Install Offline App</span>
+  </button>
+  
+  <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
+</nav>
+
+  <main class="page-container" style="max-width:960px;margin:2rem auto;padding:1.5rem">
+  
+   <!-- Founder Hero Card (Unified with In-Card Language Switcher & Hover Micro-Cards) -->
+  <div style="position:relative;background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.35);border-radius:28px;padding:2.5rem;box-shadow:var(--card-shadow);margin-bottom:2.5rem">
+    
+    <!-- Top-Right In-Card Language Switcher Pill -->
+    
+
+    <!-- Top 2-Column Row: Photo + Bio Details -->
+    <div style="display:flex;align-items:center;gap:2.25rem;flex-wrap:wrap">
+      
+      <!-- Uncropped Portrait with Glowing Border -->
+      <div style="flex-shrink:0;text-align:center">
+        <div style="position:relative;display:inline-block;padding:4px;background:linear-gradient(135deg, #8b5cf6, #ec4899);border-radius:22px;box-shadow:0 0 25px rgba(139,92,246,0.4)">
+          <img src="/icons/founder-master-manikant-yadav.webp" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="Master Manikant Yadav" width="180" height="220" loading="lazy" decoding="async" style="border-radius:18px;display:block;object-fit:cover;background:var(--bg-primary)">
+        </div>
+      </div>
+
+      <!-- Bio Details -->
+      <div style="flex:1;min-width:260px;padding-right:1rem">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem">
+          Founder &amp; Software Architect
+        </span>
+        <h1 style="font-size:clamp(2rem, 4vw, 2.5rem);font-weight:800;color:var(--text-primary);margin:0 0 0.85rem 0;line-height:1.2">
+          Master Manikant Yadav
+        </h1>
+        <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;margin:0">
+          Visionary founder and creator of <strong>FrankPass</strong>, <strong>FrankBase</strong>, and <strong>EnglishVidya</strong>. Dedicated to building serverless zero-knowledge technologies, eliminating database breach vulnerabilities, and providing no-cost educational tools to millions.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Full-Width Bottom Social Strip: 2 Clean Rows -->
+    <div style="margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+
+      <!-- Row 1: GitHub · LinkedIn · X · YouTube · Instagram · Facebook · Snapchat (Flex-Filled) -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://github.com/Mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="Master Manikant Yadav on GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> <span>GitHub</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Open Source Repos</div><p class="hover-card-desc">Audit the cryptographic algorithms, client utilities, and open developer tools.</p><span class="hover-card-cta">Inspect codebases &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://linkedin.com/in/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 1 0 0-3.26z"/></svg> <span>LinkedIn</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 1 0 0-3.26z"/></svg> Professional Network</div><p class="hover-card-desc">Enterprise software milestones, zero-knowledge research, and tech partnerships.</p><span class="hover-card-cta">Connect on LinkedIn &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://x.com/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="X Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> <span>X (Twitter)</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X / Twitter Desk</div><p class="hover-card-desc">Real-time engineering thoughts, cybersecurity insights, and architecture updates.</p><span class="hover-card-cta">Join the discussion &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://youtube.com/@mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> <span>YouTube</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Official Channel</div><p class="hover-card-desc">Product launch videos, project creation breakdowns, and cryptography deep-dives.</p><span class="hover-card-cta">Watch build videos &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://instagram.com/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg> <span>Instagram</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg> Visual Tech &amp; Life</div><p class="hover-card-desc">Visual architecture diagrams, behind-the-scenes engineering, and founder life.</p><span class="hover-card-cta">View visual feed &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://facebook.com/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> <span>Facebook</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook Desk</div><p class="hover-card-desc">Community updates, articles, and founder thoughts.</p><span class="hover-card-cta">Visit Facebook &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1 1 auto">
+          <a href="https://snapchat.com/add/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn btn-snap" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="Snapchat AR Lens">
+            <svg viewBox="0 0 24 24"><path d="M12.004 2c-3.79 0-6.864 2.87-6.864 6.41 0 1.25.43 2.41 1.15 3.34-.14.49-.49 1.12-.98 1.57-.22.2-.18.55.08.69.7.38 1.63.53 2.39.46.42.54.95.99 1.57 1.3-.39.26-.95.54-1.74.83-.5.18-.84.66-.81 1.19.03.54.43.98.97 1.05 1.48.19 3.03.65 3.86 1.66.19.23.51.37.82.37s.63-.14.82-.37c.83-1.01 2.38-1.47 3.86-1.66.54-.07.94-.51.97-1.05.03-.53-.31-1.01-.81-1.19-.79-.29-1.35-.57-1.74-.83.62-.31 1.15-.76 1.57-1.3.76.07 1.69-.08 2.39-.46.26-.14.3-.49.08-.69-.49-.45-.84-1.08-.98-1.57.72-.93 1.15-2.09 1.15-3.34 0-3.54-3.074-6.41-6.864-6.41z"/></svg> <span>Snapchat</span>
+          </a>
+          <div class="hover-card-preview"><div class="hover-card-title" style="color:#fffc00"><svg viewBox="0 0 24 24"><path d="M12.004 2c-3.79 0-6.864 2.87-6.864 6.41 0 1.25.43 2.41 1.15 3.34-.14.49-.49 1.12-.98 1.57-.22.2-.18.55.08.69.7.38 1.63.53 2.39.46.42.54.95.99 1.57 1.3-.39.26-.95.54-1.74.83-.5.18-.84.66-.81 1.19.03.54.43.98.97 1.05 1.48.19 3.03.65 3.86 1.66.19.23.51.37.82.37s.63-.14.82-.37c.83-1.01 2.38-1.47 3.86-1.66.54-.07.94-.51.97-1.05.03-.53-.31-1.01-.81-1.19-.79-.29-1.35-.57-1.74-.83.62-.31 1.15-.76 1.57-1.3.76.07 1.69-.08 2.39-.46.26-.14.3-.49.08-.69-.49-.45-.84-1.08-.98-1.57.72-.93 1.15-2.09 1.15-3.34 0-3.54-3.074-6.41-6.864-6.41z"/></svg> AR Lens &amp; Filters</div><p class="hover-card-desc">Try our custom FrankPass security AR lens, creator filters, and interactive stories.</p><span class="hover-card-cta" style="color:#fffc00">Try our lens &rarr;</span></div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: MasterManikant.com + WhatsApp Channel (Equal Width 50/50) -->
+      <div style="display:flex;gap:8px">
+
+        <div class="has-hover-card" style="flex:1">
+          <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="founder-social-btn btn-main" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="MasterManikant.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>MasterManikant.com &nearr;</span>
+          </a>
+          <div class="hover-card-preview" style="width:240px"><div class="hover-card-title" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Founder Memoir &amp; Portfolio</div><p class="hover-card-desc" style="color:rgba(255,255,255,0.85)">Read the full mathematical journey, personal memoirs, and master architecture blueprints.</p><span class="hover-card-cta" style="color:#fff">Visit personal portal &rarr;</span></div>
+        </div>
+
+        <div class="has-hover-card" style="flex:1">
+          <a href="https://whatsapp.com/channel/0029VbAmRaDDeON1M7sWY532" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn btn-wa" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="WhatsApp Channel">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.71 4.3 3.8 2.52 1.1 2.52.73 2.98.69.45-.04 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg> <span>Get All Alerts on WhatsApp &rarr;</span>
+          </a>
+          <div class="hover-card-preview" style="width:240px"><div class="hover-card-title" style="color:#25d366"><svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.71 4.3 3.8 2.52 1.1 2.52.73 2.98.69.45-.04 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg> Private WhatsApp Channel</div><p class="hover-card-desc">Spam-free direct broadcast: instant security alerts, releases, and ecosystem news. 100% private.</p><span class="hover-card-cta" style="color:#25d366">Join broadcast channel &rarr;</span></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ── AUTHENTIC GENESIS STORY SECTION ── -->
+  <section style="background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.3);border-radius:24px;padding:2.25rem;box-shadow:var(--card-shadow);margin-bottom:2.5rem;">
+    <div style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem;">
+      Origin Story &amp; Genesis
+    </div>
+    <h2 style="font-size:clamp(1.5rem, 3.5vw, 2rem);font-weight:800;color:var(--text-primary);margin:0 0 1.25rem 0;line-height:1.3;">
+      The Genesis of FrankPass: From Mental Math to Serverless Cryptography
+    </h2>
+
+    <div style="font-size:1rem;line-height:1.8;color:var(--text-muted);">
+
+      <h3 style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin:1.5rem 0 0.75rem;">
+        Stage 1: The Mental Math Formula
+      </h3>
+      <p style="margin-bottom:1.25rem;">
+        Like anyone else, I started with ordinary passwords. But as the accounts multiplied (multiple Gmail, YouTube, Instagram, X, Snapchat, and several project accounts), ordinary passwords stopped working. Repeating them was a security failure, and remembering dozens of strong ones was a cognitive impossibility.
+      </p>
+      <p style="margin-bottom:1.25rem;">
+        So I invented my own mental math formula:
+      </p>
+      <ul style="padding-left:1.25rem;margin-bottom:1.25rem;">
+        <li style="margin-bottom:0.4rem;">Take the <strong>first letter</strong> and the <strong>last letter</strong> of the platform name.</li>
+        <li style="margin-bottom:0.4rem;">Count the total letters in the platform name. <strong>Cube that number</strong> (<code style="font-family:monospace;background:var(--bg-secondary);padding:2px 6px;border-radius:4px;color:var(--accent-light);">letter_count<sup>3</sup></code>).</li>
+        <li style="margin-bottom:0.4rem;">Append a <strong>private random word / PIN</strong> I kept in my head.</li>
+      </ul>
+      <p style="margin-bottom:1.25rem;">
+        That was my password. No app, no manager, no cloud. Pure mental arithmetic, calculated fresh every time I needed to log in. It worked - for a while.
+      </p>
+
+      <h3 style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin:1.75rem 0 0.75rem;">
+        Stage 2: The Collapse
+      </h3>
+      <p style="margin-bottom:1.25rem;">
+        Three fatal problems destroyed the mental math system:
+      </p>
+      <ol style="padding-left:1.25rem;margin-bottom:1.25rem;">
+        <li style="margin-bottom:0.5rem;"><strong style="color:var(--text-primary);">Cognitive Overload:</strong> With every new account, the mental calculation burden grew heavier. Remembering which formula variation applied to which platform became an unsustainable daily exercise.</li>
+        <li style="margin-bottom:0.5rem;"><strong style="color:var(--text-primary);">Pattern Vulnerability:</strong> If an attacker obtained 4-5 of my passwords, the underlying mathematical pattern was reverse-engineerable. The formula was deterministic, and deterministic meant predictable.</li>
+        <li style="margin-bottom:0.5rem;"><strong style="color:var(--text-primary);">Rotation Breakdown:</strong> The moment I had to change a password on even one platform, the entire homegrown formula collapsed for that entry. There was no clean way to "version" a mental calculation.</li>
+      </ol>
+      <blockquote style="border-left:3px solid var(--accent);padding:1rem 1.5rem;margin:1.5rem 0;background:rgba(139,92,246,0.06);border-radius:0 14px 14px 0;font-style:italic;color:var(--text-primary);font-size:1.02rem;">
+        "The mental math formula that was supposed to free me from memorization had become its own prison."
+      </blockquote>
+
+      <h3 style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin:1.75rem 0 0.75rem;">
+        Stage 3: The Algorithm, and The Server-Side Mistake
+      </h3>
+      <p style="margin-bottom:1.25rem;">
+        I began researching whether this mental burden could be offloaded to a proper algorithm. Could a machine replicate and improve what I was doing in my head?
+      </p>
+      <p style="margin-bottom:1.25rem;">
+        The answer was yes. I developed the algorithm and initially deployed it <strong>server-side, online</strong>.
+      </p>
+      <p style="margin-bottom:1.25rem;">
+        Then I studied the threat model. The conclusion was immediate and non-negotiable: if the algorithm lives on a server, the password (or the inputs that produce it) must travel over the network and exist in a server database, even if only transiently. That is an attack surface. That is a breach waiting to happen.
+      </p>
+      <div style="background:var(--bg-secondary);border:1px solid rgba(139,92,246,0.25);border-radius:16px;padding:1.25rem 1.5rem;margin:1.5rem 0;">
+        <h4 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">⚡ The Rebuild: Killing the Server</h4>
+        <p style="margin:0;font-size:0.95rem;color:var(--text-muted);">
+          I killed the server-side version immediately. The architecture was rebuilt from scratch as <strong style="color:var(--text-primary);">100% offline-first</strong>: the entire computation runs inside the user's browser, in WebCrypto RAM using 1,000,000 iterations of PBKDF2-HMAC-SHA512. Zero server. Zero database. Zero network transmission of secrets. Zero bytes stored anywhere.
+        </p>
+      </div>
+
+      <h3 style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin:1.75rem 0 0.75rem;">
+        Stage 4: Real-World Hardening &amp; 5 Edge Cases
+      </h3>
+      <p style="margin-bottom:1.25rem;">
+        Making it work for myself was one problem. Making it work for the world was an entirely different engineering challenge. Five critical edge cases had to be solved:
+      </p>
+      <ul style="padding-left:1.25rem;margin-bottom:1.5rem;">
+        <li style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);">Edge Case 1: Platform Name Ambiguity</strong><br>
+          What would users actually type as the platform name? I researched and built a curated preset directory of popular platforms so the input is standardized, not guesswork.
+        </li>
+        <li style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);">Edge Case 2: Sub-Domain &amp; SSO Ecosystems</strong><br>
+          Google owns Gmail, YouTube, Drive, and dozens of services, all under one Single Sign-On (SSO). If the algorithm treated "Gmail" and "YouTube" as separate platforms, users would generate conflicting passwords. I standardized shared-ecosystem platforms to produce one consistent password per SSO boundary.
+        </li>
+        <li style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);">Edge Case 3: Consumer vs. Developer Account Separation</strong><br>
+          Amazon Shopping and Amazon Web Services (AWS) share a brand name but are completely separate security domains. If both generated the same password, an e-commerce breach could compromise cloud infrastructure. I separated consumer accounts from developer/cloud accounts so each generates an independent password.
+        </li>
+        <li style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);">Edge Case 4: Domain-Based Anti-Phishing (Zero-Database Defense)</strong><br>
+          FrankPass has no database of "known websites" - it calculates purely from the domain string you provide. This is a deliberate security feature by design: if you paste the URL of a phishing site (e.g. <code style="font-family:monospace;background:var(--bg-secondary);padding:2px 6px;border-radius:4px;color:var(--accent-light);">flipkart-fake.com</code> instead of <code style="font-family:monospace;background:var(--bg-secondary);padding:2px 6px;border-radius:4px;color:var(--accent-light);">flipkart.com</code>), FrankPass calculates a completely different password for the fake domain. The attacker captures an entirely useless string. Your real account stays untouched.
+        </li>
+        <li style="margin-bottom:0.75rem;">
+          <strong style="color:var(--text-primary);">Edge Case 5: Password Versioning &amp; Month/Year Rotation</strong><br>
+          Platforms demand password changes every 30, 60, or 90 days. Changing your master secret key every time is dangerous and inconvenient. Instead, I built <strong>password versioning</strong>: change the version number (v1 to v2, or v200) and a completely new password is derived from the same master key. An attacker now needs both your secret key and your current version number. The Month/Year selector makes it easy to remember which version is active for platforms with mandatory rotation cycles.
+        </li>
+      </ul>
+
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:16px;padding:1.25rem 1.5rem;margin-top:1.5rem;">
+        <h4 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">What FrankPass Is &amp; What It Is Not</h4>
+        <p style="margin:0 0 0.5rem 0;font-size:0.95rem;color:var(--text-muted);">
+          &bull; <strong>What FrankPass is NOT:</strong> It is NOT a password vault. It stores nothing. It is NOT a cloud password manager. It was NOT born from using existing password managers - the founder never used one.
+        </p>
+        <p style="margin:0;font-size:0.95rem;color:var(--text-muted);">
+          &bull; <strong>What FrankPass IS:</strong> A stateless, deterministic, zero-knowledge password generator. Born from an authentic mental math formula, refined through failure, and rebuilt into client-side WebCrypto RAM where every trace vanishes the moment you close the tab.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Digital Ecosystem Detailed Product Breakdown -->
+  <div style="margin-bottom:2.5rem">
+  <h2 style="font-size:1.4rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem">🌐 Digital Platforms &amp; Ecosystem</h2>
+  <div class="ecosystem-accordion-grid">
+
+    <!-- 1. FrankPass Core -->
+    <div class="eco-card" id="eco-frankpass">
+      <div class="eco-card-header" onclick="ecoToggle('eco-frankpass')" role="button" aria-expanded="false" aria-controls="eco-frankpass-body">
+        <div class="eco-card-header-left">
+          <span class="eco-card-icon">🔐</span>
+          <div>
+            <div class="eco-card-title">FrankPass</div>
+            <div class="eco-card-tagline">Zero-Knowledge Password Generator</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="eco-card-badge" style="background:rgba(139,92,246,0.15);color:var(--accent-light)">Flagship</span>
+          <svg class="eco-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="eco-card-body" id="eco-frankpass-body">
+        <p class="eco-card-desc">Stateless zero-knowledge password generator. Your password is computed on-demand in browser WebCrypto RAM using 1,000,000 PBKDF2-HMAC-SHA512 iterations. Zero cloud, zero storage, zero trace.</p>
+        <div class="eco-card-features">
+          <span class="eco-feature">Works fully offline (PWA)</span>
+          <span class="eco-feature">1,000,000 PBKDF2 iterations in browser</span>
+          <span class="eco-feature">No server, no database, no account needed</span>
+          <span class="eco-feature">Open algorithm, auditable in DevTools</span>
+        </div>
+        <a href="https://frankpass.com" class="eco-card-cta primary" rel="noopener">Open FrankPass &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 2. Developer Tools Suite -->
+    <div class="eco-card" id="eco-tools">
+      <div class="eco-card-header" onclick="ecoToggle('eco-tools')" role="button" aria-expanded="false" aria-controls="eco-tools-body">
+        <div class="eco-card-header-left">
+          <span class="eco-card-icon">🛠️</span>
+          <div>
+            <div class="eco-card-title">Developer Tools Suite</div>
+            <div class="eco-card-tagline">Cryptographic Utilities Hub</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="eco-card-badge" style="background:rgba(16,185,129,0.15);color:var(--success)">Utility</span>
+          <svg class="eco-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="eco-card-body" id="eco-tools-body">
+        <p class="eco-card-desc">Cryptographic utility suite engineered for developers, security auditors, and system administrators.</p>
+        <div class="eco-card-features">
+          <span class="eco-feature">Real-time password entropy scoring</span>
+          <span class="eco-feature">PBKDF2 WebCrypto speed benchmarking</span>
+          <span class="eco-feature">SHA-512 cryptographic hash calculators</span>
+        </div>
+        <a href="https://tools.frankbase.com" target="_blank" rel="noopener" class="eco-card-cta">Explore Tools Suite &nearr;</a>
+      </div>
+    </div>
+
+    <!-- 3. FrankBase Hub -->
+    <div class="eco-card" id="eco-frankbase">
+      <div class="eco-card-header" onclick="ecoToggle('eco-frankbase')" role="button" aria-expanded="false" aria-controls="eco-frankbase-body">
+        <div class="eco-card-header-left">
+          <span class="eco-card-icon">🌐</span>
+          <div>
+            <div class="eco-card-title">FrankBase Hub</div>
+            <div class="eco-card-tagline">Parent Ecosystem Platform</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="eco-card-badge" style="background:rgba(59,130,246,0.15);color:#60a5fa">Ecosystem</span>
+          <svg class="eco-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="eco-card-body" id="eco-frankbase-body">
+        <p class="eco-card-desc">The sovereign foundation of privacy-first digital tools, modern web architecture, and client-side computational systems.</p>
+        <div class="eco-card-features">
+          <span class="eco-feature">Privacy-first product ecosystem</span>
+          <span class="eco-feature">Parent brand of FrankPass</span>
+          <span class="eco-feature">Open developer documentation</span>
+        </div>
+        <a href="https://frankbase.com" target="_blank" rel="noopener" class="eco-card-cta">Visit FrankBase &nearr;</a>
+      </div>
+    </div>
+
+    <!-- 4. EnglishVidya -->
+    <div class="eco-card" id="eco-englishvidya">
+      <div class="eco-card-header" onclick="ecoToggle('eco-englishvidya')" role="button" aria-expanded="false" aria-controls="eco-englishvidya-body">
+        <div class="eco-card-header-left">
+          <span class="eco-card-icon">📖</span>
+          <div>
+            <div class="eco-card-title">EnglishVidya</div>
+            <div class="eco-card-tagline">Clean English Learning Portal</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="eco-card-badge" style="background:rgba(234,179,8,0.15);color:#facc15">Education</span>
+          <svg class="eco-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="eco-card-body" id="eco-englishvidya-body">
+        <p class="eco-card-desc">Zero-ad, distraction-free educational portal covering English grammar, linguistic foundations, and bilingual learning.</p>
+        <div class="eco-card-features">
+          <span class="eco-feature">Complete English grammar coverage</span>
+          <span class="eco-feature">Bilingual Hindi-English explanations</span>
+          <span class="eco-feature">Zero advertisements, zero tracking</span>
+        </div>
+        <a href="https://englishvidya.com" target="_blank" rel="noopener" class="eco-card-cta">Explore EnglishVidya &nearr;</a>
+      </div>
+    </div>
+
+    <!-- 5. Digital Store -->
+    <div class="eco-card" id="eco-store">
+      <div class="eco-card-header" onclick="ecoToggle('eco-store')" role="button" aria-expanded="false" aria-controls="eco-store-body">
+        <div class="eco-card-header-left">
+          <span class="eco-card-icon">🛍️</span>
+          <div>
+            <div class="eco-card-title">Digital Store</div>
+            <div class="eco-card-tagline">Verified eBooks &amp; Digital Vaults</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="eco-card-badge" style="background:rgba(236,72,153,0.15);color:#f472b6">Store</span>
+          <svg class="eco-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="eco-card-body" id="eco-store-body">
+        <p class="eco-card-desc">Verified cybersecurity eBooks and digital educational assets. Flagship: "The Unhackable You" - a 14-chapter cybersecurity masterclass.</p>
+        <div class="eco-card-features">
+          <span class="eco-feature">"The Unhackable You" Security Masterclass</span>
+          <span class="eco-feature">UPI Fraud Defense &amp; 1930 Guide</span>
+          <span class="eco-feature">Pay-What-You-Want pricing model</span>
+        </div>
+        <a href="https://store.frankbase.com" target="_blank" rel="noopener" class="eco-card-cta">Open Digital Store &nearr;</a>
+      </div>
+    </div>
+
+    <!-- 6. MasterManikant.com -->
+    <div class="eco-card" id="eco-mastermanikant">
+      <div class="eco-card-header" onclick="ecoToggle('eco-mastermanikant')" role="button" aria-expanded="false" aria-controls="eco-mastermanikant-body">
+        <div class="eco-card-header-left">
+          <span class="eco-card-icon">👤</span>
+          <div>
+            <div class="eco-card-title">MasterManikant.com</div>
+            <div class="eco-card-tagline">Founder Personal Portal</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="eco-card-badge" style="background:rgba(139,92,246,0.15);color:var(--accent-light)">Personal</span>
+          <svg class="eco-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="eco-card-body" id="eco-mastermanikant-body">
+        <p class="eco-card-desc">The founder's personal home on the web. Mathematical research essays, software architecture philosophy, personal memoirs, and roadmap blueprints.</p>
+        <div class="eco-card-features">
+          <span class="eco-feature">Mathematical research &amp; essays</span>
+          <span class="eco-feature">Software architecture philosophy</span>
+          <span class="eco-feature">Personal founder memoirs</span>
+        </div>
+        <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="eco-card-cta primary">Visit Personal Portal &nearr;</a>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <script>
+  function ecoToggle(id) {
+    var card = document.getElementById(id);
+    if (!card) return;
+    var isOpen = card.classList.contains('open');
+    card.classList.toggle('open', !isOpen);
+    var header = card.querySelector('.eco-card-header');
+    if (header) header.setAttribute('aria-expanded', String(!isOpen));
+  }
+  </script>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/frankpass-config.js?v=5.0.1"></script>
+  <script src="/js/country-data.js?v=5.0.1"></script>
+  <script src="/js/country-dropdown.js?v=5.0.1"></script>
+  <script src="/js/footer.min.js?v=5.0.1"></script>
+
+<!-- Sticky Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+  <a href="/" class="mob-nav-item" aria-label="Home">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="/en/get-started" class="mob-nav-item" aria-label="Get Started with FrankPass">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+    <span>Get Started</span>
+  </a>
+  <a href="/en/pricing" class="mob-nav-item" aria-label="Get Pro">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>Pro</span>
+  </a>
+  <a href="/en/faq" class="mob-nav-item" aria-label="FAQ">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>FAQ</span>
+  </a>
+  <a href="/en/profile" class="mob-nav-item" aria-label="Profile">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profile</span>
+  </a>
+</nav>
+</body>
+</html>

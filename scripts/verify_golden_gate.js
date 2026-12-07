@@ -10,12 +10,12 @@ const { webcrypto } = require('crypto');
 if (!global.crypto) global.crypto = webcrypto;
 
 // Load Core Engine
-const corePath = path.join(__dirname, '..', 'frankpass-core.js');
+const corePath = path.join(__dirname, '..', 'public', 'js', 'frankpass-core.js');
 const coreCode = fs.readFileSync(corePath, 'utf8');
 eval(coreCode.replace('const FRANKPASS_CORE =', 'global.FRANKPASS_CORE ='));
 
 // Load Web and Extension Normalizers
-const WebUtils = require(path.join(__dirname, '..', 'frankpass-utils.js'));
+const WebUtils = require(path.join(__dirname, '..', 'public', 'js', 'frankpass-utils.js'));
 const ExtUtils = require(path.join(__dirname, '..', '..', '02_Browser_Extensions', 'source', 'frankpass-utils.js'));
 
 // Load Frozen Vectors

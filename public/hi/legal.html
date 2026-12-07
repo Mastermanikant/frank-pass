@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+</script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="robots" content="index, follow">
+ <title>लीगल, प्राइवेसी पॉलिसी और शर्तें - FrankPass</title>
+ <meta name="description" content="FrankPass की प्राइवेसी पॉलिसी, ज़ीरो-डेटा नीति और सेवा की शर्तें।">
+ <link rel="canonical" href="https://frankpass.com/hi/legal">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/en/legal">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/legal">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/legal">
+ <meta property="og:title" content="Legal - FrankPass Privacy Policy &amp; Terms of Use">
+ <meta property="og:description" content="Zero-data privacy policy, terms of service, liability disclaimer, and security architecture - all transparent.">
+ <meta property="og:url" content="https://frankpass.com/hi/legal">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:site" content="@frankpasshq">
+ <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/favicon.png">
+ <link rel="manifest" href="/manifest.json">
+ <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+
+  <!-- WebPage & Organization Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "FrankPass Legal Hub & Privacy Policy",
+    "url": "https://frankpass.com/hi/legal.html",
+    "description": "Zero-data privacy policy, terms of service, and cryptographic stateless guarantees.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "FrankBase Ecosystem",
+      "url": "https://frankpass.com"
+    }
+  }
+  </script>
+</head>
+<!-- NO mobile bottom nav on legal page -->
+<body class="no-mobile-nav">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- HEADER -->
+<!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu navigation">
+  <div class="mobile-section-label">⚡ Tools</div>
+  <a href="/" class="mobile-nav-link"><span>⚡</span> Stateless Generator</a>
+  <a href="/en/random-password-generator" class="mobile-nav-link"><span>🎲</span> Random Generator</a>
+  <a href="/en/pin" class="mobile-nav-link"><span>🔢</span> PIN Generator</a>
+  <a href="/en/library" class="mobile-nav-link"><span>⚖️</span> Compare All Tools</a>
+  
+  <div class="mobile-section-label">📚 Resources &amp; Guides</div>
+  <a href="/en/library" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>🏛️</span> Master Library</a>
+  <a href="/en/whitepaper" class="mobile-nav-link"><span>📄</span> Technical Whitepaper</a>
+  <a href="/en/secret-key-guide" class="mobile-nav-link"><span>🔑</span> Secret Key Guide</a>
+  <a href="/en/faq" class="mobile-nav-link"><span>❓</span> Security FAQ</a>
+  <a href="/en/docs" class="mobile-nav-link"><span>📖</span> Documentation</a>
+
+  <div class="mobile-section-label">💎 Plans &amp; Extension</div>
+  <a href="/en/pricing" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>💎</span> Pricing &amp; Plans</a>
+  
+  <button type="button" class="pwa-install-btn btn-primary" style="margin-top:0.85rem;width:100%;text-align:center;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0.75rem 1rem;border-radius:10px;color:var(--text-primary);font-weight:700;cursor:pointer;">
+    <span>📲</span> <span>Install Offline App</span>
+  </button>
+  
+  <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
+</nav>
+
+<main id="main-content">
+
+<!-- ============================================================
+ PAGE HERO
+ ============================================================ -->
+<section class="section" style="padding-bottom:2rem;text-align:center" aria-labelledby="legal-heading">
+ <div class="container" style="max-width:640px">
+ <div class="section-label" aria-hidden="true">Transparency by design</div>
+ <h1 id="legal-heading">Legal &amp; Safety Hub</h1>
+ <p class="section-desc mt-2">FrankPass was built on radical transparency. These policies are written in plain language - no legal jargon designed to confuse.</p>
+ <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem">Last updated: April 2026 &middot; FrankPass / FrankBase Digital &middot; Built by Master Manikant Yadav</p>
+ </div>
+</section>
+
+<!-- ============================================================
+ LEGAL SECTIONS ACCORDION
+ 6 items: preserved text from original legal.html
+ ============================================================ -->
+<section class="section-sm" aria-label="Legal documents accordion">
+ <div class="container" style="max-width:820px">
+ <div style="display:flex;flex-direction:column;gap:0.85rem">
+
+ <!-- ── 1. Privacy Policy ── -->
+ <details class="faq-item" id="privacy" open>
+ <summary>
+ <span style="display:flex;align-items:center;gap:0.65rem">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+ 1. Privacy Policy - Zero-Data Promise
+ </span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <h2 style="color:var(--accent);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">You cannot leak what you do not have.</h2>
+ <p>FrankPass is a truly stateless application. Our privacy policy is simple because our data collection is zero.</p>
+ <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem">
+ <li><strong>No Databases:</strong> We do not maintain a user database. We do not store your name, email address, IP address, Secret Key, or any generated passwords - because we never receive them.</li>
+ <li><strong>On-Device Cryptography:</strong> All password generation happens locally inside your browser using the Web Cryptography API. The mathematical operation executes in your device's RAM and is cleared within 15 seconds of generation, or when you close the tab.</li>
+ <li><strong>No Trackers:</strong> We do not use third-party analytics trackers, retargeting pixels, or advertising networks on the core generator.</li>
+ <li><strong>Local Storage Only:</strong> If you choose to save settings (e.g., platform preferences), that data is saved locally on your device via browser storage - not on our servers. You control it, and you can clear it at any time through your browser settings.</li>
+ <li><strong>Payment Data:</strong> Pro plan payments are processed by our third-party payment processor (Dodo Payments). FrankPass never sees or stores your card details. Refer to Dodo's privacy policy for their data handling practices.</li>
+ </ul>
+ </div>
+ </details>
+
+ <!-- ── 2. Terms of Service ── -->
+ <details class="faq-item" id="terms">
+ <summary>
+ <span style="display:flex;align-items:center;gap:0.65rem">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+ 2. Terms of Service
+ </span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <h2 style="color:var(--accent);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">The Rules of the Math</h2>
+ <p>By using FrankPass, you agree to the following terms:</p>
+ <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem">
+ <li><strong>The Tool is Free to Use:</strong> The FrankPass core web generator is provided entirely free of charge, with no account required. This will not change.</li>
+ <li><strong>Secret Key Responsibility:</strong> FrankPass cannot reset your Secret Key because we do not know what it is - ever. If you forget your Secret Key, you will generate different passwords and lose access to previously set accounts. You are solely responsible for choosing, remembering, and protecting your Secret Key.</li>
+ <li><strong>Fair Use:</strong> The generator is provided for personal and professional security use. You may not attempt to reverse-engineer the FrankPass algorithm, scrape or automate requests to the site, or use FrankPass for any malicious, fraudulent, or unlawful purpose.</li>
+ <li><strong>Intellectual Property:</strong> FrankPass is the intellectual property of Master Manikant Yadav. Personal use is permitted. Redistribution, republishing, or commercial resale under a different name is strictly prohibited without written permission.</li>
+ <li><strong>Modifications:</strong> We reserve the right to update these terms at any time. Continued use of FrankPass after any changes constitutes acceptance of the updated terms.</li>
+ </ul>
+ </div>
+ </details>
+
+ <!-- ── 3. Limited Liability & Disclaimer ── -->
+ <details class="faq-item" id="disclaimer">
+ <summary>
+ <span style="display:flex;align-items:center;gap:0.65rem">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+ 3. Legal Disclaimer &amp; Limitation of Liability
+ </span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <h2 style="color:var(--accent);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Security is a Shared Responsibility</h2>
+ <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.6rem">
+ <li><strong>No Guarantee of Absolute Security:</strong> While FrankPass generates mathematically strong passwords using industry-standard cryptographic primitives (PBKDF2 with HMAC-SHA512, 1,000,000 iterations), no security system is 100% impenetrable. Human error - such as disclosing your Secret Key in a phishing attack, using a weak Secret Key, or operating on a compromised device - is outside our control and responsibility.</li>
+ <li><strong>Limitation of Liability:</strong> Under no circumstances shall FrankPass, its founder Master Manikant Yadav, or FrankBase Digital be held liable for any data breaches, financial losses, account lockouts, or unauthorized access to your personal accounts arising from use of this tool. You use FrankPass as a mathematical utility, at your own discretion and risk.</li>
+ <li><strong>Educational Content:</strong> The ebooks, masterclasses, and written guides provided by FrankPass are for educational purposes only, to help you build stronger digital security habits. They do not constitute formal legal advice, IT enterprise consulting, or professional security certification.</li>
+ <li><strong>"As-Is" Service:</strong> FrankPass is provided "as is" without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.</li>
+ </ul>
+ </div>
+ </details>
+
+ <!-- ── 4. Refund Policy ── -->
+ <details class="faq-item" id="refunds">
+ <summary>
+ <span style="display:flex;align-items:center;gap:0.65rem">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+ 4. Payments &amp; Refund Policy
+ </span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <h2 style="color:var(--accent);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">All Sales Final on Digital Products</h2>
+ <p>Because FrankPass Pro licence keys and digital products (ebooks, guides, masterclasses) are delivered immediately and contain proprietary content that becomes accessible upon delivery, <strong>all sales are final</strong>. We do not offer refunds once a licence key has been issued or a digital product has been accessed or downloaded.</p>
+ <p style="margin-top:0.75rem"><strong>Technical Issues:</strong> If you experience a technical problem receiving your licence key or digital product, contact us immediately via <a href="mailto:support@frankpass.com">support@frankpass.com</a> or <a href="mailto:connect@mastermanikant.com">connect@mastermanikant.com</a>. Our support team will manually deliver your purchase.</p>
+ <p style="margin-top:0.75rem"><strong>Payment Processing:</strong> Payments are processed by Dodo Payments. FrankPass does not store, process, or have access to your payment card details at any time.</p>
+ <p style="margin-top:0.75rem"><strong>Chargebacks:</strong> Initiating a fraudulent chargeback for a product you have accessed constitutes fraud. We will dispute all fraudulent chargebacks with full documentation.</p>
+ </div>
+ </details>
+
+  <!-- ── 5. Extension & Software Licence ── -->
+  <details class="faq-item" id="licence">
+  <summary>
+  <span style="display:flex;align-items:center;gap:0.65rem">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  5. Extension &amp; Software Licence Terms
+  </span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <h2 style="color:var(--accent);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Software Licensing Standards</h2>
+  <p><strong>Extension Licence:</strong> A FrankPass Pro licence key is issued for personal and professional hardware use. Each licence key activates the extension strictly on 1 physical machine bound to its cryptographic hardware fingerprint. Licences are strictly non-transferable between machines, devices, or motherboards. No licence reassignment or transfer service is provided. You may not distribute or maliciously tamper with your licence key. Misuse of a licence key results in immediate revocation without refund.</p>
+  </div>
+  </details>
+
+     <!-- ── 6. Security Scope ── -->
+    <details class="faq-item" id="security" style="border-color:rgba(16,185,129,0.25)">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          6. Security Architecture &amp; Scope
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:var(--success);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">What FrankPass Protects - and What It Doesn't</h2>
+        <p><strong>What FrankPass secures:</strong> The password generation and storage layer. By storing nothing, we eliminate the most common attack vector - server-side breaches. FrankPass uses PBKDF2 with HMAC-SHA512 at 1,000,000 iterations, running exclusively via the browser-native Web Cryptography API. These are NIST-approved, industry-standard cryptographic primitives. No custom or proprietary cryptography is used.</p>
+        <p style="margin-top:0.75rem"><strong>What FrankPass cannot protect against:</strong> Keyloggers or malware on your local device; phishing attacks where you voluntarily enter your Secret Key on a fake website; shoulder surfing; a weak or guessable Secret Key; browser extensions with malicious permissions; or any attack that occurs after you copy and paste your generated password.</p>
+        <p style="margin-top:0.75rem"><strong>Responsible Disclosure:</strong> If you discover a security vulnerability in FrankPass, please report it responsibly via email to <a href="mailto:connect@mastermanikant.com">connect@mastermanikant.com</a> before making any public disclosure. We take security reports seriously and will respond promptly.</p>
+        <p style="margin-top:0.75rem">Want to understand the cryptographic details in full? <a href="/en/docs#security-model">Read the Security Model chapter in our documentation &rarr;</a></p>
+      </div>
+    </details>
+
+    <!-- ── 7. Statutory Compliance & Grievance Redressal (DPDP Act 2023 / IT Act / GDPR) ── -->
+    <details class="faq-item" id="compliance">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          7. Statutory Compliance, DPDP Act 2023 &amp; Grievance Redressal
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:var(--accent);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Zero-Data Statutory Exemption &amp; Grievance Officer</h2>
+        <p><strong>Digital Personal Data Protection (DPDP) Act 2023 &amp; GDPR Exemption:</strong> FrankPass does not process, store, index, or transmit personal data on any server. Because zero personal data is collected or retained, FrankPass operates under full statutory exemption from server-side data breach obligations. Your device is the sole processing unit.</p>
+        <p style="margin-top:0.75rem"><strong>Information Technology Act, 2000 (India):</strong> This service is provided as a pure mathematical client-side utility under Section 79 of the IT Act with strict limited liability protections.</p>
+        <p style="margin-top:0.75rem"><strong>Grievance &amp; Legal Officer:</strong> For statutory notices, IP inquiries, or legal concerns, reach our executive legal desk directly at: <a href="mailto:connect@mastermanikant.com">connect@mastermanikant.com</a> (Executive Desk of Master Manikant Yadav). All inquiries are responded to within 48 business hours.</p>
+      </div>
+    </details>
+
+    <!-- ── 8. Ethical Sponsorship Transparency & Future Roadmap Notice ── -->
+    <details class="faq-item" id="sponsorship" style="border-color:rgba(16,185,129,0.25)">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M12 22v-9"/><path d="M12 13a5 5 0 0 0 5-5c0-4-5-6-5-6s-5 2-5 6a5 5 0 0 0 5 5z"/></svg>
+          8. Ethical Sponsorship Transparency &amp; Future Roadmap Notice
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:var(--success);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">100% Truth &amp; Transparency in Sponsorship Governance</h2>
+        <p>In accordance with our strict ethical governance standards (Rule 14: 100% Truth, Transparency &amp; Non-Exaggeration), we disclose the full operational terms of our Green Sponsorship Hub (<a href="/en/about-us">/about-us.html</a>):</p>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem">
+          <li><strong>Planned Future Launch Status:</strong> The FrankPass Green Computing Sponsorship Program is currently in its architectural preview phase and is planned for an official public launch in a future release. Active monetary onboarding is currently postponed for strategic alignment.</li>
+          <li><strong>Sponsor &ne; Customer Invariant:</strong> Sponsorship provides ethical ESG brand visibility and green computing attribution. It does <em>not</em> grant free Pro software licenses, keys, or privileged cryptographic access. All software licenses are sold separately on <a href="https://store.frankbase.com" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600">store.frankbase.com</a>.</li>
+          <li><strong>Strict Moral Blocklist:</strong> FrankPass rejects 100% of sponsorship from gambling/betting, cryptocurrency/NFTs, political parties/campaigns, predatory payday loans, adult content, spyware/data brokers, and tobacco products.</li>
+          <li><strong>Official Launch Announcements:</strong> When sponsorship onboarding officially opens, public announcements will be broadcast via our official social channels (<a href="https://x.com/frankpasshq" target="_blank" rel="nofollow noopener noreferrer">@frankpasshq</a>) and our spam-free <a href="https://whatsapp.com/channel/0029VbBvVfqLNSa2At2Shf2z" target="_blank" rel="nofollow noopener noreferrer">WhatsApp Channel</a> (where personal phone numbers remain 100% hidden).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ── 9. Transparent Refund & Hardware Silicon Licensing Policy ── -->
+    <details class="faq-item" id="refund-policy" style="border-color:rgba(59,130,246,0.25)">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="2" width="18" height="18" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          9. Transparent Refund Policy &amp; Silicon Hardware Binding
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:var(--accent-light);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Try Before You Buy &amp; Strict No-Refund Policy</h2>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem">
+          <li><strong>Free 30-Day Offline Trial Before Purchase:</strong> We offer a 100% free, full-feature 30-day offline trial via <a href="https://store.frankbase.com/frankpasspro-extension-trial" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600">store.frankbase.com/frankpasspro-extension-trial</a> without requiring an email, phone number, or payment card. All users are expected to test full compatibility before buying.</li>
+          <li><strong>Strict No-Refund Policy:</strong> Because an unrestricted 30-day free offline trial is provided to evaluate every feature before purchase, all software license sales are final and strictly non-refundable once activated.</li>
+          <li><strong>1 Key = 1 Physical Device Only (Hardware-Locked):</strong> Each license key is cryptographically locked to the user's physical computer hardware fingerprint. Licenses are strictly non-transferable between machines, and no free license reassignment or free machine transfer is supported under any condition.</li>
+          <li><strong>50% Once-in-a-Lifetime Replacement Token:</strong> Customers whose computer is damaged, motherboard replaced, or who upgrade to a new workstation automatically qualify for a 50% OFF Replacement License ($13). Each original order certificate includes a unique, one-time replacement token (e.g. <code>FP-REPLACE-XXXX</code>) redeemable strictly once in a lifetime on store.frankbase.com. Upon redemption, the token is permanently burned and no subsequent replacement token is issued with the discounted pass.</li>
+          <li><strong>100% Password Portability (Zero Data Loss):</strong> Even if you change computers, your generated passwords remain 100% identical and recoverable across any device via your Master Secret Key, platform name, and encrypted JSON backup export.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ── 10. Official Support Desk & Executive Contact Desk ── -->
+    <details class="faq-item" id="contact-desk" style="border-color:rgba(168,85,247,0.25)">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          10. Official Support Desk &amp; Compliance Inquiries
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:#a855f7;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Direct Domain Routing &amp; Fast Response SLA</h2>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem">
+          <li><strong>Customer &amp; Technical Support:</strong> <a href="mailto:support@frankbase.com" style="color:var(--accent-light);font-weight:600">support@frankbase.com</a> (Response within 24 business hours).</li>
+          <li><strong>Founder &amp; Executive Desk:</strong> <a href="mailto:connect@mastermanikant.com" style="color:var(--accent-light);font-weight:600">connect@mastermanikant.com</a>.</li>
+          <li><strong>Legal, Privacy &amp; Grievance Redressal:</strong> <a href="mailto:legal@frankpass.com" style="color:var(--accent-light);font-weight:600">legal@frankpass.com</a>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ── 11. External Links, Ecosystem Websites & Public Rating Platforms ── -->
+    <details class="faq-item" id="external-links" style="border-color:rgba(14,165,233,0.25)">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          11. External Links, Ecosystem Websites &amp; Public Rating Platforms
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:#0ea5e9;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Simple, Transparent External Navigation Policy</h2>
+        <p>FrankPass is designed to be a completely self-contained mathematical tool. However, we occasionally link to our own official ecosystem sites and trusted external platforms. Here is exactly how that works:</p>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.6rem">
+          <li><strong>Ecosystem Network Sites:</strong> Links pointing to our sister platforms (such as <a href="https://mastermanikant.com" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600">mastermanikant.com</a>, <a href="https://store.frankbase.com" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600">store.frankbase.com</a>, <a href="https://frankbase.com" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600">frankbase.com</a>, and <a href="https://news.frankbase.com" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600">news.frankbase.com</a>) are owned and operated by Master Manikant Yadav. All software license transactions for FrankPass operate on our strict No-Refund policy following the 30-day unrestricted free offline trial, backed by silicon hardware licensing rules.</li>
+          <li><strong>Public Rating &amp; Review Platforms:</strong> We may link to independent third-party review platforms (such as Trustpilot, Product Hunt, Chrome Web Store) and official community hubs (such as X/Twitter polls, LinkedIn, YouTube, and GitHub Discussions). In strict adherence to our Truth in Advertising policy, we never buy fake ratings, sponsor fake reviews, or incentivize dishonest feedback.</li>
+          <li><strong>Third-Party Privacy &amp; Data Collection:</strong> When you navigate to an external website or participate in a public social media poll, you leave the zero-data FrankPass sandbox. The privacy policy, cookies, and data terms of that specific third-party platform will apply to any feedback or personal data you choose to submit there.</li>
+          <li><strong>Secure Outbound Navigation:</strong> All external links on FrankPass are explicitly marked with outbound indicators and open with modern security headers (<code>rel="noopener noreferrer"</code>) to guarantee that the destination page cannot access or inspect your current browser session.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ── 12. Master Key Irrecoverability, Indemnification & Governing Law ── -->
+    <details class="faq-item" id="liability-indemnification" style="border-color:rgba(245,158,11,0.25)">
+      <summary>
+        <span style="display:flex;align-items:center;gap:0.65rem">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          12. Master Key Irrecoverability, Indemnification &amp; Governing Law
+        </span>
+        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-body">
+        <h2 style="color:#f59e0b;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.75rem">Zero-Knowledge User Responsibility &amp; Legal Protection</h2>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.6rem">
+          <li><strong>Master Key Irrecoverability Disclaimer:</strong> FrankPass operates on a 100% stateless, zero-knowledge cryptographic architecture. We never store, transmit, or have access to your Master Key, Secret Key, or derived passwords. If you forget or lose your Master Key, Secret Key, or exact input parameters, password recovery is mathematically impossible and neither FrankBase Digital nor Master Manikant Yadav bears any liability for lost access or data.</li>
+          <li><strong>Indemnification:</strong> You agree to indemnify, defend, and hold harmless Master Manikant Yadav, FrankBase Digital, and contributors from any claims, damages, losses, or legal expenses arising out of your misuse of the software, violation of these terms, or failure to safeguard your local device and Master Key.</li>
+          <li><strong>Governing Law &amp; Jurisdiction:</strong> These terms and any disputes arising from the use of FrankPass shall be governed by and construed in accordance with the laws of India, with exclusive jurisdiction vested in the competent courts of Bihar, India, unless resolved earlier through mutual arbitration.</li>
+          <li><strong>Copyright &amp; Open-Source Notice:</strong> Copyright &copy; 2026 Master Manikant Yadav / FrankBase Digital. Core cryptographic reference code is governed by the repository's <code>LICENSE</code> file; brand trademarks, UI assets, and commercial Pro extensions remain proprietary.</li>
+        </ul>
+      </div>
+    </details>
+
+    </div>
+
+  <!-- Back CTA -->
+ <div style="margin-top:3rem;text-align:center">
+ <a href="/" class="btn-primary" aria-label="Return to the FrankPass generator">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+ Back to Generator
+ </a>
+ <span style="margin:0 1rem;color:var(--border)">|</span>
+ <a href="/en/about-us#contact" class="btn-ghost" aria-label="Contact FrankPass">Contact Us</a>
+ </div>
+
+ <!-- Legal footer note -->
+ <div style="margin-top:2.5rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--border);border-radius:12px;font-size:0.78rem;color:var(--text-muted);line-height:1.6;text-align:center">
+ FrankPass and all associated content, UI design, and intellectual property are the property of Master Manikant Yadav / FrankBase Digital. Personal use is permitted. Unauthorized reproduction, redistribution, or commercial use of any part of this site or its tools without express written permission is strictly prohibited and will be pursued legally.
+ </div>
+ </div>
+</section>
+
+</main>
+
+<!-- Footer - no mobile bottom nav on this page -->
+<div id="site-footer"></div>
+
+<script src="/js/frankpass-config.js?v=5.0.1"></script>
+<script src="/js/footer.min.js?v=5.0.1"></script>
+<script>
+/* ── Header scroll ── */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+/* ── Hamburger ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+ const isOpen = mobileMenu.classList.toggle('open');
+ hamburger.classList.toggle('open', isOpen);
+ hamburger.setAttribute('aria-expanded', String(isOpen));
+});
+
+/* ── One-open-at-a-time accordion ── */
+const items = document.querySelectorAll('.faq-item');
+items.forEach(item => {
+ item.addEventListener('toggle', () => {
+ if (item.open) {
+ items.forEach(other => {
+ if (other !== item && other.open) other.open = false;
+ });
+ }
+ });
+});
+</script>
+
+
+<!-- Sticky Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+  <a href="/" class="mob-nav-item" aria-label="Home">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="/en/get-started" class="mob-nav-item" aria-label="Get Started with FrankPass">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+    <span>Get Started</span>
+  </a>
+  <a href="/en/pricing" class="mob-nav-item" aria-label="Get Pro">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>Pro</span>
+  </a>
+  <a href="/en/faq" class="mob-nav-item" aria-label="FAQ">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>FAQ</span>
+  </a>
+  <a href="/en/profile" class="mob-nav-item" aria-label="Profile">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profile</span>
+  </a>
+</nav>
+</body>
+</html>
+
+
+

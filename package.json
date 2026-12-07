@@ -2,7 +2,7 @@
   "name": "frankpass",
   "version": "5.0.1",
   "description": "Stateless & Offline Zero-Knowledge Password Generator",
-  "main": "frankpass-core.js",
+  "main": "public/js/frankpass-core.js",
   "scripts": {
     "test": "node scripts/ci_gatekeeper.js"
   },

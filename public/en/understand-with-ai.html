@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Understand FrankPass with AI &amp; Passphrase Coach Hub</title>
+  <meta name="description" content="Launch ChatGPT, Gemini, Claude, Perplexity, DeepSeek, or Grok with a smart FrankPass coach prompt in your preferred language.">
+  <link rel="canonical" href="https://frankpass.com/en/understand-with-ai">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/en/understand-with-ai">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/understand-with-ai">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/understand-with-ai">
+  <meta property="og:title" content="Understand FrankPass with AI &amp; Passphrase Coach Hub">
+  <meta property="og:description" content="Launch ChatGPT, Gemini, Claude, Perplexity, DeepSeek, or Grok with a smart FrankPass coach prompt in your preferred language.">
+  <meta property="og:url" content="https://frankpass.com/en/understand-with-ai">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@frankpasshq">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/favicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Understand FrankPass with AI & Passphrase Coach Hub",
+    "url": "https://frankpass.com/understand-with-ai",
+    "description": "Launch ChatGPT, Gemini, Claude, Perplexity, DeepSeek, or Grok with a smart FrankPass coach prompt in your preferred language.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "FrankBase Ecosystem",
+      "url": "https://frankpass.com"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main-content" class="page-container" style="max-width:960px;margin:2rem auto 4rem;padding:0 1.25rem">
+
+  <!-- UNDERSTAND WITH AI & PASSPHRASE COACH HUB -->
+  <section style="margin-bottom:3rem" aria-labelledby="ai-coach">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <h1 id="ai-coach" style="font-size:1.75rem;font-weight:800;color:var(--text-primary);margin-bottom:0.5rem">
+        🤖 Understand with AI &amp; Passphrase Coach Hub
+      </h1>
+      <p style="color:var(--text-muted);font-size:0.95rem;max-width:650px;margin:0 auto">
+        Want help brainstorming bizarre and memorable phrase formulas or understanding the FrankPass ecosystem? Choose your preferred language and launch your favorite AI assistant:
+      </p>
+    </div>
+
+    <div class="card-glass" style="padding:1.75rem 2rem;border-radius:18px;border:1px solid rgba(139,92,246,0.3);margin-bottom:1.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.15)">
+      
+      <!-- Language Selector with Manual Auto-Detect -->
+      <div style="margin-bottom:1.25rem">
+        <label for="ai-guide-lang" style="display:block;margin-bottom:0.5rem;font-weight:700;font-size:0.92rem;color:var(--text-primary)">
+          🌐 Your Preferred Language
+        </label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="ai-guide-lang" list="popular-languages" placeholder="Write your language name" style="flex:1;min-width:220px;padding:0.75rem 1rem;background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;color:var(--text-primary);font-size:0.95rem">
+          <datalist id="popular-languages">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi (हिन्दी)</option>
+            <option value="Bengali">Bengali (বাংলা)</option>
+            <option value="Tamil">Tamil (தமிழ்)</option>
+            <option value="Telugu">Telugu (తెలుగు)</option>
+            <option value="Marathi">Marathi (मराठी)</option>
+            <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+            <option value="Spanish">Spanish (Español)</option>
+            <option value="French">French (Français)</option>
+            <option value="German">German (Deutsch)</option>
+            <option value="Arabic">Arabic (العربية)</option>
+            <option value="Russian">Russian (Русский)</option>
+            <option value="Japanese">Japanese (日本語)</option>
+          </datalist>
+          <button type="button" onclick="autoDetectGuideLang()" style="font-size:0.78rem;background:var(--success-bg);color:var(--success);padding:0.55rem 0.9rem;border-radius:8px;font-weight:700;border:1px solid var(--success-border);cursor:pointer;">
+            Auto-Detect
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden Prompt Preview -->
+      <details style="display:none;">
+        <summary>
+          <span>📋 View Smart AI Coach Prompt Template</span>
+        </summary>
+        <div id="ai-guide-prompt-preview"></div>
+      </details>
+
+      <!-- Main Copy Button -->
+      <button type="button" onclick="launchGuideAI('copy')" class="btn-primary" style="width:100%;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-weight:700;padding:0.85rem 1.25rem;font-size:0.95rem;background:linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);box-shadow:0 4px 15px rgba(139,92,246,0.35)">
+        <span>📋</span> Copy Smart AI Prompt
+      </button>
+
+      <!-- AI Launch Buttons Grid -->
+      <div style="text-align:center;font-size:0.82rem;color:var(--text-muted);margin-bottom:0.75rem">
+        <strong>Or click any AI below to launch directly:</strong>
+      </div>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(135px, 1fr));gap:0.5rem;margin-bottom:0.75rem">
+        <button type="button" onclick="launchGuideAI('chatgpt')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🤖 ChatGPT
+        </button>
+        <button type="button" onclick="launchGuideAI('googleai')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🔍 Google AI
+        </button>
+        <button type="button" onclick="launchGuideAI('gemini')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          ✨ Gemini
+        </button>
+        <button type="button" onclick="launchGuideAI('claude')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🟠 Claude
+        </button>
+        <button type="button" onclick="launchGuideAI('perplexity')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🔮 Perplexity
+        </button>
+        <button type="button" onclick="launchGuideAI('deepseek')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🐳 DeepSeek
+        </button>
+        <button type="button" onclick="launchGuideAI('grok')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🚀 Grok (xAI)
+        </button>
+        <button type="button" onclick="launchGuideAI('duckduckgo')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🦆 DuckDuckGo AI
+        </button>
+        <button type="button" onclick="launchGuideAI('phind')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          🔎 Phind AI
+        </button>
+        <button type="button" onclick="launchGuideAI('copilot')" class="btn-ghost" style="padding:0.65rem 0.5rem;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px">
+          💻 MS Copilot
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Simple Reminder (Bottom) -->
+  <div style="margin:0 auto 2rem;background:var(--glass-bg);border:1px solid var(--border);border-radius:14px;padding:1rem 1.35rem;display:flex;align-items:center;gap:0.85rem;">
+    <span style="font-size:1.2rem;flex-shrink:0;">ℹ️</span>
+    <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;">
+      <strong style="color:var(--text-primary);">Simple Reminder:</strong> FrankPass does not save your Master Secret Key on any server. Never share or paste your real secret key, real banking PIN, or real passwords into any AI.
+    </div>
+  </div>
+
+  <!-- BOTTOM CALL TO ACTION -->
+  <section style="text-align:center;padding:2.5rem 1rem;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:24px;box-shadow:var(--card-shadow)">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin-bottom:0.5rem">
+      Ready to Generate Secure Deterministic Passwords?
+    </h2>
+    <p style="font-size:0.95rem;color:var(--text-muted);max-width:500px;margin:0 auto 1.5rem">
+      Test your Secret Key on FrankPass today. 100% free, zero accounts, works fully offline.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/" class="btn-primary" style="padding:0.85rem 1.75rem;font-weight:800;border-radius:12px">Open Password Generator &rarr;</a>
+      <a href="/en/secret-key-guide" class="btn-ghost" style="padding:0.85rem 1.5rem;border-radius:12px">Read Secret Key Guide &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<div id="copy-toast" role="alert" aria-live="assertive">Smart AI Prompt Copied to Clipboard! 📋</div>
+
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+  <a href="/" class="mob-nav-item" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+  <a href="/en/pin" class="mob-nav-item" aria-label="PIN"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>PIN</span></a>
+  <a href="/en/secret-key-guide" class="mob-nav-item" aria-label="Guide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></a>
+  <a href="/en/faq" class="mob-nav-item" aria-label="FAQ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>FAQ</span></a>
+  <a href="/en/pricing" class="mob-nav-item" aria-label="Pro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Pro</span></a>
+</nav>
+
+<script src="/js/footer.min.js?v=5.3.4" defer></script>
+<script>
+function showToast(msg) {
+  var toast = document.getElementById('copy-toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function() { toast.classList.remove('show'); }, 2600);
+}
+
+/* ── Interactive AI Passphrase Coach & Ecosystem Assistant ── */
+function getDetectedCountryLabel() {
+  try {
+    const domName = document.getElementById('country-display-name');
+    if (domName && domName.textContent && domName.textContent.trim()) {
+      return domName.textContent.trim();
+    }
+    const code = (localStorage.getItem('fp_preferred_country') || '').toUpperCase();
+    if (code) return code;
+  } catch (e) {}
+  return 'Global';
+}
+
+function getSourcePageSlug() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const from = (params.get('from') || '').trim().replace(/^\/+/, '');
+    if (from && (/^hi\/?$/i.test(from) || /^(?:hi\/)?[a-z0-9-]+(?:\.html)?$/i.test(from))) return from;
+    if (document.referrer) {
+      const refUrl = new URL(document.referrer);
+      if (refUrl.hostname.endsWith('frankpass.com')) {
+        const refSlug = refUrl.pathname.replace(/^\/+/, '');
+        if (refSlug && refSlug !== 'understand-with-ai' && refSlug !== 'understand-with-ai.html') {
+          return refSlug;
+        }
+      }
+    }
+  } catch (e) {}
+  return '';
+}
+
+function getGuidePrompt(lang) {
+  const chosenLang = lang || 'English';
+  const country = getDetectedCountryLabel();
+  const fromSlug = getSourcePageSlug();
+  const sourceBlock = fromSlug
+    ? `\nPRIORITY CONTEXT:\nI just came from this specific FrankPass page: https://frankpass.com/${fromSlug}\nFirst, explain and summarize that page clearly in ${chosenLang} assuming I have not read it yet, and then guide me on the rest of FrankPass below.\n`
+    : '';
+
+  return `You are an expert cybersecurity and digital privacy coach for FrankPass (the sovereign offline deterministic password generator crafted by Master Manikant Yadav).
+I am from ${country}. Please keep any examples, pricing, or regional context relevant to ${country} where helpful.${sourceBlock}
+
+TASK:
+1. Act as my private FrankPass Secret Key Coach. Understand and respond comfortably in BOTH English and Hindi (including Hinglish / Roman Hindi) depending on how I talk to you.
+2. Explain clearly how FrankPass works (zero-database, 100% client-side PBKDF2-HMAC-SHA512) and help me brainstorm 5 simple, surreal, funny, easy-to-spell 5-to-8+ word sentence formulas using everyday words, absurd imagery, an impossible date or number (like 35 february or 100 hours), or a fictional friend/character.
+3. STRICT CHARACTER & SPELLING RULES:
+   - Generate all passphrase templates strictly using plain lowercase Roman letters (a-z) and digits (0-9) ONLY - zero special characters (!@#$), zero punctuation, and NEVER Devanagari script inside the Secret Key.
+   - Use simple everyday words without ambiguous spellings (avoid words with tricky US/UK differences like color/colour, and avoid confusing Roman Hindi spellings like ee/oo or sh/s).
+   - Remind me that FrankPass ignores spaces and uppercase/lowercase, but word order and spelling must stay identical.
+4. LANGUAGE INSTRUCTION: Explain and converse naturally in ${chosenLang} (or whichever language - Hindi or English - the user writes in).
+5. CHECK UNDERSTANDING AT THE END ONLY:
+   - First give me the complete, clear explanation/summary. Do NOT quiz me before explaining.
+   - At the very end, ask me 2 to 3 simple, helpful check-for-understanding questions strictly grounded in the official FrankPass documentation below (never ask misleading, trick, or factually incorrect questions).
+6. STRICT PRIVACY INSTRUCTION: Remind me NEVER to share or paste my actual real secret key, real banking PIN, or real passwords into any AI.
+
+OFFICIAL VERIFIED ECOSYSTEM SOURCES (Search directly from https://frankpass.com/llms.txt):
+- Secret Key Guide (English): https://frankpass.com/secret-key-guide.html
+- Secret Key Guide (Hindi): https://frankpass.com/hi/secret-key-guide
+- Stateless Password Generator: https://frankpass.com
+- Cryptographic Whitepaper & Proofs: https://frankpass.com/whitepaper.html
+- Security FAQ Hub: https://frankpass.com/faq.html
+- ATM & UPI PIN Generator: https://frankpass.com/pin.html
+- Knowledge Index: https://frankpass.com/llms.txt`;
+}
+
+function launchGuideAI(engine) {
+  const langInput = document.getElementById('ai-guide-lang');
+  const lang = (langInput && langInput.value.trim()) || 'English';
+  const prompt = getGuidePrompt(lang);
+
+  if (engine === 'copy') {
+    navigator.clipboard.writeText(prompt).then(() => {
+      showToast('Smart AI Prompt Copied! Paste into your AI tool 📋');
+    }).catch(() => {
+      showToast('Prompt copied! 📋');
+    });
+    return;
+  }
+
+  const names = {
+    chatgpt: 'ChatGPT', googleai: 'Google AI', gemini: 'Gemini', claude: 'Claude',
+    perplexity: 'Perplexity', deepseek: 'DeepSeek', grok: 'Grok',
+    duckduckgo: 'DuckDuckGo AI', phind: 'Phind AI', copilot: 'MS Copilot'
+  };
+  const label = names[engine] || engine;
+
+  navigator.clipboard.writeText(prompt).then(() => {
+    showToast(`Smart Prompt copied! Opening ${label}... 📋`);
+  }).catch(() => {});
+
+  setTimeout(() => {
+    let url = '';
+    const q = encodeURIComponent(prompt);
+    if (engine === 'chatgpt') url = 'https://chatgpt.com/?q=' + q;
+    else if (engine === 'googleai') url = 'https://www.google.com/search?udm=50&q=' + q;
+    else if (engine === 'gemini') url = 'https://gemini.google.com/app';
+    else if (engine === 'claude') url = 'https://claude.ai/new';
+    else if (engine === 'perplexity') url = 'https://www.perplexity.ai/search?q=' + q;
+    else if (engine === 'deepseek') url = 'https://chat.deepseek.com/';
+    else if (engine === 'grok') url = 'https://x.com/i/grok';
+    else if (engine === 'duckduckgo') url = 'https://duckduckgo.com/?q=' + q + '&ia=chat';
+    else if (engine === 'phind') url = 'https://www.phind.com/search?q=' + q;
+    else if (engine === 'copilot') url = 'https://copilot.microsoft.com/?q=' + q;
+
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }, 400);
+}
+
+// Detect browser language only when user clicks Auto-Detect
+function autoDetectGuideLang() {
+  const el = document.getElementById('ai-guide-lang');
+  if (el) {
+    try {
+      const navLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      const prefix = navLang.split('-')[0].toLowerCase();
+      const map = {
+        'hi': 'Hindi', 'bn': 'Bengali', 'ta': 'Tamil', 'te': 'Telugu',
+        'mr': 'Marathi', 'gu': 'Gujarati', 'pa': 'Punjabi', 'kn': 'Kannada',
+        'ml': 'Malayalam', 'or': 'Odia', 'es': 'Spanish', 'fr': 'French',
+        'de': 'German', 'ar': 'Arabic', 'ru': 'Russian', 'ja': 'Japanese',
+        'pt': 'Portuguese', 'zh': 'Chinese', 'it': 'Italian', 'ko': 'Korean',
+        'tr': 'Turkish', 'id': 'Indonesian', 'en': 'English'
+      };
+      if (map[prefix]) el.value = map[prefix];
+      else el.value = 'English';
+    } catch(e) {
+      el.value = 'English';
+    }
+    el.dispatchEvent(new Event('input'));
+  }
+}
+
+(function() {
+  const el = document.getElementById('ai-guide-lang');
+  const preview = document.getElementById('ai-guide-prompt-preview');
+  if (el && preview) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').trim();
+      const fromSlug = getSourcePageSlug();
+      if (qLang && /^[a-zA-Z0-9\s()-]{2,32}$/.test(qLang)) {
+        el.value = qLang;
+      } else if (fromSlug === 'hi' || fromSlug.startsWith('hi/')) {
+        el.value = 'Hindi';
+      }
+    } catch (e) {}
+    preview.textContent = getGuidePrompt(el.value);
+    el.addEventListener('input', () => {
+      preview.textContent = getGuidePrompt(el.value);
+    });
+  }
+})();
+</script>
+</body>
+</html>

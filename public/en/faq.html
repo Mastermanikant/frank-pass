@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+</script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="robots" content="index, follow">
+ <title>FrankPass FAQ - Frequently Asked Questions</title>
+ <meta name="description" content="Answers to every FrankPass question - security architecture, offline use, secret key recovery, domain normalization, variant counter, and more. 25 questions answered.">
+ <link rel="canonical" href="https://frankpass.com/en/faq">
+  <link rel="alternate" hreflang="en" href="https://frankpass.com/en/faq">
+  <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/faq">
+  <link rel="alternate" hreflang="x-default" href="https://frankpass.com/en/faq">
+ <meta property="og:title" content="FrankPass FAQ - Frequently Asked Questions">
+ <meta property="og:description" content="Everything you need to know about how FrankPass keeps you secure - stateless passwords, offline use, key recovery, and more.">
+ <meta property="og:url" content="https://frankpass.com/en/faq">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:site" content="@frankpasshq">
+ <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/favicon.png">
+ <link rel="manifest" href="/manifest.json">
+ <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+
+ <!-- FAQ Schema - Google Featured Snippets -->
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "What is FrankPass (or Frank Pass)?",
+ "acceptedAnswer": { "@type": "Answer", "text": "FrankPass (also referred to as Frank Pass) is a free, stateless, deterministic password and PIN generator created by Master Manikant Yadav. The name combines 'Frank' (representing 100% honesty, zero trackers, and radical transparency) and 'Pass' (for passwords and PINs derived deterministically). It uses PBKDF2-HMAC-SHA512 with 1,000,000 iterations to derive unique passwords on-demand entirely in your browser memory, with zero cloud storage, zero accounts, and zero databases." }
+ },
+ {
+ "@type": "Question",
+ "name": "How is FrankPass different from traditional cloud password vaults?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Traditional password managers store an encrypted database vault on cloud servers, creating a centralized target for attackers. FrankPass stores zero data. Your passwords are re-derived on-demand using deterministic client-side mathematics each time you provide your Secret Key and Site Name. Because there is no database vault, there is nothing to breach." }
+ },
+ {
+ "@type": "Question",
+ "name": "How does FrankPass solve the problem of forgotten ATM and UPI PINs?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Many people create 4-digit or 6-digit ATM and UPI PINs and later forget them, or write them down insecurely. With the FrankPass PIN Generator (/pin.html), you use your existing Master Secret Key and Bank Name (such as SBI ATM or PhonePe) to calculate your numeric PIN. You set that exact calculated PIN when creating your card or UPI PIN at the ATM machine or banking app. Later, you never need to remember or save the PIN anywhere - whenever you need it, simply re-calculate it on FrankPass instantly with pure offline math." }
+ },
+ {
+ "@type": "Question",
+ "name": "What happens if the FrankPass site goes down?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Nothing changes. If you've installed FrankPass as a PWA (Progressive Web App), it operates fully offline via browser-native WebCrypto - even if the domain is unreachable. The algorithm is open, standardized, and fully documented." }
+ },
+ {
+ "@type": "Question",
+ "name": "Is my Secret Key stored anywhere?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Never. Your Secret Key is processed only in your browser's memory and is never transmitted to any server. It is automatically cleared from the input field after 2 minutes of inactivity." }
+ },
+ {
+ "@type": "Question",
+ "name": "Does FrankPass work completely offline?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Yes. Once the page is loaded, you can disconnect your internet completely. The cryptography runs natively inside your browser via the Web Cryptography API. Install it as a PWA for permanent offline access." }
+ },
+  {
+  "@type": "Question",
+  "name": "What if I forget my Secret Key?",
+  "acceptedAnswer": { "@type": "Answer", "text": "FrankPass has no Secret Key recovery mechanism. If the Secret Key is lost, previously derived credentials cannot be regenerated from FrankPass; affected accounts must be reset through their respective services." }
+  },
+ {
+ "@type": "Question",
+ "name": "Is FrankPass open source?",
+ "acceptedAnswer": { "@type": "Answer", "text": "The cryptographic algorithm (/js/frankpass-core.js) uses only Web Cryptography API primitives - PBKDF2 and HMAC-SHA512 - which are open standards. The code is available to inspect. No proprietary or custom cryptography is used." }
+ },
+ {
+ "@type": "Question",
+ "name": "Which browsers does FrankPass support?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Any browser that supports the Web Cryptography API - which includes all modern browsers: Chrome, Firefox, Safari, Edge, Brave, and Samsung Internet. No plugins or extensions are required for the free web generator." }
+ },
+ {
+ "@type": "Question",
+ "name": "Why are prices different for different countries?",
+ "acceptedAnswer": { "@type": "Answer", "text": "FrankPass uses purchasing power parity pricing. Users in India see INR prices that reflect local purchasing power. Prices are detected automatically from your country dropdown selection." }
+ },
+ {
+ "@type": "Question",
+ "name": "What does the Variant counter do?",
+ "acceptedAnswer": { "@type": "Answer", "text": "The Variant is a password rotation tool. If a website forces you to change your password, simply increment the Variant from 1 to 2. This produces a completely new password for that platform without changing your Secret Key." }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I control the password length?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the length slider in Advanced Options to set any length between 8 and 32 characters. The Max preset sets it to 32. For websites with character limits, reduce the length and note that setting for future use." }
+ },
+ {
+ "@type": "Question",
+ "name": "Is the browser extension free, and do I need FrankPass Pro?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Yes! The FrankPass Browser Extension is free to install and use with Instant Guest Mode, featuring automatic domain detection and 1-click password autofill. FrankPass Pro is an optional hardware-bound upgrade that adds optional local encrypted Secret Key profiles (never stores passwords) with 4-digit PIN lock. The core web app and extension guest mode are 100% free." }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I use 1 FrankPass Pro license across multiple browsers, clean profiles, and apps on the same PC?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Yes, absolutely! 1 License Key is bound to your physical computer hardware, not a single browser. On that same PC, you can use the exact same license key across Chrome, Edge, Brave, Firefox, all your isolated Clean Browser Profiles, and the upcoming FrankPass Windows Desktop App with zero extra fees." }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I use just 1 or 2 words as my Secret Key?",
+ "acceptedAnswer": { "@type": "Answer", "text": "We strongly recommend a 5 to 8 word natural passphrase instead. While entering your email as a username provides account isolation and prevents cross-account collision, email addresses are public identifiers. An attacker targeting a known email could attempt offline dictionary attacks on short 1-2 word keys. For maximum cryptographic defense, choose a memorable 5 to 8 word sentence." }
+ },
+ {
+ "@type": "Question",
+ "name": "If a website suffers a data breach, can hackers find my Secret Key?",
+ "acceptedAnswer": { "@type": "Answer", "text": "No. FrankPass uses 1,000,000 PBKDF2 iterations with HMAC-SHA512 and independent domain salting. Due to one-way pre-image resistance and domain context separation, obtaining a password from a breached database gives an attacker zero mathematical leverage to reverse your Master Secret Key or compromise other accounts." }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I use the exact same Secret Key for the FrankPass PIN Generator?",
+ "acceptedAnswer": { "@type": "Answer", "text": "Yes! FrankPass incorporates separate cryptographic context salts for passwords and numeric PINs. Using the same Secret Key for your ATM card or UPI app produces a completely separate 4-digit or 6-digit PIN with zero mathematical overlap." }
+ },
+  {
+  "@type": "Question",
+  "name": "Is FrankPass a Password Manager or a Password Generator, or both?",
+  "acceptedAnswer": { "@type": "Answer", "text": "FrankPass is both. Traditional password managers manage credentials by storing an encrypted vault on cloud servers. FrankPass manages credentials mathematically without saving anything. Because it generates the exact same deterministic password every time using your Secret Key and target platform, you never need to save, sync, or backup a password vault. It completely eliminates the danger of centralized database breaches while functioning as a seamless, zero-vault password manager." }
+  },
+  {
+  "@type": "Question",
+  "name": "You say privacy is a human right: What if I cannot afford $25 for FrankPass Pro?",
+  "acceptedAnswer": { "@type": "Answer", "text": "We believe privacy is a fundamental human right, not a luxury. If you cannot afford the $25 lifetime pass, use our full 30-day free trial. If it keeps you secure, share your honest feedback and experience on X. We will send you a 75% community discount coupon ($6 final price) to ensure cost is never a barrier to your online security." }
+  },
+  {
+  "@type": "Question",
+  "name": "If I share my review of FrankPass publicly on X, won't hackers target me?",
+  "acceptedAnswer": { "@type": "Answer", "text": "No. According to Kerckhoffs's Principle, a secure system remains secure even if everything about the system is public knowledge, as long as the key remains secret. Because FrankPass has zero servers, zero cloud accounts, and zero database vaults, an attacker knowing you use FrankPass gains zero leverage. Without your secret Master Key, no supercomputer on Earth can reverse 1,000,000 PBKDF2 iterations." }
+  },
+  {
+  "@type": "Question",
+  "name": "What happens if frankpass.com domain expires or shuts down in the future?",
+  "acceptedAnswer": { "@type": "Answer", "text": "Your access never stops. FrankPass is an installable PWA that works 100% offline in browser memory without internet. Our permanent Cloudflare mirror (frankpass.pages.dev) never expires, and our complete cryptographic core is open source on GitHub. You can also download our single-file offline HTML generator to a USB drive and regenerate your exact passwords offline forever." }
+  }
+ ]
+ }
+ </script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- HEADER -->
+<!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    <!-- Official Brand Logo -->
+    <a href="/" class="header-logo" aria-label="FrankPass Home">
+      <img src="/icons/logo-key-64.webp" onerror="this.src='/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span class="logo-text"><span>Frank</span>Pass</span>
+    </a>
+
+    <!-- Country Dropdown -->
+    <div class="header-country custom-country-dropdown" aria-label="Select your country">
+      <button id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <img id="country-flag-img" src="/flags/in.png" onerror="this.src='/flags/global.png'" alt="India" width="20" height="15" style="display:inline-block;vertical-align:middle;border-radius:2px;" loading="lazy" decoding="async">
+        <span id="country-display-name">India</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="country-dropdown-panel" role="listbox" aria-label="Country list">
+        <input id="country-search-input" type="search" placeholder="Search country..." autocomplete="off" aria-label="Search for a country">
+        <div id="country-list-scroll"></div>
+      </div>
+    </div>
+    <input type="hidden" id="region" value="India (IN)">
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      
+      <!-- 1. Tools Dropdown -->
+      <div class="nav-dropdown" id="dropdown-tools">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="tools-trigger">
+          Tools <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="tools-trigger" style="min-width:230px;">
+          <a href="/" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚡</span>
+            <span class="dropdown-title">Stateless Generator</span>
+          </a>
+          <a href="/en/random-password-generator" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🎲</span>
+            <span class="dropdown-title">Random Generator</span>
+          </a>
+          <a href="/en/pin" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔢</span>
+            <span class="dropdown-title">PIN Generator</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/en/library" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">⚖️</span>
+            <span class="dropdown-title">Compare All Tools</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Resources Dropdown -->
+      <div class="nav-dropdown" id="dropdown-resources">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" type="button" id="res-trigger">
+          Resources <span class="dropdown-chevron">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
+          <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
+            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-title">Master Library</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📄</span>
+            <span class="dropdown-title">Technical Whitepaper</span>
+          </a>
+          <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-title">Secret Key Guide</span>
+          </a>
+          <a href="/en/faq" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">❓</span>
+            <span class="dropdown-title">Security FAQ</span>
+          </a>
+          <a href="/en/docs" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-title">Documentation</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Pricing Link -->
+      <a href="/en/pricing" class="nav-link" style="font-weight:600;">Pricing</a>
+
+      <!-- 4. Extension Primary CTA Button -->
+      <a href="/en/extension" class="btn-extension-cta" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;font-weight:700;padding:0.45rem 1.05rem;border-radius:10px;box-shadow:0 4px 14px rgba(139,92,246,0.35);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;transition:all 0.2s;">
+        <span>⚡ Get Extension</span> &rarr;
+      </a>
+      
+      <!-- 5. Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile menu navigation">
+  <div class="mobile-section-label">⚡ Tools</div>
+  <a href="/" class="mobile-nav-link"><span>⚡</span> Stateless Generator</a>
+  <a href="/en/random-password-generator" class="mobile-nav-link"><span>🎲</span> Random Generator</a>
+  <a href="/en/pin" class="mobile-nav-link"><span>🔢</span> PIN Generator</a>
+  <a href="/en/library" class="mobile-nav-link"><span>⚖️</span> Compare All Tools</a>
+  
+  <div class="mobile-section-label">📚 Resources &amp; Guides</div>
+  <a href="/en/library" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>🏛️</span> Master Library</a>
+  <a href="/en/whitepaper" class="mobile-nav-link"><span>📄</span> Technical Whitepaper</a>
+  <a href="/en/secret-key-guide" class="mobile-nav-link"><span>🔑</span> Secret Key Guide</a>
+  <a href="/en/faq" class="mobile-nav-link"><span>❓</span> Security FAQ</a>
+  <a href="/en/docs" class="mobile-nav-link"><span>📖</span> Documentation</a>
+
+  <div class="mobile-section-label">💎 Plans &amp; Extension</div>
+  <a href="/en/pricing" class="mobile-nav-link" style="color:var(--accent-light);font-weight:700;"><span>💎</span> Pricing &amp; Plans</a>
+  
+  <button type="button" class="pwa-install-btn btn-primary" style="margin-top:0.85rem;width:100%;text-align:center;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0.75rem 1rem;border-radius:10px;color:var(--text-primary);font-weight:700;cursor:pointer;">
+    <span>📲</span> <span>Install Offline App</span>
+  </button>
+  
+  <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
+</nav>
+
+<main id="main-content">
+
+<!-- ============================================================
+ PAGE HERO
+ ============================================================ -->
+<section class="section" style="padding-bottom:2rem;text-align:center" aria-labelledby="faq-heading">
+ <div class="container" style="max-width:780px">
+ 
+ <div class="section-label" aria-hidden="true">25 questions answered</div>
+ <h1 id="faq-heading">Frequently Asked Questions</h1>
+ <p class="section-desc mt-2">Everything you need to know about how FrankPass keeps your passwords secure - without storing any of them.</p>
+
+
+ </div>
+</section>
+
+<!-- ============================================================
+ FAQ ACCORDION
+ Native <details> + <summary>, one-open-at-a-time via JS
+ ============================================================ -->
+<section class="section-sm" aria-label="FAQ accordion">
+ <div class="container" style="max-width:780px">
+ <div style="display:flex;flex-direction:column;gap:0.75rem" id="faq-list">
+      <!-- ============================================================
+           6 CORE STRATEGIC DETERMINISTIC ARCHITECTURE FAQS
+           ============================================================ -->
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:14px;padding:1rem 1.25rem;margin-bottom:0.75rem;">
+        <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-light);">Featured Strategic Blueprint</span>
+        <h2 style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin:0.25rem 0 0;">Deterministic Password Security: 6 Core Truths</h2>
+      </div>
+
+      <!-- S-Q1 -->
+      <details class="faq-item" id="faq-strategic-1" open>
+        <summary>
+          <span>Is FrankPass a password generator or a password manager?</span>
+          <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          FrankPass is a <strong>cloudless, deterministic password generator and manager</strong>. You don't need a traditional password manager because FrankPass recreates your exact passwords directly from your Master Seed offline without any server dependency. There is no cloud database to sync or maintain. Entering the same Master Seed and Platform Name on any laptop, phone, or computer anywhere in the world always computes the exact same unique password. If you change a variant/counter, entering that same variant in the future gives the exact same variant password. That is why it functions as a Cloudless Password Manager and Deterministic Password Generator.
+        </div>
+      </details>
+
+      <!-- S-Q2 -->
+      <details class="faq-item" id="faq-strategic-2">
+        <summary>
+          <span>How do my passwords match across devices without internet or cloud sync?</span>
+          <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          It is called <strong>Mathematical Re-creation (Deterministic Math)</strong>. Just like 2 + 2 = 4 everywhere in the universe without needing an internet connection, typing the same Master Seed and Platform Name on different devices runs the exact same local cryptographic formula (PBKDF2-HMAC-SHA512). The devices never talk to each other; they independently arrive at the exact same password through pure mathematics.
+        </div>
+      </details>
+
+      <!-- S-Q3 -->
+      <details class="faq-item" id="faq-strategic-3">
+        <summary>
+          <span>What happens if I forget my Master Secret Key? Can FrankPass recover it?</span>
+          <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <strong>No.</strong> Because FrankPass is 100% zero-knowledge and has no central servers, databases, or hidden backdoors, nobody can recover a lost Master Seed. This is why you must choose a memorable passphrase of at least 6 to 8 words that you can easily remember for life.
+        </div>
+      </details>
+
+      <!-- S-Q4 -->
+      <details class="faq-item" id="faq-strategic-4">
+        <summary>
+          <span>Can FrankPass import my existing passwords from Chrome or other cloud password managers?</span>
+          <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          No, because FrankPass does not store arbitrary pre-existing passwords. If you want to switch to FrankPass, the practical solution is: take 15 to 20 minutes to update your primary accounts with fresh, deterministic passwords generated by FrankPass. Alternatively, you can do it gradually whenever a website asks you to update your password. Once your accounts run on FrankPass, you can completely leave vulnerable cloud vaults behind!
+        </div>
+      </details>
+
+      <!-- S-Q5 -->
+      <details class="faq-item" id="faq-strategic-5">
+        <summary>
+          <span>What should I do when a website requires changing my password periodically?</span>
+          <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          You never need to change your Master Seed! Simply open Advanced Options and change the Password Number (Counter) from 1 to any number you like (e.g. 2, 5, 10, or 9999), or pick a Month/Year variant (e.g. Jun 2024, Jan 2026). As long as you remember that simple variation number, you get a fresh unique password for that site!
+        </div>
+      </details>
+
+      <!-- S-Q6 -->
+      <details class="faq-item" id="faq-strategic-6">
+        <summary>
+          <span>Is my password safe from clipboard snooping malware?</span>
+          <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          Active clipboard malware can sniff OS clipboard buffers almost instantaneously, which is why an auto-clear timer alone is not a complete shield against compromised machines. FrankPass provides two robust solutions:
+          <ol style="margin:0.5rem 0 0.5rem 1.25rem;line-height:1.6;">
+            <li><strong>With Browser Extension:</strong> Direct DOM injection fills your password straight into the login field without ever touching the OS clipboard!</li>
+            <li><strong>On the Web App:</strong> Built-in auto-clear timer (choose 15s, 30s, or 60s) wipes your clipboard buffer automatically, while the Master Seed input blocks copying to prevent master credentials from entering clipboard history tools.</li>
+          </ol>
+          <p style="margin:0.5rem 0 0;font-size:0.86rem;color:var(--text-muted);">
+            <strong>Availability &amp; Requests:</strong> FrankPass is currently available on frankpass.com, PWA (Progressive Web App), and the Windows extension. If you need it on more devices or platforms, let us know on X (Twitter) by mentioning <code>@frankpasshq</code> or <code>@mastermanikant</code>!
+          </p>
+        </div>
+      </details>
+
+
+ <!-- Q1 - What is FrankPass? -->
+ <details class="faq-item" id="faq-1">
+ <summary>
+ <span>What is FrankPass (or Frank Pass)?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ FrankPass (often written as <strong>Frank Pass</strong>) is a <strong>stateless, deterministic password and PIN generator</strong> created by Master Manikant Yadav. The name combines <strong>"Frank"</strong> (standing for 100% honesty, zero trackers, and radical transparency) and <strong>"Pass"</strong> (for passwords and PINs derived deterministically). Instead of storing your passwords in a cloud vault, it derives them mathematically each time from three inputs you provide: a platform name, your secret key, and a variant number. It uses PBKDF2 and HMAC-SHA512 with 1,000,000 iterations-running entirely in your browser via the Web Cryptography API. Zero cloud, zero storage, zero accounts. The same inputs always produce the same password deterministically across any standard device.
+ </div>
+ </details>
+
+ <!-- Q2 - vs Traditional Cloud Vaults -->
+ <details class="faq-item" id="faq-2">
+ <summary>
+ <span>How is FrankPass different from traditional cloud password vaults?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ Traditional password managers store an encrypted database vault on cloud servers, creating a centralized target for attackers. <strong>FrankPass stores nothing</strong>. There is no cloud vault to steal, no file to crack, and no database to breach. Your passwords are re-derived mathematically on demand from inputs that never leave your device's memory. The security model is architecturally zero-knowledge.
+ </div>
+ </details>
+
+ <!-- Q-PIN - ATM & UPI PINs -->
+ <details class="faq-item" id="faq-pin-generator">
+ <summary>
+ <span>How does FrankPass solve the problem of forgotten ATM and UPI PINs?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ Many people create 4-digit or 6-digit ATM and UPI PINs and later forget them, or write them down insecurely. With the <a href="/en/pin" style="color:var(--accent-light);text-decoration:underline">FrankPass PIN Generator</a>, you use your existing Master Secret Key and Bank Name (such as SBI ATM or PhonePe) to calculate your numeric PIN. You set that exact calculated PIN when creating your card or UPI PIN at the ATM machine or banking app. Later, you never need to remember or save the PIN anywhere - whenever you need it, simply re-calculate it on FrankPass instantly with pure offline math.
+ </div>
+ </details>
+
+  <!-- Q-Version - Version Updates and Password Stability -->
+  <details class="faq-item" id="faq-version-stability">
+  <summary>
+  <span>If FrankPass updates to a new version (e.g. from v3 to v4), will my old passwords change?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>No, absolutely never.</strong> The core cryptographic password derivation algorithm (PBKDF2 with HMAC-SHA512 at 1,000,000 iterations and Base94 character mapping) is <strong>permanently frozen, immutable, and mathematically constant</strong>. The same platform name and secret key will generate the exact same cryptographic password 10, 20, or 50 years from now. Version numbers (like v3.2.7 &rarr; v3.2.8) only represent frontend design enhancements, dark/light theme contrast refinements, and offline PWA speed optimizations. Your passwords will never change.
+  </div>
+  </details>
+
+
+ <!-- Q3 - Site goes down -->
+ <details class="faq-item" id="faq-3">
+ <summary>
+ <span>What happens if the FrankPass site goes down?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ Nothing changes for you. If you've installed FrankPass as a PWA (tap the install icon in your browser), it works fully offline and permanently - even if this domain expired tomorrow. The algorithm is open, documented, and based entirely on web standards (PBKDF2 + HMAC-SHA512), so it can always be re-implemented by anyone. Your passwords are mathematical outputs, not stored data - they can't disappear because they were never stored.
+ </div>
+ </details>
+
+ <!-- Q4 - Secret Key stored? -->
+ <details class="faq-item" id="faq-4">
+ <summary>
+ <span>Is my Secret Key stored anywhere?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <strong>Never.</strong> Your Secret Key is processed only in your browser's volatile memory and is never transmitted to any server, never written to disk, never logged anywhere. To reinforce this, FrankPass automatically clears the Secret Key input field after 2 minutes of inactivity. No network request is ever made during password generation - you can verify this by opening your browser's network tab before generating a password.
+ </div>
+ </details>
+
+ <!-- Q5 - Offline? -->
+ <details class="faq-item" id="faq-5">
+ <summary>
+ <span>Does FrankPass work completely offline?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <strong>Yes.</strong> Once the page has loaded once, you can disconnect your internet and the generator continues to work perfectly. The entire cryptographic computation happens inside your browser using the Web Cryptography API - no server is contacted during generation. For permanent offline access, install FrankPass as a PWA: look for the install icon in your browser's address bar, or go to your browser menu and choose "Add to Home Screen". After installation, FrankPass works like a native app - no internet required, ever.
+ </div>
+ </details>
+
+ <!-- Q6 - Forget Secret Key? -->
+ <details class="faq-item" id="faq-6">
+ <summary>
+ <span>What happens if I forget my Secret Key?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+  Because FrankPass is <strong>zero-knowledge and stateless</strong>, FrankPass has no Secret Key recovery mechanism. If the Secret Key is lost, previously derived credentials cannot be regenerated from FrankPass; affected accounts must be reset through their respective services. This is why we strongly recommend choosing a Secret Key that is deeply memorable to you - a 5 to 8 word natural sentence or a pattern only you know. Write it down and store the physical copy somewhere extremely secure (like a safe), separate from your devices.
+ </div>
+ </details>
+
+ <!-- Q7 - Open source? -->
+ <details class="faq-item" id="faq-7">
+ <summary>
+ <span>Is FrankPass open source?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ The cryptographic engine uses <strong>only open web standards</strong> - PBKDF2 and HMAC-SHA512 via the browser-native Web Cryptography API. There is no proprietary or custom cryptography. The algorithm is fully transparent and auditable: the entire derivation logic is in <code>frankpass-core.js</code>, which you can inspect in your browser's developer tools. No black boxes. No security through obscurity. The algorithm is documented in full in the <a href="/en/docs">documentation</a>.
+ </div>
+ </details>
+
+ <!-- Q8 - Browser support? -->
+ <details class="faq-item" id="faq-8">
+ <summary>
+ <span>Which browsers and devices does FrankPass support?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ FrankPass works on any browser that supports the Web Cryptography API - which means all modern browsers: <strong>Chrome, Firefox, Safari, Edge, Brave, Samsung Internet, and Opera</strong>, on desktop and mobile. No plugins or extensions are needed for the free web generator. The browser extension (Pro feature) currently supports Chrome, Firefox, Edge, and Brave.
+ </div>
+ </details>
+
+ <!-- Q9 - Country pricing? -->
+ <details class="faq-item" id="faq-9">
+ <summary>
+ <span>Why are prices different for different countries?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ FrankPass uses <strong>purchasing power parity (PPP) pricing</strong> to make the Pro extension accessible globally. Users in India see prices in Indian Rupees (INR) that reflect local purchasing power, while users in other countries see USD pricing. Your country is detected automatically based on your selection in the country dropdown, and the pricing updates immediately. This is the same approach used by platforms like Spotify and Netflix for regional pricing.
+ </div>
+ </details>
+
+ <!-- Q10 - Variant field? -->
+ <details class="faq-item" id="faq-10">
+ <summary>
+ <span>What does the Variant counter do, and when should I use it?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ Think of the Variant as your <strong>Password Number (Rotation Counter 1 to 999)</strong>. The permanent default is 1. Two situations call for changing it: first, if a website forces you to change your password periodically - simply increment the Counter from 1 to 2 (or any number up to 999) to generate a brand-new, secure password for that platform without changing your Secret Key. Second, if you believe your account was compromised - incrementing the Variant immediately invalidates the old password and produces a fresh one. Always remember which Variant number you're using for each platform, since you'll need to match it every time you log in.
+ </div>
+ </details>
+
+ <!-- Q11 - Password length? -->
+ <details class="faq-item" id="faq-11">
+ <summary>
+ <span>Can I control password length, and what if a website rejects my password?</span>
+ <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+ </summary>
+ <div class="faq-body">
+ <strong>Yes.</strong> Use the length slider in Advanced Options to set any length between 8 and 32 characters. The Max preset automatically sets it to 32. If a website rejects your password - some older sites have maximum length limits or prohibit symbols - try these steps in order: first, lower the length slider; second, switch the Profile to "Simple" (alphanumeric, no symbols); third, generate again. <strong>Critically:</strong> note exactly which settings you used, because you must use those same settings every time you log in to that website.
+ </div>
+ </details>
+
+  <!-- Q12 - Free extension & Pro -->
+  <details class="faq-item" id="faq-12">
+  <summary>
+  <span>Is the browser extension free, and do I need FrankPass Pro?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>Yes, the browser extension is 100% free to install and use!</strong><br><br>
+  In <strong>Instant Guest Mode</strong>, the extension automatically detects active website domains and provides <strong>1-click password generation and autofill completely free</strong> with zero storage and zero registration.<br><br>
+  <strong>FrankPass Pro</strong> is an optional upgrade for power users that adds <strong>Optional Local Encrypted Secret Key Profiles</strong> (never stores passwords) with a <strong>4-digit quick PIN lock</strong>, allowing you to save different master keys locally on your computer without re-typing them every session.
+  </div>
+  </details>
+
+  <!-- Q - 1 PC Multiple Browsers & Apps -->
+  <details class="faq-item" id="faq-same-pc-multiple-browsers">
+  <summary>
+  <span>Can I use 1 FrankPass Pro license across multiple browsers, clean profiles, and apps on the same PC?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>Yes, absolutely!</strong> FrankPass Pro licenses are bound directly to your physical computer hardware (Device ID), not restricted to a single browser. On that same PC, your single license key unlocks FrankPass Pro across:<br><br>
+  <ul>
+    <li><strong>All Browsers:</strong> Google Chrome, Microsoft Edge, Brave, Mozilla Firefox, Opera, and Vivaldi.</li>
+    <li><strong>Isolated Clean Profiles:</strong> Multiple separate browser profiles created for online banking, payments, and personal workflows.</li>
+    <li><strong>Native Desktop App:</strong> The upcoming FrankPass Windows Desktop Application on that machine at zero additional cost.</li>
+  </ul>
+  </div>
+  </details>
+
+  <!-- Q - Motherboard Replacement and PC Upgrade -->
+  <details class="faq-item" id="faq-hardware-replacement-migration">
+  <summary>
+  <span>What happens if my motherboard fails or I buy a new computer? Does my license transfer?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>No, licenses do not transfer across different motherboards.</strong> FrankPass Pro operates on a strict 1-PC physical motherboard lock:
+  <ul style="margin:0.5rem 0 0 1.25rem;padding:0;line-height:1.6">
+    <li><strong>Motherboard Locked for Life:</strong> Your license is valid for as long as that physical computer motherboard runs (10, 20, or 50+ years). Reinstalling Windows/macOS, formatting your SSD, or adding RAM does not affect your license. However, a new or replaced motherboard is treated as a new physical machine. Zero free device transfers are provided.</li>
+    <li><strong>50% Once-in-a-Lifetime Replacement Discount:</strong> If your motherboard burns or you upgrade your PC, you qualify for an automatic 50% discount on a single replacement license via your original purchase receipt.</li>
+    <li><strong>Passwords Remain 100% Safe:</strong> The hardware license is bound to the PC, but your passwords and JSON encrypted profiles are completely independent. You can regenerate any password on any device in the world for free using your Master Secret Key.</li>
+  </ul>
+  </div>
+  </details>
+
+  <!-- Q13 - 1-2 words secret key -->
+  <details class="faq-item" id="faq-13">
+  <summary>
+  <span>Can I use just 1 or 2 words as my Secret Key? Is it secure?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>We strongly recommend a 5 to 8 word natural passphrase instead.</strong> While entering your <strong>Email or Username</strong> provides platform isolation and prevents cross-account collisions, an email address is a public identifier. If an adversary knows your email, a short 1-word or 2-word secret key has a very small dictionary search space. 1,000,000 PBKDF2 iterations enforce heavy computational delay on brute-force attempts, but true mathematical security comes from choosing a memorable, surreal <strong>5 to 8 word natural sentence</strong> (such as <code>the blue giraffe ordered hot espresso at dawn</code>).<br><br>
+  <em>💡 Tip:</em> Explore practical passphrase construction rules and 15+ surreal examples in our <a href="/en/secret-key-guide" style="color:var(--accent);font-weight:700">Secret Key Guide &rarr;</a>
+  </div>
+  </details>
+
+  <!-- Q14 - Data breach irreversibility -->
+  <details class="faq-item" id="faq-14">
+  <summary>
+  <span>If a website suffers a data breach, can attackers reverse my Secret Key?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>No.</strong> FrankPass uses 1,000,000 PBKDF2 iterations with HMAC-SHA512 and independent domain salting. Due to cryptographic one-way pre-image resistance and domain context separation, even if an attacker obtains a derived password from a compromised third-party database, they cannot reverse it to discover your Master Secret Key or derive credentials for your other accounts.
+  </div>
+  </details>
+
+  <!-- Q15 - PIN Generator shared key -->
+  <details class="faq-item" id="faq-15">
+  <summary>
+  <span>Can I use the exact same Secret Key for the FrankPass PIN Generator?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>Yes!</strong> FrankPass incorporates completely isolated cryptographic context salts for passwords and numeric PINs. Using the same Secret Key on the <a href="/en/pin" style="color:var(--accent);font-weight:700">FrankPass PIN Generator</a> produces an independent 4-digit or 6-digit PIN with zero cryptographic correlation to your alphanumeric passwords.
+  </div>
+  </details>
+
+  <!-- Q16 - Manager vs Generator -->
+  <details class="faq-item" id="faq-manager-vs-generator">
+  <summary>
+  <span>Is FrankPass a Password Manager or a Password Generator, or both?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>FrankPass is both.</strong> Traditional password managers manage credentials by storing an encrypted vault on remote servers. FrankPass manages credentials mathematically without saving anything. Because it derives the exact same deterministic password every time from your Master Secret Key and target platform, you never need to save, sync, or backup a password vault. It completely eliminates the risk of cloud database breaches while functioning as a seamless zero-vault password manager.
+  </div>
+  </details>
+
+  <!-- Q17 - Affordability and Privacy is a Human Right -->
+  <details class="faq-item" id="faq-affordability-community-discount">
+  <summary>
+  <span>You say privacy is a human right: What if I cannot afford <span class="fp-dynamic-price">$25</span> for FrankPass Pro?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>Privacy is a fundamental human right, not a luxury.</strong> If you cannot afford the <span class="fp-dynamic-price">$25</span> single lifetime pass, use our full 30-day free trial. If it keeps you secure, share your honest feedback and experience on X (Twitter). We will personally send you a <strong>75% community discount coupon ($6 final price)</strong> via direct message so financial hardship never prevents you from accessing world-class cyber defense.
+  </div>
+  </details>
+
+  <!-- Q18 - Threat Model & Kerckhoffs Principle -->
+  <details class="faq-item" id="faq-threat-model-kerckhoffs">
+  <summary>
+  <span>If I share my review of FrankPass publicly on X, won't hackers target me?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>No.</strong> Under Kerckhoffs's Principle (the foundation of modern cryptography), a secure system remains completely secure even if the entire world knows which tool and algorithm you use, provided your key remains secret. Because FrankPass has zero servers, zero user accounts, and zero database vaults, a hacker knowing you use FrankPass gains zero leverage. Without your brain's secret Master Key and version number, no supercomputer on Earth can reverse 1,000,000 PBKDF2-HMAC-SHA512 iterations.
+  </div>
+  </details>
+
+  <!-- Q19 - PWA, Domain Expiration, and GitHub Mirror -->
+  <details class="faq-item" id="faq-permanent-offline-access">
+  <summary>
+  <span>What happens if the frankpass.com domain expires or the company shuts down in 10 years?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>Your access never stops.</strong> You are never locked out:
+  <ul style="margin:0.5rem 0 0 1.25rem;padding:0;line-height:1.6">
+    <li><strong>100% Offline PWA:</strong> FrankPass installs locally as a Progressive Web App that runs entirely offline in browser memory without internet.</li>
+    <li><strong>Permanent Cloudflare Mirror:</strong> Our direct Cloudflare Pages URL (<code>frankpass.pages.dev</code>) never expires with a domain renewal.</li>
+    <li><strong>Open Source & Airgap HTML:</strong> The full cryptographic core is open source on GitHub. You can also download our single-file offline HTML airgap generator to a USB drive and regenerate your exact credentials offline for the next 50 years.</li>
+  </ul>
+  </div>
+  </details>
+
+
+  
+  <!-- Q20 - RAM and System Performance -->
+  <details class="faq-item" id="faq-ram-performance">
+  <summary>
+  <span>Why does FrankPass consume under 50MB of RAM while traditional password managers eat up to 6GB?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  Traditional desktop password managers wrap web code inside Chromium and Electron runtimes, essentially running a second heavy web browser in the background that continuously consumes 1.5 GB to 6.0 GB of RAM. <strong>FrankPass runs directly inside your existing browser engine using native Web Cryptography APIs</strong>. It consumes up to 50 MB of RAM maximum ONLY when you click the extension or press the generation shortcut, and drops to <strong>0 MB idle RAM</strong> when closed. Zero background daemons, zero CPU drain, zero battery loss.
+  </div>
+  </details>
+
+  <!-- Q21 - Smart Normalization & Typo Protection -->
+  <details class="faq-item" id="faq-smart-normalization">
+  <summary>
+  <span>How does FrankPass prevent typo lockouts between mobile keyboards, spaces, and complex URLs?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  The fatal flaw of raw mathematical generators is that a single typo alters the entire cryptographic hash. FrankPass solves this through our proprietary <strong>Smart Input Normalization Engine</strong>:<br><br>
+  <ul>
+    <li><strong>Email &amp; Identifier Normalization:</strong> Accidental leading or trailing spaces are automatically stripped, and all characters are converted to lowercase, preventing mobile keyboard auto-capitalization errors.</li>
+    <li><strong>Platform Dataset &amp; Live Canonical Seed:</strong> FrankPass maintains a large dataset of global platforms. Whether you paste <code>https://retail.onlinesbi.sbi/</code>, <code>sbi.co.in</code>, or <code>State Bank of India</code>, FrankPass automatically resolves it to the canonical seed. This seed is dynamically displayed directly below the platform input field so you always verify the exact mathematical seed being hashed.</li>
+  </ul>
+  </div>
+  </details>
+
+  <!-- Q22 - Periodic Password Rotation & Month Names -->
+  <details class="faq-item" id="faq-rotation-month-names">
+  <summary>
+  <span>What if my employer or bank requires password updates every 90 days? Can I use month names?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>Yes, absolutely.</strong> You are not limited to simple numbers (1, 2, 3). FrankPass allows you to use intuitive rotation tags such as <strong>Jan2026</strong> or <strong>Feb2026</strong>. When an account requires a rotation, simply update the tag. Your core Master Secret Key remains completely unchanged, while the derivation function produces an entirely fresh, mathematically uncorrelated high-entropy password for that specific account.
+  </div>
+  </details>
+
+  <!-- Q23 - Infostealers and Invisible RAM Vault -->
+  <details class="faq-item" id="faq-infostealers-invisible-vault">
+  <summary>
+  <span>How does FrankPass protect against Infostealer malware (RedLine, Vidar, Lumma)?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  Infostealers do not crack AES encryption; they dump unencrypted browser SQLite databases, persistent cookies, and local extension storage files from your physical hard drive. FrankPass utilizes an <strong>Invisible RAM Vault architecture</strong>: credentials exist solely in volatile, temporary JavaScript runtime variables during generation. Because FrankPass never writes credentials to disk files or unencrypted local storage, infostealers scanning your drives find zero credential files to exfiltrate.
+  </div>
+  </details>
+
+  <!-- Q - Threat Model: Endpoint Keyloggers vs Cloud Honeypots -->
+  <details class="faq-item" id="faq-threat-model-keyloggers">
+  <summary>
+  <span>Does FrankPass protect against local hardware keyloggers or an infected operating system?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  <strong>No software or password manager can protect against an actively compromised operating system.</strong> Under an honest, scientific threat model:
+  <ul style="margin:0.5rem 0 0 1.25rem;padding:0;line-height:1.6">
+    <li><strong>What FrankPass Eliminates (100% Protection):</strong> Centralized cloud database breaches (such as legacy cloud vault leaks), server-side employee theft, master sync interception, and mass credential harvesting.</li>
+    <li><strong>What Remains User Responsibility (Endpoint Hygiene):</strong> If an adversary has installed a kernel-level keylogger, Trojan, or screen recorder on your local physical device, they can intercept keystrokes as you type your Master Key. Always keep your local OS updated, avoid untrusted downloads, and use dedicated clean devices or FrankPass Instant Guest Mode on shared machines.</li>
+  </ul>
+  </div>
+  </details>
+
+  <!-- Q24 - Permanent Offline Redundancy -->
+  <details class="faq-item" id="faq-edge-mirror-workers">
+  <summary>
+  <span>What if the internet drops or the frankpass.com domain has an issue? How do I access my passwords?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  FrankPass is built with multi-tier cryptographic permanence:
+  <ul style="margin:0.5rem 0 0 1.25rem;padding:0;line-height:1.6">
+    <li><strong>100% Offline PWA:</strong> If you have installed FrankPass on your desktop or phone, it executes entirely from local Service Worker cache with zero network connection required.</li>
+    <li><strong>Cloudflare Workers Edge Mirror:</strong> You can access our global edge mirror at <a href="https://frankpass.workers.dev" target="_blank" rel="noopener" style="color:var(--accent-light);text-decoration:underline">frankpass.workers.dev</a>, served from 300+ secure data centers worldwide.</li>
+    <li><strong>Immutable Algorithm:</strong> Because the PBKDF2 formula is open and standardized, your passwords are timeless mathematical truths that can never be shut down by any company or server outage.</li>
+  </ul>
+  </div>
+  </details>
+
+  <!-- Q25 - No Paper Sheets / Master Secret Guide -->
+  <details class="faq-item" id="faq-master-secret-creation">
+  <summary>
+  <span>What is the safest way to create and preserve my Master Secret Key without paper backdoors?</span>
+  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="faq-body">
+  True mathematical sovereignty means having zero recovery backdoors and zero paper leaks. Instead of leaving unencrypted paper sheets lying around, we teach you how to formulate an <strong>associative mnemonic Master Secret</strong>. By linking 4 to 6 natural words and numbers from your personal life, you create a passphrase with over 80 bits of mathematical entropy that your biological memory retains effortlessly, yet no GPU dictionary cluster can ever guess. Read our comprehensive <a href="/en/secret-key-guide" style="color:var(--accent-light);font-weight:700;text-decoration:underline">Master Secret Key Guide &rarr;</a> to craft your memorable formula today.
+  </div>
+  </details>
+
+  </div>
+ </div>
+
+ <!-- ── Bottom CTA ── -->
+  <div style="margin-top:3rem;text-align:center;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+  <a href="/en/docs" class="btn-primary" aria-label="Read the FrankPass technical documentation">
+  Read the Docs &rarr;
+  </a>
+  <a href="https://youtube.com/@frankpasshq" class="btn-ghost" target="_blank" rel="nofollow noopener noreferrer" aria-label="Watch video guides on YouTube">
+  Watch on YouTube &rarr;
+  </a>
+  </div>
+    <!-- FAQ: FrankPass Cloudless Sync Architecture -->
+        <!-- FAQ: Can Customer Support Reset My Password or Master Secret Key? -->
+    <details class="faq-item" id="support-recovery-policy">
+      <summary class="faq-question">
+        <span>Can FrankPass Customer Support reset my Master Secret Key if I email them?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p><strong>No. Technically and mathematically, it is 100% impossible.</strong> FrankPass is built on a strict zero-knowledge, zero-database architecture. We operate 0 cloud user databases, 0 account records, and 0 master secret logs. Even if you contact our official support email (<code>connect@mastermanikant.com</code>), no human on Earth, including our founder Master Manikant Yadav, has access to your secret key, your passwords, or your devices.</p>
+        <p>There is no 'Forgot Password' backdoor, because any backdoor that allows support to reset your credentials can also be exploited by hackers or compromised by rogue servers. You have complete mathematical self-custody. We strongly advise writing your Master Secret Key on physical paper and securing it in a physical safe offline.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="cloudless-sync">
+      <summary class="faq-question">
+        <span>What is FrankPass Cloudless Sync and how does it replace traditional cloud sync?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Traditional cloud password managers rely on <strong>Cloud Sync</strong>: whenever you save or update a password on your PC, an encrypted vault file must be transmitted over the internet to centralized cloud servers and downloaded to your other devices. While convenient, this architecture has serious flaws: cloud server outages prevent syncing, offline edits create database merge conflict bugs, and centralized cloud servers create a single point of failure (as demonstrated in major cloud vault security breaches where centralized vault repositories were exfiltrated for offline GPU cracking).</p>
+        <p><strong>FrankPass Cloudless Sync</strong> (designed by Master Manikant Yadav) completely eliminates the cloud from the synchronization equation. Because FrankPass is a deterministic mathematical engine, passwords do not exist in a file or database that needs syncing. Instead, all your devices (phone, laptop, office workstation, or offline PWA) share the exact same cryptographic formula (1,000,000 PBKDF2-HMAC-SHA512 iterations). You only remember your single Master Secret Key. When you rotate a password, you simply change your Password Variation Number (e.g. <code>1</code>, <code>2</code>, or <code>Jan2026</code>). On any device in the world, even in Airplane Mode or during a total global internet outage, entering your Master Secret + Platform + Variation Number calculates the exact identical 16-character password in 0.01 seconds with zero cloud packets, zero sync latency, and zero breach risk.</p>
+      </div>
+    </details>
+
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<!-- Mobile bottom nav -->
+<nav class="mobile-bottom-nav" aria-label="Bottom dock navigation">
+ <a href="/" class="mob-nav-item" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+ <a href="/en/get-started" class="mob-nav-item" aria-label="Get Started"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg><span>Start</span></a>
+ <a href="/en/pricing" class="mob-nav-item" aria-label="Get Pro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Pro</span></a>
+ <a href="/en/faq" class="mob-nav-item active" aria-label="FAQ" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>FAQ</span></a>
+ <a href="/en/profile" class="mob-nav-item" aria-label="Profile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="/js/frankpass-config.js?v=5.0.1"></script>
+<script src="/js/country-data.min.js?v=5.0.1"></script>
+<script src="/js/country-dropdown.min.js?v=5.0.1"></script>
+<script src="/js/footer.min.js?v=5.0.1"></script>
+
+<script>
+/* ── Header scroll ── */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+/* ── Hamburger ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+ const isOpen = mobileMenu.classList.toggle('open');
+ hamburger.classList.toggle('open', isOpen);
+ hamburger.setAttribute('aria-expanded', String(isOpen));
+});
+
+/* ── One-open-at-a-time accordion ── */
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+ item.addEventListener('toggle', () => {
+ if (item.open) {
+ faqItems.forEach(other => {
+ if (other !== item && other.open) other.open = false;
+ });
+ }
+ });
+});
+</script>
+
+</body>
+</html>
+
+
+
+
