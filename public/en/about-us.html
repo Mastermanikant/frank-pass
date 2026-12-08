@@ -13,8 +13,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>About FrankPass: Mission, Organization &amp; 3 Core Promises</title>
-  <meta name="description" content="Learn about FrankPass, our digital sovereignty mission, the 3 immutable core promises, zero-knowledge architecture, and founder Master Manikant Yadav.">
+  <title>About FrankPass | Never Store What You Can Calculate</title>
+  <meta name="description" content="Learn how FrankPass replaces cloud password vaults with local deterministic math, the MMY Constant, honest security limitations, and our free-core business model.">
   <link rel="canonical" href="https://frankpass.com/en/about-us">
   <link rel="alternate" hreflang="en" href="https://frankpass.com/en/about-us">
   <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/about-us">
@@ -42,31 +42,79 @@
 
   <!-- Organization Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "FrankPass",
-    "url": "https://frankpass.com",
-    "logo": "https://frankpass.com/icons/icon-512.png",
-    "description": "Zero-knowledge stateless cryptographic password and PIN generation platform engineered by Master Manikant Yadav.",
-    "founder": {
-      "@type": "Person",
-      "name": "Master Manikant Yadav",
-      "url": "https://mastermanikant.com",
-      "sameAs": [
-        "https://x.com/MasterManikant",
-        "https://linkedin.com/in/mastermanikant",
-        "https://github.com/Mastermanikant"
-      ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://frankpass.com/en/about-us#webpage",
+      "url": "https://frankpass.com/en/about-us",
+      "name": "About FrankPass | Never Store What You Can Calculate",
+      "description": "Learn how FrankPass replaces cloud password vaults with local deterministic math, the MMY Constant, honest security limitations, and our free-core business model.",
+      "isPartOf": {
+        "@id": "https://frankpass.com/#website"
+      }
     },
-    "sameAs": [
-      "https://x.com/frankpasshq",
-      "https://github.com/Mastermanikant/frank-pass",
-      "https://youtube.com/@frankpasshq",
-      "https://instagram.com/frankpasshq"
-    ]
-  }
-  </script>
+    {
+      "@type": "Organization",
+      "@id": "https://frankpass.com/#organization",
+      "name": "FrankPass",
+      "url": "https://frankpass.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "Master Manikant Yadav",
+        "url": "https://frankpass.com/en/founder-mastermanikant"
+      },
+      "email": "connect@mastermanikant.com"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does FrankPass store my passwords on any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FrankPass stores zero bytes of your passwords on any remote server and has no user account database. Optional Pro profiles are AES-GCM encrypted locally on your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if FrankPass shuts down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Offline PWA and Developer CLI execute locally with zero server dependency, and the frozen v1.2 MMY Constant specification in our Technical Whitepaper allows independent password reconstruction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is FrankPass open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Source code is publicly visible on GitHub for verification, while commercial redistribution is restricted to prevent supply-chain forks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is FrankPass free without ads or tracking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All password derivation runs on your own CPU at zero marginal server cost. Ongoing development is funded by optional one-time FrankPass Pro convenience licenses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many devices does a FrankPass Pro license cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each Pro license covers 1 PC across multiple supported browsers, with a locked-rate motherboard replacement guarantee if your hardware fails."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -199,132 +247,117 @@
   </button>
   
   <a href="/en/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ Get Extension &rarr;</a>
-</nav><main class="container" id="main-content" style="max-width:960px;margin:2rem auto 4rem;padding:0 1.25rem;">
-  
-  
-
-  <!-- Mission Hero -->
-  <section style="text-align:center;padding:2rem 0 3rem;">
-    <div style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem;">
-      Platform Mission &amp; Principles
+</nav><main style="max-width:960px;margin:0 auto;padding:3rem 1.25rem;">
+  <section style="text-align:center;margin-bottom:3.5rem;">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);color:var(--accent-light);font-size:0.78rem;font-weight:700;padding:0.3rem 0.9rem;border-radius:99px;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:0.06em;">
+      Company &amp; Architecture
     </div>
-    <h1 style="font-size:clamp(2.4rem,6vw,4rem);font-weight:800;color:var(--text-primary);line-height:1.15;margin:0 0 1rem 0;">
-      Privacy is a <span style="color:var(--accent);">Human Right.</span>
+    <h1 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:900;color:var(--text-primary);margin:0 0 1rem 0;line-height:1.15;">
+      Never Store What You Can <span style="color:var(--accent-light);">Calculate</span>.
     </h1>
-    <p style="font-size:1.15rem;color:var(--text-muted);line-height:1.7;max-width:640px;margin:0 auto 2rem;">
-      We built FrankPass on an absolute conviction: individuals must be able to secure their entire digital presence without trusting any cloud corporation with their cryptographic secrets.
+    <p style="font-size:1.08rem;color:var(--text-muted);max-width:680px;margin:0 auto 2rem;line-height:1.7;">
+      FrankPass is a cloudless, stateless password platform built on a simple principle: privacy is a human right, and the safest password database is one that does not exist. Instead of storing credentials on remote servers, FrankPass computes them locally on your device using deterministic mathematics.
     </p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a href="/" class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:0.75rem 1.5rem;border-radius:10px;text-decoration:none;font-weight:700;">Open Stateless Generator</a>
-      <a href="/en/frankpass-vs-cloud-password-vaults" class="btn-secondary" style="display:inline-flex;align-items:center;gap:6px;background:var(--bg-secondary);color:var(--text-primary);padding:0.75rem 1.5rem;border-radius:10px;border:1px solid var(--border);text-decoration:none;font-weight:700;">Why Stateless is Future</a>
+      <a href="/en/" class="btn-primary" style="padding:0.8rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:700;">Try Free Generator (No Signup)</a>
+      <a href="/en/whitepaper" class="btn-ghost" style="padding:0.8rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:700;">Read Technical Whitepaper</a>
     </div>
   </section>
 
-  <hr class="divider" style="border:none;border-top:1px solid var(--border);margin:2rem 0 3.5rem;">
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;">
+    <h2 style="font-size:1.55rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">What FrankPass Is (And What It Is Not)</h2>
+    <p style="color:var(--text-muted);line-height:1.7;margin:0 0 1rem 0;">
+      Traditional password managers lock your digital life inside a remote cloud vault. Even when encrypted, a centralized database remains a high-value target for breaches, outages, and lockouts.
+    </p>
+    <ul style="color:var(--text-muted);line-height:1.75;padding-left:1.25rem;margin:0;">
+      <li><strong style="color:var(--text-primary);">NOT a cloud password vault:</strong> FrankPass stores 0 bytes of your passwords on any remote server and maintains no user account database.</li>
+      <li><strong style="color:var(--text-primary);">NOT a syncing password manager:</strong> No cloud login, no remote sync daemon, and no subscription paywall between you and your credentials.</li>
+      <li><strong style="color:var(--text-primary);">IS a deterministic calculation engine:</strong> Combine one strong Master Secret Key with a normalized website domain, and your device calculates the exact same high-entropy password locally every time, even in Airplane Mode.</li>
+    </ul>
+  </section>
 
-  <!-- 3 Core Promises -->
-  <section style="margin-bottom:3.5rem;">
-    <div style="text-align:center;margin-bottom:2.25rem;">
-      <h2 style="font-size:1.85rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">Our 3 Sovereign Promises</h2>
-      <p style="color:var(--text-muted);font-size:0.95rem;">Uncompromising architectural guarantees that govern the FrankPass platform.</p>
+  <section id="architecture" style="margin-bottom:3rem;">
+    <div style="text-align:center;margin-bottom:1.75rem;">
+      <h2 style="font-size:1.65rem;font-weight:800;color:var(--text-primary);margin:0 0 0.4rem 0;">The MMY Constant &amp; 6-Stage Cryptographic Pipeline</h2>
+      <p style="color:var(--text-muted);font-size:0.95rem;margin:0;">Frozen v1.2 protocol invariants guarantee your passwords remain identical across future updates.</p>
     </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;">
-      
-      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🔒</div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;">1. Zero Data Storage &amp; Zero Backdoors</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
-          Your passwords and secrets are never stored on any server, database, or disk file. Everything is calculated transiently in RAM via native WebCrypto API. We have no "Forgot Password" backdoor because mathematical truth needs no administrative master key.
-        </p>
-      </div>
-
-      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🎁</div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;">2. 100% Lifetime Free Core &amp; Free Extension</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
-          Security must never be locked behind a paywall. The web generator, offline mobile PWA, banking PIN calculator, and Browser Extension Guest Mode autofill are 100% free with zero mandatory fees for every human on Earth.
-        </p>
-      </div>
-
-      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem;">⚖️</div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;">3. Absolute Transparency &amp; Zero Tracking</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
-          Zero third-party trackers, zero Google Analytics, zero advertising networks, and zero fake marketing counters. Every mathematical equation is open, auditable, and documented in RFC specifications.
-        </p>
-      </div>
-
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.25rem;">
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">1. Input Normalization</strong><span style="color:var(--text-muted);font-size:0.9rem;">Cleans Master Secret Key, username, and domain with NFC Unicode normalization.</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">2. Local Domain-Key Derivation</strong><span style="color:var(--text-muted);font-size:0.9rem;">Mixes inputs locally using HMAC-SHA512 and SHA-256 without network calls.</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">3. Context Vector Construction</strong><span style="color:var(--text-muted);font-size:0.9rem;">Packages frozen APP_ID, VER (v1.2), and length rules into length-prefixed bytes.</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">4. Primary Key Derivation</strong><span style="color:var(--text-muted);font-size:0.9rem;">Executes 1,000,000 PBKDF2-HMAC-SHA512 rounds inside local WebCrypto RAM.</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">5. HMAC Stream Expansion</strong><span style="color:var(--text-muted);font-size:0.9rem;">Expands the derived material into a deterministic pseudorandom byte stream.</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">6. Golden Base-32 Mapping</strong><span style="color:var(--text-muted);font-size:0.9rem;">Maps bytes into your final password with deterministic character-category rules.</span></div>
     </div>
   </section>
 
-  <!-- Founder Spotlight Card -->
-  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:22px;padding:2.5rem;margin-bottom:3.5rem;">
-    <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
-      <div style="width:140px;height:140px;border-radius:20px;border:3px solid var(--accent);overflow:hidden;flex-shrink:0;box-shadow:0 8px 24px rgba(139,92,246,0.3);">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbeMsLb7-1opZtRl9NwEao44eomwjGZSocV3Ljhe24PVTmP3k97fqGbyIREDJWjq9PEsJvpG6djUNDltOp2DcTwFaVU2nwFDlD-uZZUpgLnOZTpdALH2y-xaJtrseMbuYPnKzGfGNLKs_O3cGmG_LDEApjU_cyBA1Xn1mTQtCcRwdZ0afg9gj_mqf7WZmU/w388-h388/Profie-Pic-of-Master-Manikant.png" alt="Master Manikant Yadav" width="140" height="140" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-      </div>
-      <div style="flex:1;min-width:280px;">
-        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">
-          Founder &amp; Chief Architect
-        </div>
-        <h2 style="font-size:1.65rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">
-          Master Manikant Yadav
-        </h2>
-        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin:0 0 1.25rem 0;">
-          Software architect, educator, and privacy advocate. Creator of FrankPass, FrankBase, and EnglishVidya. After facing a crippling lockout from 20+ accounts on Christmas night 2025, he architected the MMY Constant and sovereign deterministic cryptography.
-        </p>
-        <div>
-          <a href="/en/about-us" rel="follow" class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:0.65rem 1.25rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.92rem;">
-            Know More About Founder &rarr;
-          </a>
-        </div>
+  <section style="margin-bottom:3rem;">
+    <h2 style="font-size:1.65rem;font-weight:800;color:var(--text-primary);text-align:center;margin:0 0 1.5rem 0;">The FrankPass Ecosystem</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.5rem;"><h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">Web App &amp; Offline PWA (Free)</h3><p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">Stateless password generator, 4/6/8-digit PIN generator, random generator, 30s clipboard auto-clear, and privacy blur shield.</p></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.5rem;"><h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">Browser Extension (Free Guest)</h3><p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">28,500+ curated domain normalization rules (separating amazon.in vs aws.amazon.com) with direct DOM autofill bypassing OS clipboard.</p></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.5rem;"><h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">FrankPass Pro &amp; CLI</h3><p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">Optional AES-GCM local encrypted profiles, 4-digit quick unlock, local backup, 1-PC device-bound lifetime pass, and Developer CLI.</p></div>
+    </div>
+  </section>
+
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;overflow-x:auto;">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">FrankPass vs Traditional Cloud Managers</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:0.92rem;text-align:left;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border);color:var(--accent-light);">
+          <th style="padding:0.75rem;">Feature</th>
+          <th style="padding:0.75rem;">Traditional Cloud Managers</th>
+          <th style="padding:0.75rem;">FrankPass</th>
+        </tr>
+      </thead>
+      <tbody style="color:var(--text-muted);">
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem;color:var(--text-primary);font-weight:600;">Storage Model</td><td style="padding:0.75rem;">Encrypted vault on company servers</td><td style="padding:0.75rem;">Zero cloud vault (stateless; optional Pro local profiles)</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem;color:var(--text-primary);font-weight:600;">Account Required</td><td style="padding:0.75rem;">Email + Master Password + 2FA</td><td style="padding:0.75rem;">No account or signup for core and guest mode</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem;color:var(--text-primary);font-weight:600;">Breach Surface</td><td style="padding:0.75rem;">Central server database target</td><td style="padding:0.75rem;">No central password database to hack</td></tr>
+        <tr><td style="padding:0.75rem;color:var(--text-primary);font-weight:600;">Offline Access</td><td style="padding:0.75rem;">Requires cloud sync</td><td style="padding:0.75rem;">Works offline via PWA and extension</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">Honest Security Limitations</h2>
+    <ol style="color:var(--text-muted);line-height:1.75;padding-left:1.25rem;margin:0;">
+      <li><strong style="color:var(--text-primary);">No Master Key Recovery:</strong> Zero server storage means no "Forgot Master Key" reset button.</li>
+      <li><strong style="color:var(--text-primary);">Weak Inputs Produce Weak Security:</strong> 1,000,000 PBKDF2 rounds cannot rescue a short, guessable Master Secret Key.</li>
+      <li><strong style="color:var(--text-primary);">Endpoint Compromise Still Wins:</strong> Keyloggers, spyware, or malicious extensions on an infected device can still capture inputs.</li>
+      <li><strong style="color:var(--text-primary);">Password Rotation &amp; Site Policies:</strong> Rotating a password requires incrementing a version counter (1, 2, 3 or MM/YYYY).</li>
+    </ol>
+  </section>
+
+  <section style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:var(--text-primary);margin:0 0 0.75rem 0;">Business Model &amp; Privacy Transparency</h2>
+    <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.7;margin:0 0 0.75rem 0;">
+      <strong style="color:var(--text-primary);">Security is Free, Convenience is Paid:</strong> Because all cryptographic math runs on your device CPU, core generation costs $0 in server compute and remains free forever with zero ads and zero tracking.
+    </p>
+    <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.7;margin:0;">
+      Optional one-time FrankPass Pro passes are sold via the FrankBase Sovereign Store (fulfilled by Dodo Payments, which collects standard billing name/email for receipts while your keys and passwords never touch checkout). Source code is publicly visible on GitHub for verification, while redistribution is restricted to prevent supply-chain forks.
+    </p>
+  </section>
+
+  <section style="background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.35);border-radius:22px;padding:2rem;margin-bottom:3rem;">
+    <div style="display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap;">
+      <img src="/icons/founder-master-manikant-yadav.webp" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="Master Manikant Yadav" width="110" height="135" loading="lazy" style="border-radius:16px;object-fit:cover;border:2px solid var(--accent);">
+      <div style="flex:1;min-width:240px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">Founder &amp; Chief Architect</div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 0.4rem 0;">Master Manikant Yadav</h2>
+        <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.65;margin:0 0 1rem 0;">Mathematician, systems architect, and founder of FrankPass and the FrankBase digital ecosystem. Support: connect@mastermanikant.com</p>
+        <a href="/en/founder-mastermanikant" class="btn-primary" style="display:inline-block;padding:0.6rem 1.2rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.9rem;">Read Founder Vision &amp; Story &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Ethical Revenue Section -->
-  <section style="text-align:center;">
-    <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <h2 style="font-size:1.35rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">How FrankPass Sustains Itself</h2>
-      <p style="color:var(--text-muted);font-size:0.92rem;max-width:580px;margin:0 auto 1.25rem;line-height:1.6;">
-        Because our core server infrastructure cost is effectively $0 due to client-side WebCrypto execution, we fund our operations through two ethical revenue streams: optional hardware-bound Pro Extension passes and privacy-respecting green sponsorships.
-      </p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <a href="/en/how-frankpass-is-free-without-selling-data" class="btn-ghost" style="padding:0.6rem 1.15rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.88rem;">Read Zero-Server Economics &rarr;</a>
-        <a href="/en/about-us" class="btn-ghost" style="padding:0.6rem 1.15rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.88rem;">Green Sponsors Hub</a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Section: Founder & Cryptographic Architect -->
-  <section class="section" style="padding-top:2rem;padding-bottom:2rem;" aria-labelledby="founder-heading">
-    <div style="position:relative;background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.35);border-radius:28px;padding:2.5rem;box-shadow:var(--card-shadow);margin-bottom:1.5rem">
-      <div style="display:flex;align-items:center;gap:2.25rem;flex-wrap:wrap">
-        <div style="flex-shrink:0;text-align:center">
-          <div style="position:relative;display:inline-block;padding:4px;background:linear-gradient(135deg, #8b5cf6, #ec4899);border-radius:22px;box-shadow:0 0 25px rgba(139,92,246,0.4)">
-            <img src="/icons/founder-master-manikant-yadav.webp" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="Master Manikant Yadav" width="160" height="200" loading="lazy" decoding="async" style="border-radius:18px;display:block;object-fit:cover;background:var(--bg-primary)">
-          </div>
-        </div>
-        <div style="flex:1;min-width:260px;">
-          <span style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem">
-            Founder &amp; Software Architect
-          </span>
-          <h2 id="founder-heading" style="font-size:clamp(1.75rem, 3.5vw, 2.25rem);font-weight:800;color:var(--text-primary);margin:0 0 0.85rem 0;line-height:1.2">
-            Master Manikant Yadav
-          </h2>
-          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem 0">
-            Visionary founder and creator of <strong>FrankPass</strong>, <strong>FrankBase</strong>, and <strong>EnglishVidya</strong>. Dedicated to building serverless zero-knowledge technologies, eliminating database breach vulnerabilities, and providing no-cost educational tools to millions.
-          </p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-            <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="btn-primary" style="padding:0.5rem 1rem;font-size:0.85rem;text-decoration:none;border-radius:8px;font-weight:700;">🌐 Official Canonical Site &rarr;</a>
-            <a href="https://github.com/Mastermanikant" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.85rem;text-decoration:none;border-radius:8px;">GitHub</a>
-            <a href="https://linkedin.com/in/mastermanikant" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.85rem;text-decoration:none;border-radius:8px;">LinkedIn</a>
-            <a href="https://x.com/mastermanikant" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.85rem;text-decoration:none;border-radius:8px;">X (Twitter)</a>
-          </div>
-        </div>
-      </div>
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">Frequently Asked Questions</h2>
+    <div style="display:grid;gap:1rem;color:var(--text-muted);font-size:0.93rem;line-height:1.65;">
+      <div><strong style="color:var(--text-primary);">Does FrankPass store my passwords on any server?</strong><br>No. The stateless generator stores 0 bytes on any remote server. Optional Pro profiles are AES-GCM encrypted locally on your own device.</div>
+      <div><strong style="color:var(--text-primary);">What happens if FrankPass shuts down?</strong><br>The Offline PWA and CLI work locally with zero server calls, and our published v1.2 MMY Constant whitepaper enables independent mathematical reconstruction.</div>
+      <div><strong style="color:var(--text-primary);">Is FrankPass open source?</strong><br>Source code is publicly visible on GitHub for verification (source-available), while redistribution is restricted to prevent supply-chain forks.</div>
+      <div><strong style="color:var(--text-primary);">How many devices does a Pro license cover?</strong><br>Each license covers 1 PC across multiple supported browsers, and includes a locked-rate motherboard replacement guarantee if your hardware fails.</div>
     </div>
   </section>
 </main>

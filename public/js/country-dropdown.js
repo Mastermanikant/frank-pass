@@ -278,7 +278,7 @@
 
         if (displayName) {
 
-            displayName.textContent = country.name;
+            displayName.textContent = (document.documentElement.lang === 'hi' && country.code === 'in') ? 'भारत' : country.name;
 
         }
 

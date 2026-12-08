@@ -36,6 +36,7 @@
  <meta property="og:title" content="FrankPass: Cloudless Password Manager and Deterministic Password Generator">
  <meta property="og:description" content="Say goodbye to cloud breaches. Cloudless, zero-database deterministic password generator and manager.">
  <meta property="og:url" content="https://frankpass.com/">
+ <meta property="og:locale" content="en_US">
  <meta property="og:type" content="website">
  <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
  <meta name="twitter:card" content="summary_large_image">
@@ -338,6 +339,11 @@
       <div class="hero-badge-pill hero-badge-purple" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:20px;padding:5px 14px;font-size:0.8rem;font-weight:600;color:var(--accent-light);line-height:1.4;">
         <span>&#9889;</span> <span>No sync needed: Your Master secret key recreates the exact same password on any device without internet.</span>
       </div>
+    </div>
+    <div style="margin-top:1.25rem;">
+      <a href="/hi/" class="btn-ghost" style="display:inline-flex;align-items:center;gap:8px;padding:0.7rem 1.2rem;border-radius:10px;font-weight:700;font-size:0.9rem;text-decoration:none;border:1px solid var(--border);color:var(--text-primary);background:rgba(255,255,255,0.05);transition:all 0.2s ease;">
+        <span>🇮🇳</span> <span>हिंदी में पढ़ें &rarr;</span>
+      </a>
     </div>
   </div>
   <!-- Hero Content: Centered Layout (Founder Card on Top + Generator Card Below) -->
@@ -874,14 +880,6 @@
  </div>
  </div>
 </section>
-
-
-<!-- Hindi Language Button -->
-<div style="text-align:center;margin:1.5rem auto 0;max-width:680px;padding:0 1rem;">
-  <a href="/hi/" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:0.75rem 1.5rem;border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,0.35);transition:all 0.2s ease;">
-    <span>🇮🇳</span> <span>हिंदी में पढ़ें &rarr;</span>
-  </a>
-</div>
 
 
 <!-- ============================================================
@@ -1565,8 +1563,6 @@ window.toggleWhyCloudDrawer = function() {
         <span style="font-size:0.8rem;color:var(--text-primary);font-weight:600;">&#127760; Prefer reading in your language?</span>
         <div style="display:flex;gap:10px;align-items:center;">
           <a href="/hi/get-started" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;">हिंदी में समझें &rarr;</a>
-          <span style="color:var(--border);">|</span>
-          <a href="#ask-ai-section" id="modal-to-lang-tutor-link" style="font-size:0.8rem;color:var(--accent-light);font-weight:700;text-decoration:none;cursor:pointer;">Type Your Language &darr;</a>
         </div>
       </div>
     </div>
@@ -1830,14 +1826,15 @@ window.toggleWhyCloudDrawer = function() {
     if (!pwaBtn) return;
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandalone) {
-      pwaBtn.innerHTML = '<span>⚡</span> <span>App Installed (Offline Mode)</span>';
-      pwaBtn.style.opacity = '0.85';
-      pwaBtn.style.pointerEvents = 'none';
+      pwaBtn.innerHTML = '<span>🌐</span> <span>Open in Browser</span>';
+      pwaBtn.title = 'Open FrankPass in your default web browser.';
+      pwaBtn.style.opacity = '1';
+      pwaBtn.style.pointerEvents = 'auto';
       return;
     }
     if (localStorage.getItem('fp_app_installed') === '1') {
       pwaBtn.innerHTML = '<span>🚀</span> <span>Open Web App</span>';
-      pwaBtn.title = 'FrankPass is installed on this device. Click to scroll to generator.';
+      pwaBtn.title = 'FrankPass is installed on this device. Click to open.';
     }
   }
 
@@ -1846,7 +1843,10 @@ window.toggleWhyCloudDrawer = function() {
     updatePwaButtonState();
     pwaBtn.addEventListener('click', function() {
       var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone) return;
+      if (isStandalone) {
+        window.open(window.location.href, '_blank', 'noopener');
+        return;
+      }
 
       if (localStorage.getItem('fp_app_installed') === '1') {
         var gen = document.getElementById('generator-card');
@@ -1995,22 +1995,6 @@ window.toggleWhyCloudDrawer = function() {
     if (toastLink) toastLink.addEventListener('click', openModal);
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
-    var langLink = document.getElementById('modal-to-lang-tutor-link');
-    if (langLink) {
-      langLink.addEventListener('click', function(e) {
-        e.preventDefault();
-        closeModal();
-        var targetSec = document.getElementById('ask-ai-section');
-        if (targetSec) {
-          targetSec.scrollIntoView({ behavior: 'smooth' });
-          var langInput = document.getElementById('ai-lang');
-          if (langInput) {
-            setTimeout(function() { langInput.focus(); }, 400);
-          }
-        }
-      });
-    }
-
     modal.addEventListener('click', function(e) {
       if (e.target === modal) closeModal();
     });
@@ -2026,38 +2010,6 @@ window.toggleWhyCloudDrawer = function() {
   } else {
     initOfflineMathModal();
   }
-})();
-</script>
-
-<script>
-// Dynamic PPP Localized Price Updater for Home Pro Card
-(function() {
-  function updateHomeProPrice() {
-    var el = document.getElementById("home-ppp-price");
-    if (!el) return;
-    try {
-      if (typeof window !== "undefined" && window.FrankPassPricing && typeof window.FrankPassPricing.calculatePricing === "function") {
-        var p = window.FrankPassPricing.calculatePricing();
-        if (p && (p.formatted || p.base)) {
-          var sym = p.symbol || "$";
-          el.textContent = p.formatted || (sym + p.base);
-          return;
-        }
-      }
-    } catch(e) {}
-    var sc = (localStorage.getItem("fp_preferred_country") || "IN").toUpperCase();
-    var fixedMap = {
-      IN: "₹400", US: "$25", GB: "£18", DE: "€18", FR: "€18",
-      NP: "रू 1,100", PK: "₨ 2,000", BD: "৳950", CA: "C$30", AU: "A$32", JP: "¥2,500"
-    };
-    el.textContent = fixedMap[sc] || "$25";
-  }
-  window.addEventListener("fp-country-changed", updateHomeProPrice);
-  document.addEventListener("DOMContentLoaded", updateHomeProPrice);
-  window.addEventListener("load", function() {
-    setTimeout(updateHomeProPrice, 200);
-    setTimeout(updateHomeProPrice, 1000);
-  });
 })();
 </script>
 

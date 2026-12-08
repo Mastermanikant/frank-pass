@@ -13,8 +13,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>फ्रैंकपास के बारे में: मिशन, संगठन व 3 मुख्य वादे</title>
-  <meta name="description" content="फ्रैंकपास के बारे में जानें: हमारा डिजिटल संप्रभुता मिशन, 3 अटल सुरक्षा वादे, शून्य-डेटाबेस आर्किटेक्चर और संस्थापक मास्टर मणिकान्त यादव।">
+  <title>FrankPass के बारे में | जो गणना कर सकते हैं, उसे कभी स्टोर न करें</title>
+  <meta name="description" content="जानें कि FrankPass क्लाउड पासवर्ड वॉल्ट की जगह लोकल डिटरमिनिस्टिक गणित का उपयोग कैसे करता है, हमारा मुफ्त कोर बिजनेस मॉडल और ईमानदार सुरक्षा सीमाएँ।">
   <link rel="canonical" href="https://frankpass.com/hi/about-us">
   <link rel="alternate" hreflang="en" href="https://frankpass.com/en/about-us">
   <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/about-us">
@@ -42,31 +42,71 @@
 
   <!-- Organization Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "FrankPass",
-    "url": "https://frankpass.com",
-    "logo": "https://frankpass.com/icons/icon-512.png",
-    "description": "मास्टर मणिकान्त यादव द्वारा निर्मित शून्य-डेटाबेस स्टेटलेस क्रिप्टोग्राफिक पासवर्ड व पिन जेनरेशन प्लेटफॉर्म।",
-    "founder": {
-      "@type": "Person",
-      "name": "मास्टर मणिकान्त यादव",
-      "url": "https://mastermanikant.com",
-      "sameAs": [
-        "https://x.com/MasterManikant",
-        "https://linkedin.com/in/mastermanikant",
-        "https://github.com/Mastermanikant"
-      ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://frankpass.com/hi/about-us#webpage",
+      "url": "https://frankpass.com/hi/about-us",
+      "name": "FrankPass के बारे में | जो गणना कर सकते हैं, उसे कभी स्टोर न करें",
+      "description": "जानें कि FrankPass क्लाउड पासवर्ड वॉल्ट की जगह लोकल डिटरमिनिस्टिक गणित का उपयोग कैसे करता है, हमारा मुफ्त कोर बिजनेस मॉडल और ईमानदार सुरक्षा सीमाएँ।",
+      "isPartOf": {
+        "@id": "https://frankpass.com/#website"
+      }
     },
-    "sameAs": [
-      "https://x.com/frankpasshq",
-      "https://github.com/Mastermanikant/frank-pass",
-      "https://youtube.com/@frankpasshq",
-      "https://instagram.com/frankpasshq"
-    ]
-  }
-  </script>
+    {
+      "@type": "Organization",
+      "@id": "https://frankpass.com/#organization",
+      "name": "FrankPass",
+      "url": "https://frankpass.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "मास्टर मणिकान्त यादव",
+        "url": "https://frankpass.com/hi/founder-mastermanikant"
+      },
+      "email": "connect@mastermanikant.com"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "क्या FrankPass मेरे पासवर्ड किसी सर्वर पर स्टोर करता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "नहीं। स्टेटलेस जनरेटर किसी भी रिमोट सर्वर पर 0 बाइट स्टोर करता है। वैकल्पिक Pro प्रोफाइल केवल आपके डिवाइस पर AES-GCM से एन्क्रिप्ट होकर रहते हैं।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "अगर FrankPass बंद हो जाए तो क्या होगा?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ऑफलाइन PWA और CLI बिना सर्वर के चलते हैं, और प्रकाशित v1.2 MMY Constant व्हाइटपेपर से आप अपने पासवर्ड स्वतंत्र रूप से निकाल सकते हैं।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या FrankPass ओपन सोर्स है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "कोड सत्यापन के लिए GitHub पर देखने योग्य है, लेकिन सप्लाई-चेन फ्रॉड रोकने के लिए री-डिस्ट्रीब्यूशन प्रतिबंधित है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pro लाइसेंस कितने डिवाइस पर काम करता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "यह 1 PC पर कई समर्थित ब्राउज़रों में काम करता है और हार्डवेयर खराब होने पर मदरबोर्ड रिप्लेसमेंट गारंटी देता है।"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">मुख्य सामग्री पर जाएं</a>
@@ -199,118 +239,92 @@
   </button>
   
   <a href="/hi/extension" class="btn-primary" style="margin-top:0.85rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">⚡ एक्सटेंशन जोड़ें &rarr;</a>
-</nav><main class="container" id="main-content" style="max-width:960px;margin:2rem auto 4rem;padding:0 1.25rem;">
-  
-  
-
-  <!-- Mission Hero -->
-  <section style="text-align:center;padding:2rem 0 3rem;">
-    <div style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem;">
-      प्लेटफॉर्म मिशन व सिद्धांत
+</nav><main style="max-width:960px;margin:0 auto;padding:3rem 1.25rem;">
+  <section style="text-align:center;margin-bottom:3.5rem;">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);color:var(--accent-light);font-size:0.78rem;font-weight:700;padding:0.3rem 0.9rem;border-radius:99px;margin-bottom:1.2rem;">
+      कंपनी और आर्किटेक्चर
     </div>
-    <h1 style="font-size:clamp(2.3rem,5.5vw,3.8rem);font-weight:800;color:var(--text-primary);line-height:1.2;margin:0 0 1rem 0;">
-      गोपनीयता एक <span style="color:var(--accent);">मानवीय अधिकार है।</span>
+    <h1 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:900;color:var(--text-primary);margin:0 0 1rem 0;line-height:1.2;">
+      जो गणना कर सकते हैं, उसे <span style="color:var(--accent-light);">कभी स्टोर न करें</span>।
     </h1>
-    <p style="font-size:1.15rem;color:var(--text-muted);line-height:1.7;max-width:640px;margin:0 auto 2rem;">
-      हमने फ्रैंकपास को इस अटल विश्वास पर बनाया है कि हर व्यक्ति को अपने पासवर्ड्स सुरक्षित रखने के लिए किसी तीसरे पक्ष की कंपनी या क्लाउड सर्वर पर निर्भर नहीं होना चाहिए।
+    <p style="font-size:1.08rem;color:var(--text-muted);max-width:680px;margin:0 auto 2rem;line-height:1.75;">
+      FrankPass एक क्लाउडलेस, स्टेटलेस पासवर्ड प्लेटफॉर्म है जो इस सरल सिद्धांत पर बना है: गोपनीयता एक मानवीय अधिकार है, और सबसे सुरक्षित पासवर्ड डेटाबेस वह है जो अस्तित्व में ही न हो।
     </p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a href="/" class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:0.75rem 1.5rem;border-radius:10px;text-decoration:none;font-weight:700;">स्टेटलेस जेनरेटर खोलें</a>
-      <a href="/hi/frankpass-vs-cloud-password-vaults" class="btn-secondary" style="display:inline-flex;align-items:center;gap:6px;background:var(--bg-secondary);color:var(--text-primary);padding:0.75rem 1.5rem;border-radius:10px;border:1px solid var(--border);text-decoration:none;font-weight:700;">स्टेटलेस आर्किटेक्चर गाइड</a>
+      <a href="/hi/" class="btn-primary" style="padding:0.8rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:700;">मुफ्त जनरेटर आज़माएँ (बिना साइन-अप)</a>
+      <a href="/hi/whitepaper" class="btn-ghost" style="padding:0.8rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:700;">तकनीकी व्हाइटपेपर पढ़ें</a>
     </div>
   </section>
 
-  <hr class="divider" style="border:none;border-top:1px solid var(--border);margin:2rem 0 3.5rem;">
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;">
+    <h2 style="font-size:1.55rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">FrankPass क्या है (और क्या नहीं है)</h2>
+    <ul style="color:var(--text-muted);line-height:1.8;padding-left:1.25rem;margin:0;">
+      <li><strong style="color:var(--text-primary);">क्लाउड पासवर्ड वॉल्ट नहीं है:</strong> FrankPass किसी भी रिमोट सर्वर पर आपके पासवर्ड का 0 बाइट स्टोर करता है और कोई यूज़र अकाउंट डेटाबेस नहीं रखता।</li>
+      <li><strong style="color:var(--text-primary);">सिंक करने वाला मैनेजर नहीं है:</strong> कोई क्लाउड लॉगिन या सब्सक्रिप्शन पेवॉल नहीं है।</li>
+      <li><strong style="color:var(--text-primary);">एक डिटरमिनिस्टिक गणना इंजन है:</strong> अपनी मास्टर सीक्रेट की और नॉर्मलाइज़्ड डोमेन मिलाएँ, और आपका डिवाइस हर बार (एयरप्लेन मोड में भी) बिल्कुल वही पासवर्ड तैयार कर देता है।</li>
+    </ul>
+  </section>
 
-  <!-- 3 Core Promises -->
-  <section style="margin-bottom:3.5rem;">
-    <div style="text-align:center;margin-bottom:2.25rem;">
-      <h2 style="font-size:1.85rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">हमारे 3 अटल वादे</h2>
-      <p style="color:var(--text-muted);font-size:0.95rem;">सख्त आर्किटेक्चरल नियम जो फ्रैंकपास प्लेटफॉर्म को संचालित करते हैं।</p>
+  <section id="architecture" style="margin-bottom:3rem;">
+    <div style="text-align:center;margin-bottom:1.75rem;">
+      <h2 style="font-size:1.65rem;font-weight:800;color:var(--text-primary);margin:0 0 0.4rem 0;">MMY Constant और 6-स्टेज क्रिप्टोग्राफिक पाइपलाइन</h2>
+      <p style="color:var(--text-muted);font-size:0.95rem;margin:0;">लॉक किए गए v1.2 पैरामीटर सुनिश्चित करते हैं कि भविष्य के अपडेट से आपके पासवर्ड कभी न बदलें।</p>
     </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;">
-      
-      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🔒</div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;">1. शून्य डेटा स्टोरेज व शून्य बैकडोर</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
-          आपके पासवर्ड्स और सीक्रेट कीज कभी किसी सर्वर, डेटाबेस या डिस्क फाइल पर स्टोर नहीं किए जाते। सब कुछ केवल रैम में गणना होता है। कोई "फॉरगॉट पासवर्ड" बैकडोर नहीं है।
-        </p>
-      </div>
-
-      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🎁</div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;">2. 100% लाइफटाइम फ्री कोर व फ्री एक्सटेंशन</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
-          सुरक्षा कभी भी पैसे की मोहताज नहीं होनी चाहिए। वेब जेनरेटर, ऑफलाइन मोबाइल PWA, पिन जेनरेटर और ब्राउज़र एक्सटेंशन गेस्ट मोड 100% आजीवन मुफ्त हैं।
-        </p>
-      </div>
-
-      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem;">⚖️</div>
-        <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;">3. पूर्ण पारदर्शिता व शून्य ट्रैकिंग</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">
-          शून्य थर्ड-पार्टी ट्रैकर्स, शून्य विज्ञापन और शून्य फर्जी मार्केटिंग काउंटर्स। हर गणितीय समीकरण खुला, सत्यापन योग्य और सार्वजनिक है।
-        </p>
-      </div>
-
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">1. इनपुट नॉर्मलाइज़ेशन</strong><span style="color:var(--text-muted);font-size:0.9rem;">NFC यूनिकोड नॉर्मलाइज़ेशन के साथ मास्टर की, यूज़रनेम और डोमेन को साफ करता है।</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">2. लोकल डोमेन-की व्युत्पत्ति</strong><span style="color:var(--text-muted);font-size:0.9rem;">बिना इंटरनेट कॉल के HMAC-SHA512 और SHA-256 से लोकल मिश्रण।</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">3. कॉन्टेक्स्ट वेक्टर निर्माण</strong><span style="color:var(--text-muted);font-size:0.9rem;">लॉक APP_ID, VER (v1.2) और लंबाई के नियमों को पैक करता है।</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">4. प्राइमरी की व्युत्पत्ति</strong><span style="color:var(--text-muted);font-size:0.9rem;">लोकल WebCrypto RAM में 1,000,000 PBKDF2-HMAC-SHA512 राउंड चलाता है।</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">5. HMAC स्ट्रीम विस्तार</strong><span style="color:var(--text-muted);font-size:0.9rem;">प्राप्त सामग्री को एक डिटरमिनिस्टिक बाइट स्ट्रीम में बदलता है।</span></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem;"><strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">6. Golden Base-32 मैपिंग</strong><span style="color:var(--text-muted);font-size:0.9rem;">निश्चित अक्षर-श्रेणी नियमों के साथ अंतिम पासवर्ड तैयार करता है।</span></div>
     </div>
   </section>
 
-  <!-- Founder Spotlight Card -->
-  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:22px;padding:2.5rem;margin-bottom:3.5rem;">
-    <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
-      <div style="width:140px;height:140px;border-radius:20px;border:3px solid var(--accent);overflow:hidden;flex-shrink:0;box-shadow:0 8px 24px rgba(139,92,246,0.3);">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbeMsLb7-1opZtRl9NwEao44eomwjGZSocV3Ljhe24PVTmP3k97fqGbyIREDJWjq9PEsJvpG6djUNDltOp2DcTwFaVU2nwFDlD-uZZUpgLnOZTpdALH2y-xaJtrseMbuYPnKzGfGNLKs_O3cGmG_LDEApjU_cyBA1Xn1mTQtCcRwdZ0afg9gj_mqf7WZmU/w388-h388/Profie-Pic-of-Master-Manikant.png" alt="मास्टर मणिकान्त यादव" width="140" height="140" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-      </div>
-      <div style="flex:1;min-width:280px;">
-        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">
-          संस्थापक व मुख्य आर्किटेक्ट
-        </div>
-        <h2 style="font-size:1.65rem;font-weight:800;color:var(--text-primary);margin:0 0 0.5rem 0;">
-          मास्टर मणिकान्त यादव (Master Manikant Yadav)
-        </h2>
-        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.65;margin:0 0 1.25rem 0;">
-          सॉफ्टवेयर आर्किटेक्ट, शिक्षक और प्राइवेसी एडवोकेट। फ्रैंकपास, फ्रैंकबेस और इंग्लिशविद्या के निर्माता। 25 दिसंबर 2025 की क्रिसमस रात 20+ खातों से लॉकआउट होने के बाद उन्होंने MMY Constant और स्टेटलेस गणितीय सुरक्षा का आविष्कार किया।
-        </p>
-        <div>
-          <a href="/hi/about-us" rel="follow" class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:0.65rem 1.25rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.92rem;">
-            संस्थापक के बारे में और जानें &rarr;
-          </a>
-        </div>
+  <section style="margin-bottom:3rem;">
+    <h2 style="font-size:1.65rem;font-weight:800;color:var(--text-primary);text-align:center;margin:0 0 1.5rem 0;">FrankPass इकोसिस्टम</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.5rem;"><h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">वेब ऐप और ऑफलाइन PWA (मुफ्त)</h3><p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">स्टेटलेस पासवर्ड, 4/6/8-अंकों का PIN, रैंडम जनरेटर, 30s क्लिपबोर्ड ऑटो-क्लियर और ब्लर शील्ड।</p></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.5rem;"><h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">ब्राउज़र एक्सटेंशन (मुफ्त गेस्ट मोड)</h3><p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">28,500+ क्यूरेटेड डोमेन नियम (amazon.in बनाम aws.amazon.com) और बिना OS क्लिपबोर्ड छुए सीधा DOM ऑटोफिल।</p></div>
+      <div style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:18px;padding:1.5rem;"><h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0 0 0.5rem 0;">FrankPass Pro और CLI</h3><p style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;margin:0;">AES-GCM एन्क्रिप्टेड लोकल प्रोफाइल, 4-अंकों का क्विक अनलॉक, 1-PC लाइफटाइम लाइसेंस और डेवलपर CLI।</p></div>
+    </div>
+  </section>
+
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">ईमानदार सुरक्षा सीमाएँ</h2>
+    <ol style="color:var(--text-muted);line-height:1.8;padding-left:1.25rem;margin:0;">
+      <li><strong style="color:var(--text-primary);">मास्टर की रिकवरी नहीं:</strong> कोई सर्वर स्टोरेज न होने के कारण "Forgot Master Key" रीसेट बटन नहीं है।</li>
+      <li><strong style="color:var(--text-primary);">कमज़ोर इनपुट से कमज़ोर सुरक्षा:</strong> 1,000,000 PBKDF2 राउंड किसी आसान या छोटे मास्टर की को सुरक्षित नहीं बना सकते।</li>
+      <li><strong style="color:var(--text-primary);">डिवाइस सुरक्षा ज़रूरी है:</strong> संक्रमित डिवाइस पर कीलॉगर या मालवेयर एक्सटेंशन इनपुट कैप्चर कर सकते हैं।</li>
+      <li><strong style="color:var(--text-primary);">पासवर्ड रोटेशन:</strong> पासवर्ड बदलने के लिए डोमेन के साथ वर्ज़न काउंटर (1, 2, 3 या MM/YYYY) बढ़ाएँ।</li>
+    </ol>
+  </section>
+
+  <section style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:3rem;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:var(--text-primary);margin:0 0 0.75rem 0;">बिजनेस मॉडल और पारदर्शिता</h2>
+    <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.75;margin:0;">
+      <strong style="color:var(--text-primary);">सुरक्षा मुफ्त है, सुविधा पेड है:</strong> सारी गणना आपके अपने CPU पर होती है, इसलिए मुख्य जनरेटर बिना विज्ञापन और ट्रैकिंग के हमेशा मुफ्त है। वैकल्पिक Pro लाइसेंस FrankBase Sovereign Store (Dodo Payments) से मिलते हैं। कोड सत्यापन के लिए GitHub पर देखने योग्य है, लेकिन सप्लाई-चेन फ्रॉड रोकने के लिए री-डिस्ट्रीब्यूशन प्रतिबंधित है।
+    </p>
+  </section>
+
+  <section style="background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.35);border-radius:22px;padding:2rem;margin-bottom:3rem;">
+    <div style="display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap;">
+      <img src="/icons/founder-master-manikant-yadav.webp" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="मास्टर मणिकान्त यादव" width="110" height="135" loading="lazy" style="border-radius:16px;object-fit:cover;border:2px solid var(--accent);">
+      <div style="flex:1;min-width:240px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--accent-light);margin-bottom:0.25rem;">संस्थापक और मुख्य आर्किटेक्ट</div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 0.4rem 0;">मास्टर मणिकान्त यादव</h2>
+        <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.65;margin:0 0 1rem 0;">गणितज्ञ, सिस्टम आर्किटेक्ट, और FrankPass व FrankBase डिजिटल इकोसिस्टम के संस्थापक। सहायता: connect@mastermanikant.com</p>
+        <a href="/hi/founder-mastermanikant" class="btn-primary" style="display:inline-block;padding:0.6rem 1.2rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.9rem;">फाउंडर की कहानी और थीसिस पढ़ें &rarr;</a>
       </div>
     </div>
   </section>
 
-
-  <!-- Section: Founder & Cryptographic Architect -->
-  <section class="section" style="padding-top:2rem;padding-bottom:2rem;" aria-labelledby="founder-heading-hi">
-    <div style="position:relative;background:var(--card-glass-bg);border:1px solid rgba(139,92,246,0.35);border-radius:28px;padding:2.5rem;box-shadow:var(--card-shadow);margin-bottom:1.5rem">
-      <div style="display:flex;align-items:center;gap:2.25rem;flex-wrap:wrap">
-        <div style="flex-shrink:0;text-align:center">
-          <div style="position:relative;display:inline-block;padding:4px;background:linear-gradient(135deg, #8b5cf6, #ec4899);border-radius:22px;box-shadow:0 0 25px rgba(139,92,246,0.4)">
-            <img src="/icons/founder-master-manikant-yadav.webp" onerror="this.src='/icons/founder-master-manikant-yadav.png'" alt="मास्टर मणिकान्त यादव" width="160" height="200" loading="lazy" decoding="async" style="border-radius:18px;display:block;object-fit:cover;background:var(--bg-primary)">
-          </div>
-        </div>
-        <div style="flex:1;min-width:260px;">
-          <span style="font-size:0.82rem;font-weight:700;color:var(--accent-light);background:rgba(139,92,246,0.15);padding:0.25rem 0.75rem;border-radius:20px;display:inline-block;margin-bottom:0.75rem">
-            संस्थापक एवं सॉवरेन आर्किटेक्ट
-          </span>
-          <h2 id="founder-heading-hi" style="font-size:clamp(1.75rem, 3.5vw, 2.25rem);font-weight:800;color:var(--text-primary);margin:0 0 0.85rem 0;line-height:1.2">
-            मास्टर मणिकान्त यादव
-          </h2>
-          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem 0">
-            <strong>FrankPass</strong>, <strong>FrankBase</strong>, और <strong>EnglishVidya</strong> डिजिटल इकोसिस्टम के संस्थापक। सर्वरलेस जीरो-नॉलेज टेक्नोलॉजी, डेटाबेस लीक के स्थायी उन्मूलन, और लाखों नागरिकों को मुफ्त उच्च-गुणवत्ता वाले टूल्स उपलब्ध कराने के लिए समर्पित।
-          </p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-            <a href="https://mastermanikant.com" target="_blank" rel="noopener" class="btn-primary" style="padding:0.5rem 1rem;font-size:0.85rem;text-decoration:none;border-radius:8px;font-weight:700;">🌐 आधिकारिक कैनोनिकल वेबसाइट &rarr;</a>
-            <a href="https://github.com/Mastermanikant" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.85rem;text-decoration:none;border-radius:8px;">गिटहब</a>
-            <a href="https://linkedin.com/in/mastermanikant" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.85rem;text-decoration:none;border-radius:8px;">लिंक्डइन</a>
-            <a href="https://x.com/mastermanikant" target="_blank" rel="noopener" class="btn-ghost" style="padding:0.5rem 0.85rem;font-size:0.85rem;text-decoration:none;border-radius:8px;">एक्स (ट्विटर)</a>
-          </div>
-        </div>
-      </div>
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:20px;padding:2rem;">
+    <h2 style="font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:0 0 1rem 0;">अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+    <div style="display:grid;gap:1rem;color:var(--text-muted);font-size:0.93rem;line-height:1.7;">
+      <div><strong style="color:var(--text-primary);">क्या FrankPass मेरे पासवर्ड किसी सर्वर पर स्टोर करता है?</strong><br>नहीं। स्टेटलेस जनरेटर किसी भी सर्वर पर 0 बाइट स्टोर करता है। वैकल्पिक Pro प्रोफाइल केवल आपके डिवाइस पर AES-GCM से एन्क्रिप्ट रहते हैं।</div>
+      <div><strong style="color:var(--text-primary);">अगर FrankPass बंद हो जाए तो क्या होगा?</strong><br>ऑफलाइन PWA और CLI बिना सर्वर के चलते हैं, और प्रकाशित v1.2 MMY Constant व्हाइटपेपर से आप अपने पासवर्ड स्वतंत्र रूप से निकाल सकते हैं।</div>
+      <div><strong style="color:var(--text-primary);">क्या FrankPass ओपन सोर्स है?</strong><br>कोड सत्यापन के लिए GitHub पर देखने योग्य है, लेकिन सप्लाई-चेन फ्रॉड रोकने के लिए री-डिस्ट्रीब्यूशन प्रतिबंधित है।</div>
+      <div><strong style="color:var(--text-primary);">Pro लाइसेंस कितने डिवाइस पर काम करता है?</strong><br>प्रत्येक लाइसेंस 1 PC पर कई समर्थित ब्राउज़रों में काम करता है और हार्डवेयर खराब होने पर मदरबोर्ड रिप्लेसमेंट गारंटी देता है।</div>
     </div>
   </section>
 </main>

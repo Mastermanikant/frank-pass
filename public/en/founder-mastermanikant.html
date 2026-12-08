@@ -259,7 +259,7 @@
           <a href="https://github.com/Mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn" style="width:100%;box-sizing:border-box;justify-content:center" aria-label="Master Manikant Yadav on GitHub">
             <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> <span>GitHub</span>
           </a>
-          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Open Source Repos</div><p class="hover-card-desc">Audit the cryptographic algorithms, client utilities, and open developer tools.</p><span class="hover-card-cta">Inspect codebases &rarr;</span></div>
+          <div class="hover-card-preview"><div class="hover-card-title"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Publicly Inspectable Repos</div><p class="hover-card-desc">Audit the cryptographic algorithms, client utilities, and open developer tools.</p><span class="hover-card-cta">Inspect codebases &rarr;</span></div>
         </div>
 
         <div class="has-hover-card" style="flex:1 1 auto">
@@ -610,7 +610,28 @@
   }
   </script>
 
-  </main>
+  
+  <section style="background:var(--card-glass-bg);border:1px solid var(--border);border-radius:22px;padding:2rem;margin:2.5rem 0;">
+    <h2 style="font-size:1.55rem;font-weight:800;color:var(--text-primary);margin:0 0 0.75rem 0;">Engineering Thesis: Why I Refused to Build Another Cloud Vault</h2>
+    <p style="color:var(--text-muted);line-height:1.7;margin:0 0 1rem 0;">
+      On Christmas night, December 25, 2025, in Supaul, Bihar, India, losing access to 20+ essential accounts in a single evening exposed a simple truth: storing derived passwords on any remote server introduces unnecessary attack surface and lock-in. Two non-negotiable engineering rules guide FrankPass:
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1.25rem;">
+      <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:1.25rem;">
+        <strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">1. Security is Free, Convenience is Paid</strong>
+        <span style="color:var(--text-muted);font-size:0.9rem;">Local computation costs zero server compute, so core password generation stays free forever. Optional one-time Pro passes fund development.</span>
+      </div>
+      <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:1.25rem;">
+        <strong style="color:var(--accent-light);display:block;margin-bottom:0.35rem;">2. Verify, Do Not Trust</strong>
+        <span style="color:var(--text-muted);font-size:0.9rem;">Publicly inspectable repositories (redistribution restricted to prevent supply-chain forks), formal v1.2 whitepaper, and honest limitations.</span>
+      </div>
+    </div>
+    <p style="color:var(--text-muted);font-size:0.92rem;margin:0 0 1rem 0;">
+      <strong style="color:var(--text-primary);">Cybersecurity Publications:</strong> Author of <em>"The Unhackable You"</em>, <em>"Password Se Pehle"</em>, and <em>"How to Raise Emotionally Strong Kids"</em>. Direct Inquiries: <a href="mailto:connect@mastermanikant.com" style="color:var(--accent-light);">connect@mastermanikant.com</a>
+    </p>
+    <a href="/en/about-us" class="btn-primary" style="display:inline-block;padding:0.65rem 1.25rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.9rem;">Read Company Architecture &amp; Business Model &rarr;</a>
+  </section>
+</main>
 
   <div id="site-footer"></div>
 
