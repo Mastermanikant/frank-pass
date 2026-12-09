@@ -23,6 +23,7 @@
   <meta property="og:title" content="Offline Profile &amp; Account Manager - FrankPass">
   <meta property="og:description" content="Manage pre-saved usernames, device vault PINs, and No -cloud JSON backups.">
   <meta property="og:url" content="https://frankpass.com/en/profile">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
 
@@ -159,6 +160,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "inLanguage": "en",
     "name": "FrankPass Offline Profile Manager",
     "url": "https://frankpass.com/profile.html",
     "applicationCategory": "SecurityApplication",
@@ -395,13 +397,13 @@
 
     <!-- 30-Day Recycle Bin Drawer -->
     <div id="profile-trash-card" style="margin-top:1.25rem;background:var(--bg-tertiary);border:1px dashed var(--border);border-radius:12px;padding:0.9rem 1.15rem">
-      <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" id="btn-toggle-trash">
+      <button type="button" id="btn-toggle-trash" aria-expanded="false" aria-controls="profile-trash-container" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;width:100%;background:none;border:none;color:inherit;font:inherit;text-align:left;padding:0">
         <div style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;color:var(--text-primary)">
           <span>🗑️</span>
           <span>30-Day Recycle Bin (<span id="trash-accounts-count">0</span>)</span>
         </div>
         <span id="trash-toggle-arrow" style="font-size:0.75rem;color:var(--text-muted);transition:transform 0.2s">▾ Show</span>
-      </div>
+      </button>
       <div id="profile-trash-container" style="display:none;margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--border)">
         <p style="font-size:0.75rem;color:var(--text-muted);margin:0 0 0.75rem;line-height:1.45">
           Deleted accounts stay here for 30 days before permanent auto-removal. Restore anytime with 1 click.
@@ -1115,12 +1117,12 @@
           if (parsed.vaultSettings && typeof parsed.vaultSettings === 'object') {
             if (typeof parsed.vaultSettings.saveUsernamesEnabled === 'boolean') {
               localStorage.setItem(SAVE_USERNAMES_PREF_KEY, String(parsed.vaultSettings.saveUsernamesEnabled));
-              const toggle = document.getElementById('pref-save-usernames-toggle');
+              const toggle = document.getElementById('pref-autosave-check');
               if (toggle) toggle.checked = parsed.vaultSettings.saveUsernamesEnabled;
             }
             if (typeof parsed.vaultSettings.clipboardAutoClear === 'number') {
               localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, String(parsed.vaultSettings.clipboardAutoClear));
-              const select = document.getElementById('pref-clipboard-autoclear');
+              const select = document.getElementById('pref-clipboard-select');
               if (select) select.value = String(parsed.vaultSettings.clipboardAutoClear);
             }
           }
@@ -1244,6 +1246,7 @@
     toggleTrashBtn.addEventListener('click', () => {
       const isClosed = trashContainer.style.display === 'none';
       trashContainer.style.display = isClosed ? 'block' : 'none';
+      toggleTrashBtn.setAttribute('aria-expanded', String(isClosed));
       if (trashToggleArrow) trashToggleArrow.textContent = isClosed ? '▴ Hide' : '▾ Show';
     });
   }
