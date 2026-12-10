@@ -351,6 +351,17 @@
       <div><strong style="color:var(--text-primary);">Pro लाइसेंस कितने डिवाइस पर काम करता है?</strong><br>प्रत्येक लाइसेंस 1 PC पर कई समर्थित ब्राउज़रों में काम करता है और हार्डवेयर (मदरबोर्ड) खराब होने पर जीवन में एक बार 50% छूट पर लॉक्ड-रेट रिप्लेसमेंट लाइसेंस की सुविधा देता है।</div>
     </div>
   </section>
+<section aria-label="संस्करण, गणितीय अपरिवर्तनीयता और CI Gatekeeper सुरक्षा" style="max-width:860px;margin:28px auto 36px;padding:20px 24px;border:1px solid var(--border, rgba(148,163,184,0.35));border-radius:14px;background:var(--card-bg, #ffffff);color:var(--text-primary, #0f172a);font-size:0.92rem;line-height:1.65;box-shadow:0 4px 16px rgba(0,0,0,0.06);">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border, rgba(148,163,184,0.25));">
+    <a href="https://github.com/Mastermanikant/frank-pass" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent, #6366f1);text-decoration:none;">
+      FrankPass Version: <span id="fp-version-num">v5.0.1</span> (GitHub पर अपडेट देखें &rarr;)
+    </a>
+    <span style="font-size:0.85rem;color:var(--text-muted, #475569);">अंतिम अपडेट: <span id="fp-last-updated">10/12/2026 13:27 IST</span></span>
+  </div>
+  <p style="margin:0 0 8px;"><strong>क्या कभी नहीं बदलता: आपका पासवर्ड।</strong> FrankPass का मुख्य क्रिप्टोग्राफिक लॉजिक (1,000,000 इटरेशन वाला PBKDF2-HMAC-SHA512, प्लेटफ़ॉर्म नॉर्मलाइज़ेशन नियम और डिटरमिनिस्टिक आउटपुट) पूरी तरह अपरिवर्तनीय है। आपके पासवर्ड हर वर्ज़न में हमेशा बिल्कुल एक जैसे बनेंगे।</p>
+  <p style="margin:0 0 8px;"><strong>वर्ज़न अपडेट होने का असली मतलब:</strong> वर्ज़न बदलने का मतलब केवल SEO सुधार, नई भाषाएं जोड़ना और UI/UX को बेहतर बनाना है। इससे पासवर्ड बनने के तरीके पर कोई असर नहीं पड़ता।</p>
+  <p style="margin:0;"><strong>CI Gatekeeper सुरक्षा गारंटी:</strong> हर Git पुश पर <code>ci_gatekeeper.js</code> अपने आप 124+ प्लेटफ़ॉर्म सीड्स और क्रिप्टो वेक्टर्स की जांच करता है। अगर गलती से भी कोई कोड पासवर्ड बदलने की कोशिश करे, तो पुश और लाइव डिप्लॉय अपने आप रुक जाता है।</p>
+</section>
 </main>
 
 <div id="site-footer"></div>
