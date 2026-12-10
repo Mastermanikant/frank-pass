@@ -772,11 +772,14 @@
   window.addEventListener('beforeinstallprompt', function(e) {
     e.preventDefault();
     deferredPrompt = e;
+    window.__fpDeferredPrompt = e;
+    try { localStorage.removeItem('fp_pwa_installed'); } catch(err) {}
     syncInstallButtons();
   });
 
   window.addEventListener('appinstalled', function() {
     deferredPrompt = null;
+    window.__fpDeferredPrompt = null;
     try { localStorage.setItem('fp_pwa_installed', 'true'); } catch(e) {}
     syncInstallButtons();
     if (typeof showToast === 'function') showToast('FrankPass installed successfully!', 'success');
@@ -787,27 +790,27 @@
   }
 
   function syncInstallButtons() {
-    const isInstalled = isStandaloneMode() || (localStorage.getItem('fp_pwa_installed') === 'true');
-    document.querySelectorAll('.pwa-install-btn, #header-pwa-install-btn').forEach(function(btn) {
+    var selector = window.__FP_PWA_CONTROLLER__ ? '#header-pwa-install-btn' : '.pwa-install-btn, #header-pwa-install-btn';
+    document.querySelectorAll(selector).forEach(function(btn) {
       if (isStandaloneMode()) {
         btn.style.display = 'none';
-      } else if (isInstalled) {
-        btn.innerHTML = '<span>📲</span> <span>Open in App</span>';
-        btn.title = 'Open FrankPass App';
-        btn.onclick = function() { window.location.href = '/'; };
       } else {
+        btn.style.display = '';
         btn.innerHTML = '<span>📲</span> <span>Install App</span>';
         btn.title = 'Install FrankPass for Offline Access';
         btn.onclick = async function() {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            const choice = await deferredPrompt.userChoice;
+          var promptEvent = deferredPrompt || window.__fpDeferredPrompt;
+          if (promptEvent) {
+            promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
             if (choice && choice.outcome === 'accepted') {
               try { localStorage.setItem('fp_pwa_installed', 'true'); } catch(e) {}
+              btn.style.display = 'none';
             }
             deferredPrompt = null;
+            window.__fpDeferredPrompt = null;
           } else {
-            window.location.href = '/en/install';
+            window.location.href = window.location.pathname.indexOf('/hi/') === 0 ? '/hi/install' : '/en/install';
           }
         };
       }

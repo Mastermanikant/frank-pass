@@ -7,6 +7,7 @@
 */
 (function() {
   'use strict';
+  window.__FP_PWA_CONTROLLER__ = true;
 
   var BTN_SEL = 'button.pwa-install-btn';
   var STATUS_ID = 'pwa-status-badge';
@@ -85,41 +86,20 @@
     showToast('नीचे दिए गए डिवाइस निर्देशों का पालन करें &#128071;');
   }
 
-  /* ── App लॉन्च करने का बेस्ट-एफर्ट प्रयास ── */
-  function openInstalledApp() {
-    showToast('🚀 ऐप खोलने का प्रयास किया जा रहा है...');
-    // क्रोम/एज में इंस्टॉल्ड PWA को कस्टम प्रोटोकॉल हैंडलर से खोलें
-    try {
-      window.location.href = 'web+frankpass://open';
-      return;
-    } catch (e) {}
-    // फॉलबैक: होम पर नेविगेट करें; यूजर होम स्क्रीन से ऐप खोलें
-    window.location.href = '/';
-  }
-
-  /* ── ब्राउज़र में खोलें (स्टैंडअलोन ऐप से) ── */
-  function openInBrowser() {
-    // PWA विंडो से सिस्टम ब्राउज़र में खोलने का बेस्ट-एफर्ट प्रयास
-    try {
-      window.open(window.location.origin + '/', '_blank');
-    } catch (e) {
-      window.location.href = window.location.origin + '/';
-    }
-    showToast('🌐 ब्राउज़र में खोलने का प्रयास किया जा रहा है...');
-  }
-
-  /* ── इंस्टॉल करें ── */
+  /* ── इंस्टॉल करें (1-Click) ── */
   function installApp() {
-    if (!deferredPrompt) {
+    var promptEvent = deferredPrompt || window.__fpDeferredPrompt;
+    if (!promptEvent) {
       scrollToPlatformGuide();
       return;
     }
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(choiceResult) {
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function(choiceResult) {
       deferredPrompt = null;
-      try { localStorage.setItem(INSTALLED_KEY, 'true'); } catch (e) {}
-      if (choiceResult.outcome === 'accepted') {
-        renderOpenInAppMode();
+      window.__fpDeferredPrompt = null;
+      if (choiceResult && choiceResult.outcome === 'accepted') {
+        try { localStorage.setItem(INSTALLED_KEY, 'true'); } catch (e) {}
+        renderStandaloneMode();
         showToast('&#10003; ऐप सफलतापूर्वक इंस्टॉल हुआ!');
       } else {
         showToast('इंस्टॉलेशन रद्द कर दिया गया।');
@@ -133,21 +113,10 @@
   /* ── अवस्था रेंडरर ── */
   function renderStandaloneMode() {
     setBadge('&#10003; FrankPass App Active (Standalone Offline Mode)', 'success');
-    setHeading('App Already Running Standalone');
-    setSub('आप पहले से स्टैंडअलोन ऑफलाइन ऐप का उपयोग कर रहे हैं।');
+    setHeading('App Already Installed & Active');
+    setSub('आपका FrankPass ऐप सफलतापूर्वक इंस्टॉल है।');
     getButtons().forEach(function(btn) {
-      setButtonLabel(btn, '🌐 Open in Browser');
-      btn.onclick = openInBrowser;
-    });
-  }
-
-  function renderOpenInAppMode() {
-    setBadge('&#10003; FrankPass App Installed on this Device', 'accent');
-    setHeading('FrankPass App is Installed');
-    setSub('अपने होम स्क्रीन ऐप आइकन से खोलें या नीचे दिए गए बटन से लॉन्च करें।');
-    getButtons().forEach(function(btn) {
-      setButtonLabel(btn, '🚀 Open in App');
-      btn.onclick = openInstalledApp;
+      btn.style.display = 'none';
     });
   }
 
@@ -181,48 +150,32 @@
   window.addEventListener('beforeinstallprompt', function(e) {
     e.preventDefault();
     deferredPrompt = e;
+    window.__fpDeferredPrompt = e;
+    try { localStorage.removeItem(INSTALLED_KEY); } catch (err) {}
     renderInstallableMode();
   });
 
   window.addEventListener('appinstalled', function() {
     deferredPrompt = null;
+    window.__fpDeferredPrompt = null;
     try { localStorage.setItem(INSTALLED_KEY, 'true'); } catch (e) {}
-    renderOpenInAppMode();
+    renderStandaloneMode();
     showToast('&#10003; ऐप सफलतापूर्वक इंस्टॉल हुआ!');
   });
 
   /* ── निष्पादन ── */
   function init() {
-    var isAlreadyInstalled = false;
-    try {
-      if (localStorage.getItem(INSTALLED_KEY) === 'true') isAlreadyInstalled = true;
-    } catch (e) {}
-
     if (isStandalone) {
       renderStandaloneMode();
       return;
     }
 
-    if (navigator.getInstalledRelatedApps) {
-      navigator.getInstalledRelatedApps().then(function(apps) {
-        if (apps && apps.length > 0) {
-          try { localStorage.setItem(INSTALLED_KEY, 'true'); } catch (e) {}
-          renderOpenInAppMode();
-        } else if (isAlreadyInstalled) {
-          renderOpenInAppMode();
-        } else if (isIOS) {
-          renderIOSMode();
-        } else {
-          renderInstallableMode();
-        }
-      }).catch(function() {
-        if (isAlreadyInstalled) renderOpenInAppMode();
-        else if (isIOS) renderIOSMode();
-        else renderInstallableMode();
-      });
-    } else if (isAlreadyInstalled) {
-      renderOpenInAppMode();
-    } else if (isIOS) {
+    if (deferredPrompt || window.__fpDeferredPrompt) {
+      renderInstallableMode();
+      return;
+    }
+
+    if (isIOS) {
       renderIOSMode();
     } else {
       renderInstallableMode();
