@@ -26,7 +26,7 @@ const FRANKPASS_CONFIG = {
   EBOOKS_URL: "https://store.frankbase.com/ebooks",
   PAYMENT_LINKS: {
     SOLO_LIFETIME: "https://store.frankbase.com/software/frankpass/",
-    FREE_TRIAL:    "/install.html"
+    FREE_TRIAL:    "/en/install.html"
   },
 
   /* ── Social Links ─────────────────────────────────────────────── */

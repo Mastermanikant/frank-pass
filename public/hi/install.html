@@ -595,12 +595,12 @@
  <div class="card-glass" style="padding:2.25rem">
  <div class="form-group" style="margin-bottom:1.5rem">
  <label for="ai-lang" style="display:block;margin-bottom:0.6rem;font-weight:600;font-size:0.95rem">आपकी भाषा</label>
- <input type="text" id="ai-lang" placeholder="उदा. Hindi, Marathi, Bengali, Tamil" value="Hindi" class="form-input">
+ <input aria-label="उदा. Hindi, Marathi, Bengali, Tamil" type="text" id="ai-lang" placeholder="उदा. Hindi, Marathi, Bengali, Tamil" value="Hindi" class="form-input">
  </div>
 
  <div class="form-group" style="margin-bottom:2rem">
  <label for="ai-script" style="display:block;margin-bottom:0.6rem;font-weight:600;font-size:0.95rem">पसंदीदा लिपि (Script)</label>
- <select id="ai-script" class="form-input" style="cursor:pointer">
+ <select aria-label="Ai Script" id="ai-script" class="form-input" style="cursor:pointer">
  <option value="Devanagari (देवनागरी)">Devanagari (देवनागरी)</option>
  <option value="Latin (A, B, C...)">Latin (A, B, C...)</option>
  <option value="Native to Language">Native to Language</option>
@@ -688,9 +688,12 @@
       }
       if (pwaHeading) pwaHeading.textContent = 'ऐप पहले से स्टैंडअलोन सक्रिय है';
       if (pwaSub) pwaSub.textContent = 'आप वर्तमान में स्वतंत्र 100% ऑफलाइन फ्रैंकपास ऐप का उपयोग कर रहे हैं।';
-      if (mainInstallBtnText) mainInstallBtnText.textContent = 'जेनरेटर खोलें';
+      if (mainInstallBtnText) mainInstallBtnText.textContent = '🌐 ब्राउज़र में खोलें (Open in Browser)';
       if (mainInstallBtn) {
-        mainInstallBtn.onclick = () => window.location.href = '/';
+        mainInstallBtn.onclick = () => {
+          showToast('🌐 ब्राउज़र में खोलने का प्रयास किया जा रहा है...');
+          try { window.open(window.location.origin + '/', '_blank'); } catch(e) { window.location.href = window.location.origin + '/'; }
+        };
       }
     }
 
@@ -707,8 +710,9 @@
       if (mainInstallBtnText) mainInstallBtnText.textContent = '🚀 फ्रैंकपास ऐप में खोलें (Open in App)';
       if (mainInstallBtn) {
         mainInstallBtn.onclick = () => {
+          showToast('🚀 ऐप खोलने का प्रयास किया जा रहा है...');
+          try { window.location.href = 'web+frankpass://open'; return; } catch(e) {}
           window.location.href = '/';
-          showToast('🚀 ऐप खोला जा रहा है...');
         };
       }
     }

@@ -40,6 +40,12 @@
     "security",
     "productivity"
   ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+frankpass",
+      "url": "/?source=protocol&url=%s"
+    }
+  ],
   "shortcuts": [
     {
       "name": "Stateless Passwords",

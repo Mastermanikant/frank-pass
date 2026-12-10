@@ -573,7 +573,7 @@
     </div>
   </div>
   <div class="input-wrapper" style="position:relative">
-  <input id="username-input" name="username" class="form-input" autocomplete="username" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" type="text" placeholder="e.g. work@gmail.com, personal, user_01" list="username-recent-list" aria-describedby="username-hint" style="text-transform:lowercase;padding-right:3rem;" oninput="this.value=this.value.toLowerCase().replace(/\s+/g,'')">
+  <input aria-label="e.g. work@gmail.com, personal, user_01" id="username-input" name="username" class="form-input" autocomplete="username" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" type="text" placeholder="e.g. work@gmail.com, personal, user_01" list="username-recent-list" aria-describedby="username-hint" style="text-transform:lowercase;padding-right:3rem;" oninput="this.value=this.value.toLowerCase().replace(/\s+/g,'')">
   <datalist id="username-recent-list"></datalist>
   <!-- Paste Button (shows when empty) -->
   <button class="input-action-btn" id="username-paste-btn" type="button" aria-label="Paste username from clipboard" title="Paste username from clipboard" style="display:flex;right:0.35rem;min-width:44px;min-height:44px;padding:0;border-radius:50%;align-items:center;justify-content:center;">
@@ -624,7 +624,7 @@
   </div>
   </div>
   <div class="input-wrapper">
-  <input id="platform-input" name="platform" class="form-input" style="padding-right:4.4rem" type="text" placeholder="Paste website URL (https://...) or type app name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" list="platform-list" aria-describedby="platform-hint">
+  <input aria-label="Paste website URL (https://...) or type app name" id="platform-input" name="platform" class="form-input" style="padding-right:4.4rem" type="text" placeholder="Paste website URL (https://...) or type app name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" list="platform-list" aria-describedby="platform-hint">
   <datalist id="platform-list"></datalist>
   <div id="platform-valid-icon" class="input-indicator" style="right:2.5rem" title="Recognized platform" aria-hidden="true">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
@@ -665,7 +665,7 @@
   </div>
 
   <div class="input-wrapper" style="position:relative">
-    <input id="secret-key" name="fp_seed_secret" class="form-input" type="password" oncopy="return false;" oncut="return false;" placeholder="e.g. i will go to india gate with my friend master manikant on 15th august..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-describedby="secret-hint">
+    <input aria-label="e.g. i will go to india gate with my friend master manikant on 15th august..." id="secret-key" name="fp_seed_secret" class="form-input" type="password" oncopy="return false;" oncut="return false;" placeholder="e.g. i will go to india gate with my friend master manikant on 15th august..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-describedby="secret-hint">
     <button class="input-action-btn" id="toggle-secret" type="button" aria-label="Toggle secret key visibility">
       <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
     </button>
@@ -724,7 +724,7 @@
   <!-- Mode 1: Numeric Counter (1-999) with stepper -->
   <div id="variant-counter-wrap" style="display:flex;align-items:center;gap:0.5rem">
   <button type="button" id="variant-minus" aria-label="Decrease variant" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);border:1px solid var(--border);color:var(--text-primary);border-radius:var(--radius-sm);cursor:pointer;font-size:1.15rem;font-weight:bold;transition:var(--transition)">&minus;</button>
-  <input id="variant-input" class="form-input" type="number" min="1" max="999999" value="1" style="text-align:center;font-weight:700;font-size:1rem" aria-describedby="variant-desc">
+  <input aria-label="Variant Input" id="variant-input" class="form-input" type="number" min="1" max="999999" value="1" style="text-align:center;font-weight:700;font-size:1rem" aria-describedby="variant-desc">
   <button type="button" id="variant-plus" aria-label="Increase variant" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);border:1px solid var(--border);color:var(--text-primary);border-radius:var(--radius-sm);cursor:pointer;font-size:1.15rem;font-weight:bold;transition:var(--transition)">+</button>
   </div>
 
@@ -753,7 +753,7 @@
  <!-- Password Type -->
  <div class="form-group">
  <label class="form-label" for="type-select">Characters Type</label>
- <select id="type-select" class="form-input" style="width:100%;cursor:pointer">
+ <select aria-label="Type Select" id="type-select" class="form-input" style="width:100%;cursor:pointer">
  <option value="standard" selected>Numbers, Letters &amp; Symbols (Default)</option>
  <option value="alphanumeric">Numbers &amp; Letters (Alphanumeric)</option>
  <option value="letters">Only Letters (a-z, A-Z)</option>
@@ -780,7 +780,7 @@
  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.06)">
  <div style="display:flex; flex-direction:column;"><span style="font-size:0.82rem;color:var(--text-muted)">Save settings locally (length &amp; rules only)</span><span style="font-size:0.65rem; color:var(--text-muted); opacity:0.8; margin-top:2px;">If you are in default mode, no need to save.</span></div>
  <label class="toggle-switch-right" for="save-locally" style="display:inline-flex;align-items:center;margin:0;cursor:pointer" title="Save settings locally">
- <input type="checkbox" id="save-locally" role="switch" aria-checked="false" style="display:none">
+ <input aria-label="Save Locally" type="checkbox" id="save-locally" role="switch" aria-checked="false" style="display:none">
  <span class="toggle-track" aria-hidden="true"></span>
  </label>
  </div>
@@ -1434,7 +1434,7 @@ window.toggleWhyCloudDrawer = function() {
           <span style="font-size:0.72rem;color:var(--text-muted)">Fingerprint / Face ID for 1-tap unlock &amp; PIN recovery</span>
         </div>
         <label class="toggle-switch-right" for="setup-bio-checkbox" style="margin:0;cursor:pointer">
-          <input type="checkbox" id="setup-bio-checkbox" role="switch" style="display:none">
+          <input aria-label="Setup Bio Checkbox" type="checkbox" id="setup-bio-checkbox" role="switch" style="display:none">
           <span class="toggle-track" aria-hidden="true"></span>
         </label>
       </div>
