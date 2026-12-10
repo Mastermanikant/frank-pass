@@ -201,7 +201,7 @@
 - Samoa (WS): Standard WS$40 WST | 50% Launch Coupon: WS$20 WST
 - San Marino (SM): Standard €18 EUR | 50% Launch Coupon: €9 EUR
 - São Tomé and Príncipe (ST): Standard Db300 STN | 50% Launch Coupon: Db150 STN
-- Saudi Arabia (SA): Standard SR75 SAR | 50% Launch Coupon: SR38 SAR
+- Saudi Arabia (SA): Standard SR75 SAR | 50% Launch Coupon: SR37.50 SAR
 - Senegal (SN): Standard CFA5,100 XOF | 50% Launch Coupon: CFA2,550 XOF
 - Serbia (RS): Standard дин.1,100 RSD | 50% Launch Coupon: дин.550 RSD
 - Seychelles (SC): Standard SR200 SCR | 50% Launch Coupon: SR100 SCR
