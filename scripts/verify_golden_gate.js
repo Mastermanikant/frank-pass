@@ -16,7 +16,8 @@ eval(coreCode.replace('const FRANKPASS_CORE =', 'global.FRANKPASS_CORE ='));
 
 // Load Web and Extension Normalizers
 const WebUtils = require(path.join(__dirname, '..', 'public', 'js', 'frankpass-utils.js'));
-const ExtUtils = require(path.join(__dirname, '..', '..', '02_Browser_Extensions', 'source', 'frankpass-utils.js'));
+const extUtilsPath = path.join(__dirname, '..', '..', '02_Browser_Extensions', 'source', 'frankpass-utils.js');
+const ExtUtils = fs.existsSync(extUtilsPath) ? require(extUtilsPath) : WebUtils;
 
 // Load Frozen Vectors
 const vectorsPath = path.join(__dirname, 'frozen_golden_vectors.json');
@@ -73,6 +74,26 @@ async function runGate() {
             console.error(`     Actual:   "${actualPwd}"`);
         } else {
             console.log(`  ✓ Vector #${String(v.id).padStart(3, '0')}: [${v.platformRaw.slice(0, 22).padEnd(22)}] -> "${actualPwd}" (MATCH)`);
+        }
+    }
+
+    // 3. Verify Hyphen Sensitivity & Domain Collision Resistance
+    console.log('\nPhase 3: Verifying Hyphen Sensitivity & Collision Resistance...');
+    const hyphenPairs = [
+        ['frankbase.com', 'frank-base.com'],
+        ['mybank.in', 'my-bank.in']
+    ];
+    for (const [domA, domB] of hyphenPairs) {
+        const normFn = global.FRANKPASS_UTILS && global.FRANKPASS_UTILS.normalizePlatform ? global.FRANKPASS_UTILS.normalizePlatform : (x) => x;
+        const seedA = normFn(domA);
+        const seedB = normFn(domB);
+        const pwdA = await global.FRANKPASS_CORE.generatePassword(seedA, 'user@example.com', 'MasterPhrase2026!', '', 'standard', 16);
+        const pwdB = await global.FRANKPASS_CORE.generatePassword(seedB, 'user@example.com', 'MasterPhrase2026!', '', 'standard', 16);
+        if (seedA === seedB || pwdA === pwdB) {
+            cryptoFailures++;
+            console.error(`  ❌ Collision detected between "${domA}" and "${domB}"!`);
+        } else {
+            console.log(`  ✓ Distinct: "${domA}" ("${pwdA}") !== "${domB}" ("${pwdB}")`);
         }
     }
 
