@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrankPass Offline - Air-Gapped Password &amp; PIN Generator</title>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --card2:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#6366f1; --accent2:#8b5cf6; --border:rgba(148,163,184,0.18); --ok:#10b981; --err:#ef4444; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#1e1b4b 0%,var(--bg) 55%); color:var(--text); line-height:1.55; padding:16px; min-height:100vh; }
+    .wrap { max-width:680px; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+    .brand { font-weight:900; font-size:1.15rem; display:flex; align-items:center; gap:8px; letter-spacing:-0.02em; }
+    .badge { font-size:0.72rem; background:rgba(16,185,129,0.16); color:var(--ok); padding:3px 9px; border-radius:999px; font-weight:700; border:1px solid rgba(16,185,129,0.28); }
+    .btn { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:0.84rem; font-weight:700; cursor:pointer; min-height:40px; transition:transform 0.15s, border-color 0.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#fff; width:100%; font-size:0.98rem; min-height:48px; box-shadow:0 8px 24px rgba(99,102,241,0.35); }
+    .btn-active { background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; color:#fff; }
+    .card { background:rgba(15,23,42,0.88); backdrop-filter:blur(12px); border:1px solid var(--border); border-radius:18px; padding:18px; margin-bottom:16px; box-shadow:0 12px 32px rgba(0,0,0,0.35); }
+    .founder { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .founder-avatar { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.1rem; color:#fff; flex-shrink:0; }
+    .slogan { font-size:0.78rem; color:var(--muted); font-style:italic; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); }
+    .mode-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    label { display:block; font-size:0.8rem; font-weight:700; color:var(--muted); margin:10px 0 4px; text-transform:uppercase; }
+    input, select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.95rem; }
+    .row-inline { display:flex; gap:8px; align-items:center; }
+    .norm-preview { font-size:0.78rem; color:var(--accent2); margin-top:4px; font-family:monospace; word-break:break-all; display:none; }
+    .out-box { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .out-val { font-family:monospace; font-size:1.05rem; word-break:break-all; flex:1; outline:none; }
+    .hint { font-size:0.76rem; color:var(--muted); margin-top:8px; }
+    .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--card2); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:10px; font-size:0.84rem; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.4); }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:9998; }
+    .modal { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; max-width:440px; width:100%; }
+    .chk-row { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:42px; font-size:0.86rem; cursor:pointer; }
+    .chk-row input { width:18px; height:18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span>🛡️ FrankPass Offline</span><span class="badge" id="lbl-airgap">0 Network Calls</span></div>
+      <div class="row-inline">
+        <button type="button" class="btn" id="btn-lang">🇮🇳 हिन्दी</button>
+        <button type="button" class="btn" id="btn-settings">⚙️ Settings</button>
+      </div>
+    </div>
+
+    <div class="card" id="founder-card">
+      <div class="founder">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="founder-avatar">MM</div>
+          <div>
+            <strong id="lbl-founder">Master Manikant Yadav</strong>
+            <div style="font-size:0.8rem;color:var(--muted)" id="lbl-sub">Founder &amp; Architect · 1,000,000 PBKDF2-HMAC-SHA512</div>
+          </div>
+        </div>
+        <span class="badge">v5.0.2 Offline</span>
+      </div>
+      <div class="slogan">"A password that was never stored on a server can never be stolen in a data breach."</div>
+      <div class="mode-row">
+        <button type="button" class="btn btn-active" id="mode-pass">⚡ Password Generator</button>
+        <button type="button" class="btn" id="mode-pin">🔢 PIN Generator</button>
+      </div>
+    </div>
+
+    <div class="card" id="generator-card">
+      <label for="inp-plat" id="lbl-plat">Platform / Bank / App</label>
+      <input id="inp-plat" type="text" placeholder="e.g. gmail, sbi, amazon" autocomplete="off">
+
+      <label for="inp-user" id="lbl-user">Username / Email (Optional)</label>
+      <input id="inp-user" type="text" placeholder="e.g. name@example.com" autocomplete="off">
+
+      <label for="inp-secret" id="lbl-secret">Master Secret Key (a-z, 0-9 only)</label>
+      <div class="row-inline">
+        <input id="inp-secret" type="password" placeholder="e.g. my secret phrase" autocomplete="off">
+        <button type="button" class="btn" id="btn-toggle-secret" aria-label="Show or hide secret key">👁️</button>
+      </div>
+      <div class="norm-preview" id="norm-preview"></div>
+
+      <div id="pass-opts" class="mode-row">
+        <div>
+          <label for="inp-len" id="lbl-len">Length</label>
+          <select id="inp-len"><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option><option value="24">24</option></select>
+        </div>
+        <div>
+          <label for="inp-var" id="lbl-var">Variation</label>
+          <input id="inp-var" type="number" min="1" max="99" value="1">
+        </div>
+      </div>
+
+      <div id="pin-opts" class="mode-row" style="display:none;">
+        <div>
+          <label for="inp-pin-len" id="lbl-pin-len">PIN Digits</label>
+          <select id="inp-pin-len"><option value="4" selected>4 Digits</option><option value="6">6 Digits</option></select>
+        </div>
+        <div>
+          <label for="inp-pin-var" id="lbl-pin-var">PIN Counter</label>
+          <input id="inp-pin-var" type="number" min="1" max="99" value="1">
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="btn-gen">⚡ Generate &amp; Copy</button>
+        <button type="button" class="btn" id="btn-gen-only" style="display:none;width:100%;margin-top:8px;">⚡ Generate Only (No Auto-Copy)</button>
+      </div>
+
+      <div class="out-box">
+        <div class="out-val" id="out-val">••••••••••••</div>
+        <button type="button" class="btn" id="btn-toggle-out">👁️</button>
+        <button type="button" class="btn" id="btn-copy" disabled>📋 Copy</button>
+      </div>
+      <div class="hint" id="lbl-hint">Zero data leaves your browser.</div>
+    </div>
+
+    <div class="card">
+      <strong id="lbl-export-title">Encrypted Offline Backup</strong>
+      <p style="font-size:0.8rem;color:var(--muted);margin:6px 0 10px;" id="lbl-export-desc">
+        Download a new standalone HTML file containing your AES-GCM encrypted Master Secret Key and local preferences, locked with a 6+ character PIN/password.
+      </p>
+      <button type="button" class="btn btn-primary" id="btn-export-html">⬇️ Download New HTML with Encrypted Key &amp; Data</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-bg" id="modal-settings">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="lbl-set-title">Offline Settings (Local Only)</strong>
+        <button type="button" class="btn" id="btn-close-settings">✕</button>
+      </div>
+      <label class="chk-row"><span>Auto-Copy on Generate</span><input type="checkbox" id="set-autocopy" checked></label>
+      <label class="chk-row"><span>Show "Generate &amp; Copy"</span><input type="checkbox" id="set-gencopy" checked></label>
+      <label class="chk-row"><span>Show "Generate Only"</span><input type="checkbox" id="set-genonly"></label>
+      <label class="chk-row"><span>Allow Editing Output Box</span><input type="checkbox" id="set-editable"></label>
+    </div>
+  </div>
+
+  <!-- Export / Unlock PIN Modal -->
+  <div class="modal-bg" id="modal-pin">
+    <div class="modal">
+      <strong id="pin-modal-title">Set Backup PIN / Password (Min 6 chars)</strong>
+      <p style="font-size:0.8rem;color:var(--muted);margin:6px 0 10px;" id="pin-modal-desc">Used to encrypt/decrypt your Master Secret Key with PBKDF2-SHA256 (600,000 rounds) + AES-GCM-256.</p>
+      <input type="password" id="pin-modal-input" placeholder="Minimum 6 characters / digits" autocomplete="off">
+      <div class="mode-row" style="margin-top:12px;">
+        <button type="button" class="btn" id="pin-modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="pin-modal-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="fp-embedded-vault" type="application/json">null</script>
+  <script>
+    (function () {
+      const APP_ID = "FrankPass";
+      const VERSION = "v1";
+      const SALT_STR = "FrankbaseSuperSecretMango2026!";
+      const UPPER = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      const LOWER = "abcdefghijkmnopqrstuvwxyz";
+      const NUMS = "23456789";
+      const SYMS = "!@#$%^&*()-_=+[]{}|;:,.<>?";
+
+      let lang = 'en';
+      let mode = 'password';
+      let lastRawOut = '';
+      let outMasked = true;
+      let secretVisible = false;
+      let autoLockTimer = null;
+
+      function toast(msg) {
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+      }
+
+      function resetAutoLock() {
+        if (autoLockTimer) clearTimeout(autoLockTimer);
+        autoLockTimer = setTimeout(() => {
+          document.getElementById('inp-secret').value = '';
+          document.getElementById('norm-preview').textContent = '';
+          lastRawOut = '';
+          document.getElementById('out-val').textContent = '••••••••••••';
+          toast(lang === 'hi' ? '5 मिनट निष्क्रियता के कारण वॉल्ट लॉक हो गया।' : 'Auto-locked after 5 minutes of inactivity.');
+        }, 5 * 60 * 1000);
+      }
+      ['click', 'keydown', 'input'].forEach(e => window.addEventListener(e, resetAutoLock, { passive: true }));
+
+      async function getLocalPepper(plat, user, key) {
+        const normKey = (key || '').toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
+        if (!normKey) throw new Error(lang === 'hi' ? 'कृपया Master Secret Key (a-z, 0-9) डालें।' : 'Please enter a Master Secret Key (a-z, 0-9).');
+        const dataStr = `Version=${VERSION}|User=${user}|Plat=${plat}|Key=${normKey}`;
+        const enc = new TextEncoder();
+        const k = await crypto.subtle.importKey('raw', enc.encode(SALT_STR), { name: 'HMAC', hash: 'SHA-512' }, false, ['sign']);
+        const sig = await crypto.subtle.sign('HMAC', k, enc.encode(dataStr));
+        let cur = new Uint8Array(sig);
+        for (let i = 0; i < 1000; i++) {
+          const buf = new Uint8Array(cur.length + SALT_STR.length);
+          buf.set(cur);
+          buf.set(enc.encode(SALT_STR), cur.length);
+          cur = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+        }
+        return Array.from(cur).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function mapBytes(bytes, prof, len) {
+        const charset = prof === 'numeric' ? '0123456789' : (UPPER + LOWER + NUMS + SYMS);
+        const validMax = 256 - (256 % charset.length);
+        const out = [];
+        let idx = 0;
+        while (out.length < len && idx < bytes.length) {
+          const b = bytes[idx++];
+          if (b < validMax) out.push(charset[b % charset.length]);
+        }
+        return out.join('');
+      }
+
+      async function derive(plat, user, key, vr, prof, len) {
+        const p = (plat || '').toLowerCase().replace(/\s+/g, '');
+        const u = (user || '').toLowerCase().replace(/\s+/g, '');
+        const pepper = await getLocalPepper(p, u, key);
+        const ctx = `${APP_ID.length}:${APP_ID}|${VERSION.length}:${VERSION}|${p.length}:${p}|${u.length}:${u}|${pepper.length}:${pepper}|${String(vr).length}:${vr}|${prof.length}:${prof}|${String(len).length}:${len}`;
+        const enc = new TextEncoder();
+        const baseKey = await crypto.subtle.importKey('raw', enc.encode(pepper.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(ctx.normalize('NFC')), iterations: 1000000, hash: 'SHA-512' }, baseKey, 512);
+        const prk = await crypto.subtle.importKey('raw', bits, { name: 'HMAC', hash: 'SHA-512' }, false, ['sign']);
+        const s1 = new Uint8Array(await crypto.subtle.sign('HMAC', prk, new Uint8Array([1])));
+        return mapBytes(s1, prof, len);
+      }
+
+      const secretEl = document.getElementById('inp-secret');
+      const normEl = document.getElementById('norm-preview');
+      function updateNormPreview() {
+        const norm = secretEl.value.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
+        normEl.textContent = norm ? ('Normalized: ' + norm) : '';
+        normEl.style.display = (secretVisible && norm) ? 'block' : 'none';
+      }
+      secretEl.addEventListener('input', function () {
+        if (/[^a-zA-Z0-9\s]/.test(secretEl.value)) {
+          secretEl.value = secretEl.value.replace(/[^a-zA-Z0-9\s]/g, '');
+          toast(lang === 'hi' ? 'केवल Roman अक्षर (a-z और 0-9) मान्य हैं।' : 'Allowed characters: a-z and 0-9 only');
+        }
+        updateNormPreview();
+      });
+
+      document.getElementById('btn-toggle-secret').addEventListener('click', function () {
+        secretVisible = !secretVisible;
+        secretEl.type = secretVisible ? 'text' : 'password';
+        updateNormPreview();
+      });
+
+      function renderOutput() {
+        const outEl = document.getElementById('out-val');
+        if (!lastRawOut) { outEl.textContent = '••••••••••••'; return; }
+        outEl.textContent = outMasked ? '•'.repeat(lastRawOut.length) : lastRawOut;
+        const editable = localStorage.getItem('fp_off_editable') === 'true';
+        outEl.contentEditable = (!outMasked && editable) ? 'true' : 'false';
+      }
+
+      document.getElementById('btn-toggle-out').addEventListener('click', function () {
+        outMasked = !outMasked;
+        renderOutput();
+      });
+
+      async function runGenerate(skipCopy) {
+        try {
+          const plat = document.getElementById('inp-plat').value;
+          const user = document.getElementById('inp-user').value;
+          const key = secretEl.value;
+          const isPin = mode === 'pin';
+          const len = parseInt(document.getElementById(isPin ? 'inp-pin-len' : 'inp-len').value, 10);
+          const vr = document.getElementById(isPin ? 'inp-pin-var' : 'inp-var').value || '1';
+          lastRawOut = await derive(plat, user, key, vr, isPin ? 'numeric' : 'standard', len);
+          outMasked = true;
+          renderOutput();
+          document.getElementById('btn-copy').disabled = false;
+          const autoCopy = (localStorage.getItem('fp_off_autocopy') ?? 'true') === 'true';
+          if (!skipCopy && autoCopy && navigator.clipboard) {
+            await navigator.clipboard.writeText(lastRawOut).catch(() => {});
+            toast(lang === 'hi' ? 'जनरेट और कॉपी हो गया!' : 'Generated & Copied!');
+          } else {
+            toast(lang === 'hi' ? 'जनरेट हो गया (कॉपी नहीं किया गया)।' : 'Generated (not copied).');
+          }
+        } catch (err) {
+          toast(err.message || 'Error');
+        }
+      }
+
+      document.getElementById('btn-gen').addEventListener('click', () => runGenerate(false));
+      document.getElementById('btn-gen-only').addEventListener('click', () => runGenerate(true));
+      document.getElementById('btn-copy').addEventListener('click', async () => {
+        const outEl = document.getElementById('out-val');
+        const txt = (!outMasked && localStorage.getItem('fp_off_editable') === 'true') ? outEl.textContent.trim() : lastRawOut;
+        if (txt && navigator.clipboard) {
+          await navigator.clipboard.writeText(txt).catch(() => {});
+          toast(lang === 'hi' ? 'क्लिपबोर्ड पर कॉपी हो गया!' : 'Copied to clipboard!');
+        }
+      });
+
+      document.getElementById('mode-pass').addEventListener('click', function () {
+        mode = 'password';
+        this.classList.add('btn-active');
+        document.getElementById('mode-pin').classList.remove('btn-active');
+        document.getElementById('pass-opts').style.display = 'grid';
+        document.getElementById('pin-opts').style.display = 'none';
+      });
+      document.getElementById('mode-pin').addEventListener('click', function () {
+        mode = 'pin';
+        this.classList.add('btn-active');
+        document.getElementById('mode-pass').classList.remove('btn-active');
+        document.getElementById('pass-opts').style.display = 'none';
+        document.getElementById('pin-opts').style.display = 'grid';
+      });
+
+      function syncSettingsUI() {
+        const ac = (localStorage.getItem('fp_off_autocopy') ?? 'true') === 'true';
+        const gc = (localStorage.getItem('fp_off_gencopy') ?? 'true') === 'true';
+        const go = (localStorage.getItem('fp_off_genonly') ?? 'false') === 'true';
+        const ed = (localStorage.getItem('fp_off_editable') ?? 'false') === 'true';
+        document.getElementById('set-autocopy').checked = ac;
+        document.getElementById('set-gencopy').checked = gc;
+        document.getElementById('set-genonly').checked = go;
+        document.getElementById('set-editable').checked = ed;
+        document.getElementById('btn-gen').style.display = (!gc && go) ? 'none' : 'block';
+        document.getElementById('btn-gen-only').style.display = go ? 'block' : 'none';
+      }
+      syncSettingsUI();
+
+      document.getElementById('btn-settings').addEventListener('click', () => { document.getElementById('modal-settings').style.display = 'flex'; });
+      document.getElementById('btn-close-settings').addEventListener('click', () => { document.getElementById('modal-settings').style.display = 'none'; });
+      [['set-autocopy', 'fp_off_autocopy'], ['set-gencopy', 'fp_off_gencopy'], ['set-genonly', 'fp_off_genonly'], ['set-editable', 'fp_off_editable']].forEach(([id, k]) => {
+        document.getElementById(id).addEventListener('change', function () {
+          localStorage.setItem(k, this.checked ? 'true' : 'false');
+          syncSettingsUI();
+        });
+      });
+
+      // Encrypted Self-Export & Unlock (PBKDF2-SHA256 600k + AES-GCM-256)
+      async function deriveWrapKey(pass, salt) {
+        const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      }
+
+      let pinAction = null;
+      function openPinModal(title, cb) {
+        document.getElementById('pin-modal-title').textContent = title;
+        document.getElementById('pin-modal-input').value = '';
+        document.getElementById('modal-pin').style.display = 'flex';
+        pinAction = cb;
+      }
+      document.getElementById('pin-modal-cancel').addEventListener('click', () => { document.getElementById('modal-pin').style.display = 'none'; });
+      document.getElementById('pin-modal-ok').addEventListener('click', async () => {
+        const val = document.getElementById('pin-modal-input').value;
+        if (val.length < 6) { toast('Minimum 6 characters/digits required.'); return; }
+        document.getElementById('modal-pin').style.display = 'none';
+        if (pinAction) await pinAction(val);
+      });
+
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        if (!secretEl.value.trim()) { toast('Enter Master Secret Key first.'); return; }
+        openPinModal('Set Backup PIN / Password (Min 6 chars)', async (pass) => {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveWrapKey(pass, salt);
+          const payload = JSON.stringify({
+            secretKey: secretEl.value,
+            prefs: {
+              autocopy: localStorage.getItem('fp_off_autocopy') ?? 'true',
+              gencopy: localStorage.getItem('fp_off_gencopy') ?? 'true',
+              genonly: localStorage.getItem('fp_off_genonly') ?? 'false',
+              editable: localStorage.getItem('fp_off_editable') ?? 'false'
+            }
+          });
+          const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(payload)));
+          const b64 = a => btoa(String.fromCharCode(...a));
+          const bundle = JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(ct) });
+          const clone = document.documentElement.outerHTML.replace(
+            /<script id="fp-embedded-vault" type="application\/json">[\s\S]*?<\/script>/,
+            `<script id="fp-embedded-vault" type="application/json">${bundle}<\/script>`
+          );
+          const blob = new Blob(['<!DOCTYPE html>\n' + clone], { type: 'text/html' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'frankpass-offline-vault.html';
+          a.click();
+          toast('Encrypted offline HTML downloaded!');
+        });
+      });
+
+      // Auto-scroll to generator & check embedded vault on load
+      window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('generator-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try {
+          const raw = document.getElementById('fp-embedded-vault').textContent.trim();
+          const data = JSON.parse(raw);
+          if (data && data.c) {
+            openPinModal('Unlock Embedded Offline Vault (Min 6 chars)', async (pass) => {
+              try {
+                const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+                const key = await deriveWrapKey(pass, unb64(data.s));
+                const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(data.i) }, key, unb64(data.c));
+                const obj = JSON.parse(new TextDecoder().decode(pt));
+                secretEl.value = obj.secretKey || '';
+                if (obj.prefs) {
+                  localStorage.setItem('fp_off_autocopy', obj.prefs.autocopy);
+                  localStorage.setItem('fp_off_gencopy', obj.prefs.gencopy);
+                  localStorage.setItem('fp_off_genonly', obj.prefs.genonly);
+                  localStorage.setItem('fp_off_editable', obj.prefs.editable);
+                  syncSettingsUI();
+                }
+                toast('Offline vault unlocked!');
+              } catch (e) {
+                toast('Incorrect PIN / password.');
+              }
+            });
+          }
+        } catch (e) {}
+      });
+
+      document.getElementById('btn-lang').addEventListener('click', function () {
+        lang = lang === 'en' ? 'hi' : 'en';
+        this.textContent = lang === 'en' ? '🇮🇳 हिन्दी' : '🇬🇧 English';
+        document.getElementById('lbl-airgap').textContent = lang === 'en' ? '0 Network Calls' : '0 नेटवर्क कॉल';
+        document.getElementById('mode-pass').textContent = lang === 'en' ? '⚡ Password Generator' : '⚡ पासवर्ड जनरेटर';
+        document.getElementById('mode-pin').textContent = lang === 'en' ? '🔢 PIN Generator' : '🔢 PIN जनरेटर';
+        document.getElementById('btn-gen').textContent = lang === 'en' ? '⚡ Generate & Copy' : '⚡ जनरेट और कॉपी करें';
+        document.getElementById('btn-gen-only').textContent = lang === 'en' ? '⚡ Generate Only (No Auto-Copy)' : '⚡ केवल जनरेट करें (बिना कॉपी)';
+      });
+    })();
+  </script>
+</body>
+</html>
