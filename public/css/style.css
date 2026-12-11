@@ -79,8 +79,7 @@ body {
 }
 
 main {
-  opacity: 0;
-  animation: fadeIn 0.35s ease 0.05s forwards;
+  opacity: 1;
 }
 
 /* Legal page - no mobile bottom nav padding */

@@ -6,6 +6,13 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: frankpass-prod-deploy
+  cancel-in-progress: false
+
 jobs:
   test-and-deploy:
     name: CI Gatekeeper & Cloudflare Pages Deploy

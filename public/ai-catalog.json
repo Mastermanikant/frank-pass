@@ -20,8 +20,8 @@
     {
       "identifier": "urn:air:frankpass:atm-upi-pin-generator",
       "displayName": "FrankPass ATM & UPI PIN Generator",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
-      "url": "https://frankpass.com/atm-upi-pin-security-guide.html",
+      "type": "text/html",
+      "url": "https://frankpass.com/en/pin",
       "description": "Deterministic 4-digit and 6-digit banking and UPI PIN generator.",
       "representativeQueries": [
         "Generate ATM UPI PIN deterministically",
@@ -32,7 +32,7 @@
     {
       "identifier": "urn:air:frankpass:sovereign-pricing",
       "displayName": "FrankPass Pro Sovereign 230-Country Localized Pricing",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "type": "text/plain",
       "url": "https://frankpass.com/pricing-llms-full.txt",
       "description": "Official 230-country sovereign localized pricing index for FrankPass Pro Lifetime Hardware Pass. Zero subscriptions, zero floating decimals, sovereign purchasing power parity across 230 countries.",
       "representativeQueries": [

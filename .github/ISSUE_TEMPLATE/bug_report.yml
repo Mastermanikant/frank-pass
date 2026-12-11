@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a verified bug on frankpass.com (no feature requests)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Note: FrankPass does not accept unsolicited feature requests.
+        **NEVER share your real Master Secret Key, real PIN, or real passwords here.**
+  - type: input
+    id: url
+    attributes:
+      label: Affected Page URL
+      placeholder: "https://frankpass.com/en/pin"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear steps to reproduce the bug.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & OS
+      placeholder: "Chrome 131 on Windows 11 / Android"
+    validations:
+      required: true

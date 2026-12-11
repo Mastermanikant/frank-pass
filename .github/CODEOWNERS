@@ -1,0 +1,9 @@
+# Global repository ownership - all changes require owner review
+* @Mastermanikant
+/public/js/ @Mastermanikant
+/public/_headers @Mastermanikant
+/public/_redirects @Mastermanikant
+/public/service-worker.js @Mastermanikant
+/.github/ @Mastermanikant
+/scripts/ @Mastermanikant
+/wrangler.toml @Mastermanikant

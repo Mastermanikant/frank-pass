@@ -2,6 +2,8 @@
 # Hard limit: 100 rules. Clean 1-hop 301 bilingual migration.
 
 # 1. ENGLISH INNER PAGES (/slug & /slug.html -> /en/slug 301)
+/en / 301
+/en/ / 301
 /about-us /en/about-us 301
 /about-us.html /en/about-us 301
 /docs /en/docs 301

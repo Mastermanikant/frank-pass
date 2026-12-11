@@ -1,0 +1,31 @@
+# SOURCE-AVAILABLE AUDIT & SECURITY VERIFICATION LICENSE - FRANKPASS
+
+Copyright (c) 2026 Master Manikant Yadav. All rights reserved.
+
+## 1. OWNERSHIP & INTELLECTUAL PROPERTY
+FrankPass (the "Software"), including all cryptographic source code, derivation algorithms, normalizations, architecture, visual identity, icons, and technical documentation, is the exclusive intellectual property of Master Manikant Yadav (the "Owner").
+
+## 2. PERMITTED USE (PERSONAL & AUDIT ONLY)
+You are granted a strictly limited, non-exclusive, non-transferable, revocable license to use the Software solely for:
+- Personal offline password generation inside your own local browser.
+- Academic inspection, security auditing, and verification of cryptographic integrity.
+
+## 3. STRICT PROHIBITIONS (TOTAL SERVICE PROHIBITION)
+Under this license, you are EXPRESSLY AND UNCONDITIONALLY FORBIDDEN from:
+1. **No Hosted Services (Paid or Free):** You may NOT host, deploy, run, mirror, or offer the Software (or any derivative or fork) as a public or private web service, SaaS, website, API, bot, browser extension, or mobile application, whether offered free of charge, with advertisements, or for payment.
+2. **No Commercial Exploitation:** You may NOT sell, license, lease, sublicense, monetize, or derive financial benefit from the Software.
+3. **No Redistribution or Mirroring:** You may NOT redistribute, re-upload, or host the source code or binaries on third-party servers, CDNs, app stores (Chrome Web Store, Firefox Add-ons, Google Play, Apple App Store), or domain names.
+4. **No Rebranding or Masking:** You may NOT remove, alter, or obscure "FrankPass", "Master Manikant Yadav", or any associated copyright notices, logos, or cryptographic specifications.
+
+## 4. STRICT LEGAL LIABILITY & ENFORCEMENT
+- **Direct Financial Liability:** Any unauthorized deployment, mirroring, or operation of the Software (paid or free) directly infringes on the exclusive copyright of Master Manikant Yadav. The infringer shall be held strictly and personally liable for all resultant commercial damages, business disruption, lost revenue, brand dilution, and profits generated from such infringement.
+- **Legal Action & Injunctions:** The Owner reserves the full legal right to initiate immediate civil lawsuits, criminal copyright complaints under the Indian Copyright Act 1957 and Information Technology Act 2000, international DMCA takedowns, and cross-border emergency injunctions.
+- **Cost Recovery:** In any enforcement action, the infringer shall be liable to compensate Master Manikant Yadav for all legal costs, court fees, statutory damages, and reasonable attorney fees.
+
+## 5. DISCLAIMER OF WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. UNDER NO CIRCUMSTANCES SHALL MASTER MANIKANT YADAV OR FRANKBASE BE LIABLE FOR ANY CLAIM, DAMAGES, LOSS OF PASSWORDS, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
+
+---
+**Official Owner Desk:** connect@mastermanikant.com | support@frankpass.com  
+**Official Project URL:** https://frankpass.com  
+**Verified Source:** https://github.com/Mastermanikant/frank-pass

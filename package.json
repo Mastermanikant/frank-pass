@@ -7,7 +7,7 @@
     "test": "node scripts/ci_gatekeeper.js"
   },
   "author": "Master Manikant",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://frankpass.com",
   "repository": {
     "type": "git",

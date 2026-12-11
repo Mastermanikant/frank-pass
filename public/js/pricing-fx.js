@@ -4077,14 +4077,21 @@
       let badgeBg = 'rgba(139,92,246,0.18)';
       let badgeColor = 'var(--accent-light)';
 
-      if (pcs >= 6) {
+      if (pcs >= 10) {
         volumeDiscountPct = 0.50;
         badgeText = isHindi ? '50% टीम वॉल्यूम छूट' : '50% Team Volume Discount';
         badgeBg = 'rgba(56,189,248,0.18)';
         badgeColor = '#38bdf8';
+      } else if (pcs >= 6) {
+        volumeDiscountPct = 0.40 + (pcs - 5) * 0.02;
+        const pctLabel = Math.round(volumeDiscountPct * 100);
+        badgeText = isHindi ? pctLabel + '% टीम वॉल्यूम छूट' : pctLabel + '% Team Volume Discount';
+        badgeBg = 'rgba(56,189,248,0.18)';
+        badgeColor = '#38bdf8';
       } else if (pcs >= 2) {
-        volumeDiscountPct = 0.30;
-        badgeText = isHindi ? '30% वॉल्यूम छूट' : '30% Volume Discount';
+        volumeDiscountPct = 0.20 + (pcs - 1) * 0.05;
+        const pctLabel = Math.round(volumeDiscountPct * 100);
+        badgeText = isHindi ? pctLabel + '% वॉल्यूम छूट' : pctLabel + '% Volume Discount';
         badgeBg = 'rgba(234,179,8,0.18)';
         badgeColor = '#eab308';
       }

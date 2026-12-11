@@ -1,0 +1,24 @@
+name: Language Translation
+description: Propose or update a language translation for frankpass.com
+title: "[Translation]: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only language translations and typo fixes are open to community contributions.
+        Please read `CONTRIBUTING.md` before submitting a PR.
+  - type: input
+    id: language
+    attributes:
+      label: Target Language & ISO Code
+      placeholder: "Spanish (es) / Bengali (bn)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Pages Covered
+      description: List the pages you plan to translate or fix.
+    validations:
+      required: true

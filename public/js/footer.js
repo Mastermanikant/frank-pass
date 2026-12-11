@@ -727,11 +727,11 @@
   function ensureCountryDropdown() {
     if (document.getElementById('country-trigger') && typeof window.COUNTRY_LIST === 'undefined' && !window.__fp_country_dropdown_inited) {
       const s1 = document.createElement('script');
-      s1.src = '/country-data.js?v=4.2.8';
+      s1.src = '/js/country-data.min.js?v=4.2.8';
       s1.onload = function() {
         if (!window.__fp_country_dropdown_inited) {
           const s2 = document.createElement('script');
-          s2.src = '/country-dropdown.js?v=4.2.8';
+          s2.src = '/js/country-dropdown.min.js?v=4.2.8';
           document.body.appendChild(s2);
         }
       };
@@ -833,7 +833,7 @@
       var cbScript = document.createElement('script');
       cbScript.id = 'fp-ai-chatbot-script';
       cbScript.defer = true;
-      cbScript.src = '/ai-nav-chatbot.js?v=5.4.1';
+      cbScript.src = '/js/ai-nav-chatbot.js?v=5.4.1';
       document.body.appendChild(cbScript);
     }
   }

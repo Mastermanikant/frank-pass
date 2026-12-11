@@ -67,6 +67,8 @@ const FRANKPASS_CORE = (function () {
         } else if (profile === 'numeric') {
             charset = "0123456789";
             requireNum = false;
+        } else {
+            throw new Error('Invalid password profile: ' + profile);
         }
 
         const charsetLen = charset.length;
@@ -139,13 +141,19 @@ const FRANKPASS_CORE = (function () {
                 pepStr = platformOrObj.pepper || null;
             }
 
-            platform = (platform || '').toString().toLowerCase().replace(/\s+/g, '');
-            user = (user || '').toString().toLowerCase().replace(/\s+/g, '');
+            platform = (platform || '').toString().normalize('NFC').toLowerCase().replace(/\s+/g, '');
+            user = (user || '').toString().normalize('NFC').toLowerCase().replace(/\s+/g, '');
 
             try {
                 const encoder = new TextEncoder();
 
                 // 1. Use provided pepper or generate locally
+                if (!pepStr) {
+                    const normalizedKeyCheck = (key || '').toString().normalize('NFC').toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
+                    if (!normalizedKeyCheck) {
+                        throw new Error('Master Secret Key must contain at least one Roman character (a-z or 0-9).');
+                    }
+                }
                 const pepper = pepStr || await getLocalPepper(platform, user, key);
 
                 // 2. Context Vector

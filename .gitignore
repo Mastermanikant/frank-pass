@@ -21,7 +21,7 @@ node_modules/
 .wrangler/
 .vercel/
 
-# Environment files — NEVER commit these (contain secret API keys)
+# Environment files - NEVER commit these (contain secret API keys)
 .env
 .env.*
 .env.local
@@ -29,9 +29,11 @@ node_modules/
 .env.production.local
 .env.test.local
 
-# Internal strategy & audits (keep in 04_Strategy_and_Docs)
+# Internal strategy & audits (keep local-only)
 _internal_docs/
 _rollback_vault/
+audits/
+README.txt
 
 # Build outputs
 dist/

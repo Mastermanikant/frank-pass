@@ -76,15 +76,3 @@
 
 /products-hindi.html
   X-Robots-Tag: noindex, nofollow, noarchive
-
-/sponsors
-  X-Robots-Tag: noindex, follow
-
-/sponsors.html
-  X-Robots-Tag: noindex, follow
-
-/sponsors-hindi
-  X-Robots-Tag: noindex, follow
-
-/sponsors-hindi.html
-  X-Robots-Tag: noindex, follow
