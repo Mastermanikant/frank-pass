@@ -787,6 +787,9 @@
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
  <span>Generate Secure Password</span>
  </button>
+ <button id="generate-only-btn" class="btn-ghost" type="button" aria-label="Generate password without copying" style="display:none;width:100%;justify-content:center;margin-top:0.55rem;min-height:44px;border:1px solid var(--border);border-radius:12px;font-weight:700;">
+ <span>Generate Only (No Auto-Copy)</span>
+ </button>
  </div>
 
   <!-- ============================================================
@@ -2001,6 +2004,7 @@ window.toggleWhyCloudDrawer = function() {
 </script>
 <script src="/js/pwa-install.js?v=5.0.1"></script>
 
+<script defer src="/js/clipboard-prefs.js?v=5.0.2"></script>
 </body>
 </html>
 

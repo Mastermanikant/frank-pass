@@ -395,6 +395,35 @@
       </button>
     </div>
 
+    <!-- Generator & Clipboard Security Settings (Local Only) -->
+    <div id="profile-clipboard-card" style="margin-top:1.25rem;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem">
+      <div style="font-size:0.9rem;font-weight:800;color:var(--text-primary);margin-bottom:0.35rem;display:flex;align-items:center;gap:8px;">
+        <span>📋</span>
+        <span>Generator &amp; Clipboard Security (Local Only)</span>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 0.85rem;line-height:1.45">
+        Stored locally on this device only. Control auto-copy behavior, visible generator buttons, and output editing for clipboard spoof protection.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.84rem;color:var(--text-primary)">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>Auto-Copy on Generate</strong> <span style="color:var(--text-muted);font-size:0.76rem">(Default ON)</span></span>
+          <input type="checkbox" id="pref-auto-copy" checked style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>Show "Generate &amp; Copy" Button</strong> <span style="color:var(--text-muted);font-size:0.76rem">(Default ON)</span></span>
+          <input type="checkbox" id="pref-btn-gen-copy" checked style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>Show "Generate Only" Button</strong> <span style="color:var(--text-muted);font-size:0.76rem">(No auto-copy)</span></span>
+          <input type="checkbox" id="pref-btn-gen-only" style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>Allow Editing Output Box</strong> <span style="color:var(--text-muted);font-size:0.76rem">(Add extra chars before Copy)</span></span>
+          <input type="checkbox" id="pref-output-editable" style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+      </div>
+    </div>
+
     <!-- 30-Day Recycle Bin Drawer -->
     <div id="profile-trash-card" style="margin-top:1.25rem;background:var(--bg-tertiary);border:1px dashed var(--border);border-radius:12px;padding:0.9rem 1.15rem">
       <button type="button" id="btn-toggle-trash" aria-expanded="false" aria-controls="profile-trash-container" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;width:100%;background:none;border:none;color:inherit;font:inherit;text-align:left;padding:0">
@@ -626,6 +655,23 @@
   const PINNED_USERNAMES_KEY = 'fp_pinned_usernames';
   const SAVE_USERNAMES_PREF_KEY = 'fp_save_usernames_enabled';
   const CLIPBOARD_AUTOCLEAR_KEY = 'fp_clipboard_autoclear';
+
+  // Generator & Clipboard Preferences
+  [
+    { id: 'pref-auto-copy', key: 'fp_auto_copy', def: 'true' },
+    { id: 'pref-btn-gen-copy', key: 'fp_btn_gen_copy', def: 'true' },
+    { id: 'pref-btn-gen-only', key: 'fp_btn_gen_only', def: 'false' },
+    { id: 'pref-output-editable', key: 'fp_output_editable', def: 'false' }
+  ].forEach(function(item) {
+    const el = document.getElementById(item.id);
+    if (!el) return;
+    const val = localStorage.getItem(item.key);
+    el.checked = (val === null ? item.def : val) === 'true';
+    el.addEventListener('change', function() {
+      localStorage.setItem(item.key, el.checked ? 'true' : 'false');
+      showToast('Saved locally on this device', 'success');
+    });
+  });
   const MAX_ACCOUNTS = 50;
   const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Days
 

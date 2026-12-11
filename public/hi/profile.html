@@ -387,6 +387,35 @@
       </button>
     </div>
 
+    <!-- Generator & Clipboard Security Settings (Local Only) -->
+    <div id="profile-clipboard-card" style="margin-top:1.25rem;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem">
+      <div style="font-size:0.9rem;font-weight:800;color:var(--text-primary);margin-bottom:0.35rem;display:flex;align-items:center;gap:8px;">
+        <span>📋</span>
+        <span>जनरेटर व क्लिपबोर्ड सुरक्षा (केवल लोकल)</span>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 0.85rem;line-height:1.45">
+        यह सेटिंग केवल इसी डिवाइस पर सेव रहती है। ऑटो-कॉपी, जनरेटर बटन और कॉपी से पहले पासवर्ड बॉक्स एडिट करने का नियंत्रण यहाँ से बदलें।
+      </p>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.84rem;color:var(--text-primary)">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>जनरेट होते ही ऑटो-कॉपी</strong> <span style="color:var(--text-muted);font-size:0.76rem">(डिफ़ॉल्ट ON)</span></span>
+          <input type="checkbox" id="pref-auto-copy" checked style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>"Generate &amp; Copy" बटन दिखाएं</strong> <span style="color:var(--text-muted);font-size:0.76rem">(डिफ़ॉल्ट ON)</span></span>
+          <input type="checkbox" id="pref-btn-gen-copy" checked style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>"Generate Only" बटन दिखाएं</strong> <span style="color:var(--text-muted);font-size:0.76rem">(बिना ऑटो-कॉपी)</span></span>
+          <input type="checkbox" id="pref-btn-gen-only" style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px">
+          <span><strong>आउटपुट बॉक्स एडिट करने दें</strong> <span style="color:var(--text-muted);font-size:0.76rem">(कॉपी से पहले अतिरिक्त अंक जोड़ें)</span></span>
+          <input type="checkbox" id="pref-output-editable" style="width:18px;height:18px;accent-color:var(--accent)">
+        </label>
+      </div>
+    </div>
+
     <!-- 30-Day Recycle Bin Drawer (Hindi) -->
     <div id="profile-trash-card" style="margin-top:1.25rem;background:var(--bg-tertiary);border:1px dashed var(--border);border-radius:12px;padding:0.9rem 1.15rem">
       <button type="button" id="btn-toggle-trash" aria-expanded="false" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:none;border:none;padding:0;width:100%;text-align:left">
@@ -619,6 +648,23 @@
   const PINNED_USERNAMES_KEY = 'fp_pinned_usernames';
   const SAVE_USERNAMES_PREF_KEY = 'fp_save_usernames_enabled';
   const CLIPBOARD_AUTOCLEAR_KEY = 'fp_clipboard_autoclear';
+
+  // Generator & Clipboard Preferences
+  [
+    { id: 'pref-auto-copy', key: 'fp_auto_copy', def: 'true' },
+    { id: 'pref-btn-gen-copy', key: 'fp_btn_gen_copy', def: 'true' },
+    { id: 'pref-btn-gen-only', key: 'fp_btn_gen_only', def: 'false' },
+    { id: 'pref-output-editable', key: 'fp_output_editable', def: 'false' }
+  ].forEach(function(item) {
+    const el = document.getElementById(item.id);
+    if (!el) return;
+    const val = localStorage.getItem(item.key);
+    el.checked = (val === null ? item.def : val) === 'true';
+    el.addEventListener('change', function() {
+      localStorage.setItem(item.key, el.checked ? 'true' : 'false');
+      showToast('इसी डिवाइस पर सेव हो गया', 'success');
+    });
+  });
   const MAX_ACCOUNTS = 50;
   const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000; // 30 Days
 
