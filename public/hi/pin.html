@@ -213,9 +213,9 @@
        ============================================================ -->
   <div class="card-glass" style="padding:1.75rem;border-radius:24px;border:1px solid rgba(139,92,246,0.35);background:var(--card-glass-bg);box-shadow:var(--card-shadow)">
     
-    <!-- Input 1: Bank / Card / App Name -->
+    <!-- Input 1: बैंक, कार्ड या ऐप का नाम -->
     <div class="form-group" style="margin-bottom:1.25rem">
-      <label class="form-label" for="pin-platform" style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em">Bank / Card / App Name</label>
+      <label class="form-label" for="pin-platform" style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em">बैंक, कार्ड या ऐप का नाम</label>
       <div class="input-wrapper" style="position:relative">
         <input aria-label="e.g. SBI ATM Card, Google Pay, HDFC..." id="pin-platform" class="form-input" type="text" list="pin-platform-list" placeholder="e.g. SBI ATM Card, Google Pay, HDFC..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:1rem;padding:0.85rem 2.5rem 0.85rem 1rem">
         <div id="pin-platform-valid-icon" class="input-indicator" style="right:1rem;top:50%;transform:translateY(-50%) scale(0.8);display:flex;align-items:center;" title="Recognized in preset directory" aria-hidden="true">
@@ -251,16 +251,16 @@
       </span>
     </div>
 
-    <!-- Input 3: PIN Number / Rotation (Counter & Month/Year) -->
+    <!-- Input 3: PIN नंबर / रोटेशन (Counter & Month/Year) -->
     <div class="form-group" style="margin-bottom:1.5rem">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem">
         <label class="form-label" for="pin-variant-input" style="margin:0;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em">
-          PIN Number / Rotation
+          PIN नंबर / रोटेशन
         </label>
         <!-- Variant Mode Tabs -->
         <div class="variant-mode-tabs" role="tablist" style="display:flex;gap:3px;background:rgba(255,255,255,0.04);padding:2px;border-radius:8px;border:1px solid var(--border)">
-          <button type="button" id="pin-variant-tab-counter" class="variant-tab active" aria-label="Permanent Counter Mode" style="border:none;background:var(--accent);color:#fff;font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer">Counter</button>
-          <button type="button" id="pin-variant-tab-date" class="variant-tab" aria-label="Month and Year Rotation Mode" style="border:none;background:transparent;color:var(--text-muted);font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer">Month/Year</button>
+          <button type="button" id="pin-variant-tab-counter" class="variant-tab active" aria-label="Permanent Counter Mode" style="border:none;background:var(--accent);color:#fff;font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer">काउंटर</button>
+          <button type="button" id="pin-variant-tab-date" class="variant-tab" aria-label="Month and Year Rotation Mode" style="border:none;background:transparent;color:var(--text-muted);font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:6px;cursor:pointer">महीना/साल</button>
         </div>
       </div>
 
@@ -274,18 +274,18 @@
       <!-- Mode 2: Month & Custom Year Rotation -->
       <div id="pin-variant-date-wrap" style="display:none;gap:0.5rem">
         <select id="pin-variant-month-select" class="form-input" style="flex:1.2;cursor:pointer" aria-label="Rotation Month">
-          <option value="01">January</option>
-          <option value="02">February</option>
-          <option value="03">March</option>
-          <option value="04">April</option>
-          <option value="05">May</option>
-          <option value="06">June</option>
-          <option value="07">July</option>
-          <option value="08">August</option>
-          <option value="09">September</option>
-          <option value="10">October</option>
-          <option value="11">November</option>
-          <option value="12">December</option>
+          <option value="01">जनवरी</option>
+          <option value="02">फरवरी</option>
+          <option value="03">मार्च</option>
+          <option value="04">अप्रैल</option>
+          <option value="05">मई</option>
+          <option value="06">जून</option>
+          <option value="07">जुलाई</option>
+          <option value="08">अगस्त</option>
+          <option value="09">सितंबर</option>
+          <option value="10">अक्टूबर</option>
+          <option value="11">नवंबर</option>
+          <option value="12">दिसंबर</option>
         </select>
         <input id="pin-variant-year-input" class="form-input" type="number" min="1000" max="9999" placeholder="YYYY (e.g. 2026)" style="flex:1;text-align:center;font-weight:600" aria-label="Rotation Year">
       </div>
@@ -295,26 +295,26 @@
       </span>
     </div>
 
-    <!-- PIN Length Selector -->
+    <!-- PIN की लंबाई Selector -->
     <div class="form-group" style="margin-bottom:1.5rem">
-      <label class="form-label" style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em">PIN Length</label>
+      <label class="form-label" style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em">PIN की लंबाई</label>
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:0.6rem">
-        <button type="button" class="pin-len-btn active" data-len="4" style="padding:0.75rem;border-radius:12px;border:1px solid var(--accent);background:rgba(139,92,246,0.2);color:var(--text-primary);font-weight:700;cursor:pointer">4 Digits (ATM / UPI)</button>
-        <button type="button" class="pin-len-btn" data-len="6" style="padding:0.75rem;border-radius:12px;border:1px solid var(--border);background:var(--glass-bg);color:var(--text-muted);font-weight:700;cursor:pointer">6 Digits (UPI / mPIN)</button>
-        <button type="button" class="pin-len-btn" data-len="8" style="padding:0.75rem;border-radius:12px;border:1px solid var(--border);background:var(--glass-bg);color:var(--text-muted);font-weight:700;cursor:pointer">8 Digits (Ultra PIN)</button>
+        <button type="button" class="pin-len-btn active" data-len="4" style="padding:0.75rem;border-radius:12px;border:1px solid var(--accent);background:rgba(139,92,246,0.2);color:var(--text-primary);font-weight:700;cursor:pointer">4 अंक (ATM / UPI)</button>
+        <button type="button" class="pin-len-btn" data-len="6" style="padding:0.75rem;border-radius:12px;border:1px solid var(--border);background:var(--glass-bg);color:var(--text-muted);font-weight:700;cursor:pointer">6 अंक (UPI / mPIN)</button>
+        <button type="button" class="pin-len-btn" data-len="8" style="padding:0.75rem;border-radius:12px;border:1px solid var(--border);background:var(--glass-bg);color:var(--text-muted);font-weight:700;cursor:pointer">8 अंक (अल्ट्रा PIN)</button>
       </div>
     </div>
 
     <!-- Generate Button -->
     <button type="button" id="pin-generate-btn" class="btn-primary" style="width:100%;padding:0.9rem;font-size:1.05rem;font-weight:800;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 0 20px rgba(139,92,246,0.35);cursor:pointer">
-      ✨ Generate Secure PIN
+      ✨ सुरक्षित PIN बनाएं
     </button>
 
     <!-- ============================================================
          SECTION 5: OUTPUT BOX (CALCULATED PIN & CLIPBOARD ACTION)
          ============================================================ -->
     <div id="pin-output-container" style="margin-top:1.5rem;padding:1.5rem;border-radius:16px;background:rgba(0,0,0,0.35);border:1px solid var(--border);text-align:center">
-      <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem">Calculated Security PIN</div>
+      <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem">आपका सुरक्षित PIN</div>
       <div id="pin-display" style="font-family:'Consolas','SF Mono','Segoe UI Mono','Roboto Mono','Cascadia Code',ui-monospace,monospace;font-size:2.25rem;font-weight:700;letter-spacing:0.35em;color:var(--accent-light);margin-bottom:1rem">
         ••••
       </div>
@@ -322,7 +322,7 @@
         📋 पिन कॉपी करें
       </button>
       <div id="pin-copy-notice" style="font-size:0.75rem;color:#10b981;font-weight:700;margin-top:0.6rem;display:none">
-        ✓ Copied to clipboard!
+        ✓ क्लिपबोर्ड पर कॉपी हो गया!
       </div>
     </div>
 
@@ -350,7 +350,7 @@
   <div class="card-glass" style="margin-top:1.5rem;padding:1.4rem 1.6rem;border-radius:16px;border:1px solid rgba(234,179,8,0.35);background:rgba(234,179,8,0.06);box-shadow:0 4px 20px rgba(0,0,0,0.12)">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.6rem">
       <span style="font-size:1.25rem;">⚖️</span>
-      <h2 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin:0">गणितीय एन्ट्रॉपी बनाम ATM रेट-लिमिटिंग और मेमोरी सहायता (Memory Offloading)</h2>
+      <h2 style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin:0">गणितीय एन्ट्रॉपी बनाम ATM रेट-लिमिटिंग और याद रखने के बोझ से मुक्ति</h2>
     </div>
     <div style="font-size:0.87rem;color:var(--text-muted);line-height:1.65;display:flex;flex-direction:column;gap:0.65rem">
       <p style="margin:0">
@@ -366,7 +366,7 @@
         <strong style="color:var(--text-primary)">4. 100% लोकल और निजी:</strong> सभी PBKDF2-HMAC-SHA512 गणनाएँ ब्राउज़र के नेटिव Web Cryptography API के ज़रिए केवल डिवाइस की अस्थायी RAM में होती हैं। नेटवर्क पर एक भी बाइट नहीं भेजी जाती और न ही किसी डेटाबेस में कुछ सेव होता है।
       </p>
       <p style="margin:0">
-        <strong style="color:var(--text-primary)">5. निष्पक्ष रिजेक्शन सैंपलिंग गणित (Unbiased Rejection Sampling):</strong> सामान्य मॉड्यूलो (<code>byte % 10</code>) में सांख्यिकीय पक्षपात (bias) होता है क्योंकि 256, 10 से पूरी तरह विभाजित नहीं होता (256 mod 10 = 6)। 0 से 9 तक हर अंक की बिल्कुल समान (10.00%) संभावना सुनिश्चित करने के लिए FrankPass सख्त रिजेक्शन सैंपलिंग (<span style="font-family:monospace;color:var(--accent-light)">validMax = 250</span>) का उपयोग करता है, जिससे 250 या उससे अधिक वाले बाइट्स को छोड़ दिया जाता है।
+        <strong style="color:var(--text-primary)">5. निष्पक्ष रिजेक्शन सैंपलिंग गणित (Unbiased Rejection Sampling):</strong> सामान्य मॉड्यूलो (<code>byte % 10</code>) में अंकों के चुनाव में असमानता (Statistical Bias) होता है क्योंकि 256, 10 से पूरी तरह विभाजित नहीं होता (256 mod 10 = 6)। 0 से 9 तक हर अंक की बिल्कुल समान (10.00%) संभावना सुनिश्चित करने के लिए FrankPass सख्त रिजेक्शन सैंपलिंग (<span style="font-family:monospace;color:var(--accent-light)">validMax = 250</span>) का उपयोग करता है, जिससे 250 या उससे अधिक वाले बाइट्स को छोड़ दिया जाता है।
       </p>
     </div>
   </div>
