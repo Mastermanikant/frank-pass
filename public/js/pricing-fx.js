@@ -4103,6 +4103,29 @@
       const finalTotal = finalUnitPrice * pcs;
       finalPriceSpan.textContent = symbol + formatNum(finalTotal);
 
+      // Update Right-Side Live Summary Box (Discount %, Per-PC, Total)
+      const liveDiscEl = document.getElementById('vol-live-discount');
+      const liveUnitEl = document.getElementById('vol-live-unit');
+      const liveTotalEl = document.getElementById('vol-live-total');
+      if (liveDiscEl) {
+        const pctNum = Math.round(volumeDiscountPct * 100);
+        liveDiscEl.textContent = pctNum > 0
+          ? (isHindi ? pctNum + '% छूट' : pctNum + '% OFF')
+          : (isHindi ? '0% (मानक दर)' : '0% (Standard)');
+      }
+      if (liveUnitEl) {
+        liveUnitEl.textContent = symbol + formatNum(finalUnitPrice) + ' / PC';
+      }
+      if (liveTotalEl) {
+        liveTotalEl.textContent = symbol + formatNum(finalTotal);
+      }
+
+      // Sync +/- button states
+      const btnMinus = document.getElementById('vol-pc-minus');
+      const btnPlus = document.getElementById('vol-pc-plus');
+      if (btnMinus) btnMinus.disabled = pcs <= 1;
+      if (btnPlus) btnPlus.disabled = pcs >= 15;
+
       // Dynamically sync CTA button destination with selected devices and country
       const ctaBtn = document.getElementById('vol-calc-cta-btn') || document.getElementById('vol-calc-cta-btn-hi');
       if (ctaBtn) {
@@ -4182,10 +4205,33 @@
       syncPricingUI(code);
     });
 
+    const setPcCount = (n) => {
+      const el = document.getElementById('vol-pc-count') || document.getElementById('vol-pc-count-hi');
+      if (!el) return;
+      const clamped = Math.max(1, Math.min(15, parseInt(n, 10) || 1));
+      el.value = String(clamped);
+      syncPricingUI();
+    };
+
     const bindInput = () => {
       const el = document.getElementById('vol-pc-count') || document.getElementById('vol-pc-count-hi');
       if (el) {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qPcs = parseInt(params.get('pcs') || params.get('devices') || '', 10);
+          if (qPcs >= 1 && qPcs <= 15) {
+            el.value = String(qPcs);
+          }
+        } catch (e) {}
         el.addEventListener('input', () => syncPricingUI());
+      }
+      const btnMinus = document.getElementById('vol-pc-minus');
+      const btnPlus = document.getElementById('vol-pc-plus');
+      if (btnMinus && el) {
+        btnMinus.addEventListener('click', () => setPcCount((parseInt(el.value, 10) || 1) - 1));
+      }
+      if (btnPlus && el) {
+        btnPlus.addEventListener('click', () => setPcCount((parseInt(el.value, 10) || 1) + 1));
       }
     };
 
@@ -4208,6 +4254,13 @@
     calculatePricing: calculatePricing,
     getActiveCountryCode: getActiveCountryCode,
     syncPricingUI: syncPricingUI,
+    setPcCount: (n) => {
+      const el = document.getElementById('vol-pc-count') || document.getElementById('vol-pc-count-hi');
+      if (!el) return;
+      const clamped = Math.max(1, Math.min(15, parseInt(n, 10) || 1));
+      el.value = String(clamped);
+      syncPricingUI();
+    },
     toggleCoupon20: toggleCoupon20,
     toggleFxNoticeModal: toggleFxNoticeModal,
     fetchFxRates: fetchFxRates

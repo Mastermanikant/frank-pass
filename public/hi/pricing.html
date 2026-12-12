@@ -535,32 +535,42 @@
             <label for="vol-pc-count-hi" style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-light);">
               कंप्यूटर (PC) की संख्या:
             </label>
-            <span id="vol-pc-label-hi" style="font-size: 1.1rem; font-weight: 900; color: var(--text-primary);">1 PC (एकल)</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" id="vol-pc-minus" aria-label="PC की संख्या घटाएं" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.15); color: var(--text-primary); font-size: 1.1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">-</button>
+              <span id="vol-pc-label-hi" style="font-size: 1.1rem; font-weight: 900; color: var(--text-primary); min-width: 82px; text-align: center;">1 PC (एकल)</span>
+              <button type="button" id="vol-pc-plus" aria-label="PC की संख्या बढ़ाएं" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.15); color: var(--text-primary); font-size: 1.1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">+</button>
+            </div>
           </div>
           <input aria-label="Vol Pc Count Hi" type="range" id="vol-pc-count-hi" min="1" max="15" value="1" style="width: 100%; accent-color: var(--accent); cursor: pointer; height: 8px; margin: 0.75rem 0;">
           <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted);">
-            <span id="vol-mark-1pc">1 PC</span>
-            <span id="vol-mark-2to5pc">2-5 PCs (30% छूट)</span>
-            <span id="vol-mark-6to15pc">6-15 PCs (50% छूट)</span>
+            <span id="vol-mark-1pc">1 PC (0%)</span>
+            <span id="vol-mark-2to5pc">2-5 PCs (25%-40% छूट)</span>
+            <span id="vol-mark-6to15pc">6-15 PCs (42%-50% छूट)</span>
           </div>
         </div>
 
-        <!-- Automated Fleet Volume Notice Hindi (Zero Coupon Stacking) -->
+        <!-- Live Volume Summary Box Hindi (Discount %, Per-PC, Total) -->
         <div>
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
             <label style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-light);">
-              स्वचालित फ्लीट सुरक्षा छूट:
+              लाइव वॉल्यूम सारांश:
             </label>
             <span style="font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3);">
               ✓ बल्क बचत स्वतः लागू
             </span>
           </div>
-          <div style="background: rgba(139,92,246,0.08); border: 1.5px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
-            <strong style="color: var(--accent-light); display: block; font-size: 0.9rem; margin-bottom: 3px;">
-              टियर्ड वॉल्यूम मूल्य निर्धारण (1 से 15 PCs)
-            </strong>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">
-              ऊपर वर्कस्टेशन चुनें। 2 से 5 PCs के लिए 30% और 6 से 15 PCs के लिए 50% छूट स्वतः लागू होती है। अतिरिक्त प्रोमोशनल या एफिलिएट कूपन सुरक्षित चेकआउट स्क्रीन पर डाले जा सकते हैं।
+          <div style="background: rgba(139,92,246,0.08); border: 1.5px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.85rem 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center;">
+            <div>
+              <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;">छूट</div>
+              <div id="vol-live-discount" style="font-size: 1rem; font-weight: 900; color: #10b981;">0% (मानक दर)</div>
+            </div>
+            <div style="border-left: 1px solid rgba(139,92,246,0.25); border-right: 1px solid rgba(139,92,246,0.25); padding: 0 6px;">
+              <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;">प्रति PC</div>
+              <div id="vol-live-unit" style="font-size: 1rem; font-weight: 900; color: var(--text-primary);">$25 / PC</div>
+            </div>
+            <div>
+              <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;">कुल कीमत</div>
+              <div id="vol-live-total" style="font-size: 1rem; font-weight: 900; color: var(--accent-light);">$25</div>
             </div>
           </div>
         </div>
@@ -612,6 +622,26 @@
             ईमेल पर तुरंत क्रिप्टोग्राफिक लाइसेंस सर्टिफिकेट प्राप्त करें
           </div>
         </div>
+      </div>
+
+      <!-- Tiered Volume Pricing Breakdown & SEO Table Hindi (1 to 15 PCs) -->
+      <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.25); font-size: 0.82rem; color: var(--text-muted); line-height: 1.55;">
+        <strong style="color: var(--accent-light); display: block; font-size: 0.9rem; margin-bottom: 6px;">
+          टियर्ड वॉल्यूम मूल्य निर्धारण (1 से 15 PCs) - कीमत देखने के लिए किसी भी संख्या पर क्लिक करें:
+        </strong>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(1)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">1 PC: 0% (मानक दर)</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(2)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">2 PCs: 25% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(3)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">3 PCs: 30% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(4)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">4 PCs: 35% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(5)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">5 PCs: 40% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(6)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">6 PCs: 42% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(7)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">7 PCs: 44% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(8)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">8 PCs: 46% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(9)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">9 PCs: 48% छूट</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(10)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.12); color: #10b981; font-size: 0.76rem; font-weight: 700; cursor: pointer;">10-15 PCs: 50% छूट</button>
+        </div>
+        <div>इसमें कूपन लगाने की ज़रूरत नहीं है: जैसे ही आप PC की हार्डवेयर आईडी जोड़ते जाएंगे, छूट अपने आप लागू होती जाएगी। और यदि आप किसी क्रिएटर या इन्फ्लुएंसर के वीडियो के ज़रिए आए हैं, तो चेकआउट के समय उनका कूपन कोड डालना न भूलें, जिससे आपको अतिरिक्त छूट मिलेगी।</div>
       </div>
 
       <!-- Strict Hardware-Bound Licensing & 50% Replacement Policy (Hindi) -->

@@ -583,32 +583,42 @@
             <label for="vol-pc-count" style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-light);">
               Number of PC Workstations:
             </label>
-            <span id="vol-pc-label" style="font-size: 1.1rem; font-weight: 900; color: var(--text-primary);">1 PC (Solo)</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" id="vol-pc-minus" aria-label="Decrease PC count" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.15); color: var(--text-primary); font-size: 1.1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">-</button>
+              <span id="vol-pc-label" style="font-size: 1.1rem; font-weight: 900; color: var(--text-primary); min-width: 82px; text-align: center;">1 PC (Solo)</span>
+              <button type="button" id="vol-pc-plus" aria-label="Increase PC count" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.15); color: var(--text-primary); font-size: 1.1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">+</button>
+            </div>
           </div>
           <input aria-label="Vol Pc Count" type="range" id="vol-pc-count" min="1" max="15" value="1" style="width: 100%; accent-color: var(--accent); cursor: pointer; height: 8px; margin: 0.75rem 0;">
           <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted);">
-            <span id="vol-mark-1pc">1 PC</span>
-            <span id="vol-mark-2to5pc">2-5 PCs (30% off)</span>
-            <span id="vol-mark-6to15pc">6-15 PCs (50% off)</span>
+            <span id="vol-mark-1pc">1 PC (0%)</span>
+            <span id="vol-mark-2to5pc">2-5 PCs (25%-40% off)</span>
+            <span id="vol-mark-6to15pc">6-15 PCs (42%-50% off)</span>
           </div>
         </div>
 
-        <!-- Automated Fleet Volume Notice (Zero Coupon Stacking) -->
+        <!-- Live Volume Summary Box (Discount %, Per-PC, Total) -->
         <div>
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
             <label style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-light);">
-              Automated Fleet Protection:
+              Live Volume Summary:
             </label>
             <span style="font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3);">
               ✓ Bulk Savings Auto-Applied
             </span>
           </div>
-          <div style="background: rgba(139,92,246,0.08); border: 1.5px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
-            <strong style="color: var(--accent-light); display: block; font-size: 0.9rem; margin-bottom: 3px;">
-              Tiered Volume Pricing (1 to 15 PCs)
-            </strong>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">
-              Select workstations above. 30% off for 2-5 PCs and 50% off for 6-15 PCs. Optional promotional or affiliate partner codes can be entered directly on the secure checkout screen.
+          <div style="background: rgba(139,92,246,0.08); border: 1.5px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.85rem 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center;">
+            <div>
+              <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;">Discount</div>
+              <div id="vol-live-discount" style="font-size: 1rem; font-weight: 900; color: #10b981;">0% (Standard)</div>
+            </div>
+            <div style="border-left: 1px solid rgba(139,92,246,0.25); border-right: 1px solid rgba(139,92,246,0.25); padding: 0 6px;">
+              <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;">Per PC</div>
+              <div id="vol-live-unit" style="font-size: 1rem; font-weight: 900; color: var(--text-primary);">$25 / PC</div>
+            </div>
+            <div>
+              <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;">Total</div>
+              <div id="vol-live-total" style="font-size: 1rem; font-weight: 900; color: var(--accent-light);">$25</div>
             </div>
           </div>
         </div>
@@ -642,6 +652,26 @@
             Instant license key certificate delivered via email
           </div>
         </div>
+      </div>
+
+      <!-- Tiered Volume Pricing Breakdown & SEO Table (1 to 15 PCs) -->
+      <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.25); font-size: 0.82rem; color: var(--text-muted); line-height: 1.55;">
+        <strong style="color: var(--accent-light); display: block; font-size: 0.9rem; margin-bottom: 6px;">
+          Tiered Volume Pricing (1 to 15 PCs) - Click any PC count to calculate:
+        </strong>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(1)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">1 PC: 0% (Standard)</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(2)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">2 PCs: 25% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(3)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">3 PCs: 30% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(4)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">4 PCs: 35% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(5)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">5 PCs: 40% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(6)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">6 PCs: 42% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(7)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">7 PCs: 44% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(8)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">8 PCs: 46% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(9)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.1); color: var(--text-primary); font-size: 0.76rem; cursor: pointer;">9 PCs: 48% OFF</button>
+          <button type="button" onclick="window.FrankPassPricing && FrankPassPricing.setPcCount(10)" style="padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.12); color: #10b981; font-size: 0.76rem; font-weight: 700; cursor: pointer;">10-15 PCs: 50% OFF</button>
+        </div>
+        <div>No coupon needed for volume savings: as you add each PC's Hardware ID, the discount is applied automatically. And if you came via a creator or influencer video, don't forget to enter their coupon code at checkout for an additional discount.</div>
       </div>
 
       <!-- Strict Hardware-Bound Licensing & 50% Replacement Policy -->
