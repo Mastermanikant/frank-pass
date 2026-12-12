@@ -838,6 +838,53 @@
     }
   }
 
+  window.fpRedirectTools = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var isHi = document.documentElement.lang === 'hi' || window.location.pathname.indexOf('/hi') === 0;
+    var existing = document.getElementById('fp-tools-redirect-toast');
+    if (existing) existing.remove();
+    var sec = 5;
+    var box = document.createElement('div');
+    box.id = 'fp-tools-redirect-toast';
+    box.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:99999;max-width:360px;background:rgba(15,23,42,0.96);color:#f8fafc;border:1px solid rgba(139,92,246,0.55);border-radius:12px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,0.45);font-size:0.86rem;line-height:1.5;backdrop-filter:blur(10px);';
+    var msg = document.createElement('div');
+    var renderMsg = function (s) {
+      msg.textContent = isHi
+        ? 'आप हमारी दूसरी वेबसाइट tools.frankbase.com पर जा रहे हैं, जहाँ आप कई मुफ़्त टूल्स का उपयोग कर सकते हैं। ' + s + ' सेकंड में रीडायरेक्ट होगा...'
+        : 'You are redirecting to our other website tools.frankbase.com where you can use multiple tools. Auto-redirect in ' + s + 's...';
+    };
+    renderMsg(sec);
+    var actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;margin-top:10px;justify-content:flex-end;';
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.textContent = isHi ? 'रद्द करें' : 'Cancel';
+    cancelBtn.style.cssText = 'padding:4px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.4);background:transparent;color:#cbd5e1;font-size:0.78rem;cursor:pointer;';
+    var goBtn = document.createElement('a');
+    goBtn.href = 'https://tools.frankbase.com';
+    goBtn.textContent = isHi ? 'अभी जाएं' : 'Go Now';
+    goBtn.style.cssText = 'padding:4px 10px;border-radius:6px;background:#8b5cf6;color:#fff;font-size:0.78rem;font-weight:700;text-decoration:none;';
+    actions.appendChild(cancelBtn);
+    actions.appendChild(goBtn);
+    box.appendChild(msg);
+    box.appendChild(actions);
+    document.body.appendChild(box);
+    var timer = setInterval(function () {
+      sec -= 1;
+      if (sec <= 0) {
+        clearInterval(timer);
+        window.location.href = 'https://tools.frankbase.com';
+      } else {
+        renderMsg(sec);
+      }
+    }, 1000);
+    cancelBtn.onclick = function () {
+      clearInterval(timer);
+      box.remove();
+    };
+    return false;
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initFooter);
   } else {
