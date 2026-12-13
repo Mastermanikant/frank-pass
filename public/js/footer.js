@@ -105,8 +105,8 @@
           <a href="${isHindi ? '/hi/random-password-generator' : '/en/random-password-generator'}" class="footer-nav-link">
             <span>${isHindi ? 'रैंडम पासवर्ड' : 'Random password'}</span>
           </a>
-          <a href="${isHindi ? '/hi/library' : '/en/library'}" class="footer-nav-link">
-            <span>${isHindi ? 'सभी टूल्स की तुलना' : 'Compare all tools'}</span>
+          <a href="https://tools.frankbase.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">
+            <span>${isHindi ? 'FrankBase सभी टूल्स ↗' : 'FrankBase All Tools ↗'}</span>
           </a>
           <a href="${isHindi ? '/hi/pricing' : '/en/pricing'}" class="footer-nav-link">
             <span>${isHindi ? 'प्रो और प्राइसिंग' : 'Pro &amp; pricing'}</span>
@@ -271,9 +271,9 @@
 
       <!-- Line 3: 4 Clean Legal & Resource Links in 1 Single Line -->
       <div class="footer-legal-links">
-        <a href="/en/legal">${isHindi ? 'लीगल' : 'Legal'}</a>
+        <a href="${isHindi ? '/hi/legal' : '/en/legal'}">${isHindi ? 'प्राइवेसी पॉलिसी' : 'Privacy Policy'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="${isHindi ? '/hi/library' : '/en/library'}">${isHindi ? 'लाइब्रेरी' : 'Library'}</a>
+        <a href="${isHindi ? '/hi/legal' : '/en/legal'}">${isHindi ? 'टर्म्स ऑफ सर्विस' : 'Terms of Service'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
         <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">${isHindi ? 'फीडबैक' : 'Feedback'}</a>
       </div>
