@@ -63,7 +63,7 @@
       "name": "ATM / UPI PIN",
       "short_name": "PIN Gen",
       "description": "Stateless High-Entropy PIN Generator",
-      "url": "/pin.html?source=pwa_shortcut",
+      "url": "/en/pin?source=pwa_shortcut",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -75,7 +75,7 @@
       "name": "Random Generator",
       "short_name": "Random",
       "description": "Client-Side Random Password Generator",
-      "url": "/random-password-generator.html?source=pwa_shortcut",
+      "url": "/en/random-password-generator?source=pwa_shortcut",
       "icons": [
         {
           "src": "icons/icon-192.png",
