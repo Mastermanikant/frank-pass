@@ -326,7 +326,7 @@
         </div>
         <div class="founder-socials-grid" data-nosnippet>
           <a href="https://x.com/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>X</span></a>
-          <a href="https://github.com/Mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>GitHub</span></a>
+          <a href="https://github.com/Mastermanikant/frank-pass" target="_blank" rel="noopener noreferrer" class="founder-social-btn"><span>GitHub</span></a>
           <a href="https://linkedin.com/in/mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>LinkedIn</span></a>
           <a href="https://youtube.com/@mastermanikant" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn"><span>YouTube</span></a>
           <a href="https://whatsapp.com/channel/0029VbBvVfqLNSa2At2Shf2z" target="_blank" rel="nofollow noopener noreferrer" class="founder-social-btn btn-wa"><span>WhatsApp</span></a>
