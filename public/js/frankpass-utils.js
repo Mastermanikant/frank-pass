@@ -474,7 +474,8 @@ const FrankPassUtils = (function () {
         'corporate.kotak.com': 'kotakcorporate',
         'corporate.kotak.bank.in': 'kotakcorporate',
         'kotaksecurities.com': 'kotaksecurities',
-        'bobibanking.com': 'bobcorporate',
+        'bobibanking.com': 'bankofbaroda',
+        'corp.bobibanking.com': 'bobcorporate',
         'bob.bank.in': 'bankofbaroda',
         'bankofbaroda.bank.in': 'bankofbaroda',
         'pnb.bank.in': 'punjabnationalbank',
@@ -764,6 +765,8 @@ const FrankPassUtils = (function () {
     };
 
     // Known multi-part Second Level Domains (SLDs / Public Suffixes)
+    const MULTI_TENANT_DOMAINS = new Set(["000webhostapp.com", "accelo.com", "activehosted.com", "addigy.com", "airbrake.io", "aivencloud.com", "algolia.net", "aliyuncs.com", "amazoncognito.com", "amocrm.com", "amplifyapp.com", "anvil.app", "app.github.dev", "appdynamics.com", "applytojob.com", "apps.dynatrace.com", "appspot.com", "asia-south1.run.app", "assembla.com", "astronomer.io", "atlassian.net", "auth0-china.cn", "auth0.au", "auth0.com", "auth0.eu", "auth0.jp", "automationanywhere.com", "azuredatabricks.net", "azureedge.net", "azurefd.net", "azurestaticapps.net", "azurewebsites.net", "b-cdn.net", "b2clogin.com", "baidubce.com", "bamboohr.com", "bandcamp.com", "base.shop", "base.vn", "beanstalkapp.com", "bearblog.dev", "beehiiv.com", "bettermode.io", "betteruptime.com", "beyondtrustcloud.com", "bigcartel.com", "bigcommerce.com", "bitbucket.io", "bitrix24.com", "bitrix24.com.br", "bitrix24.de", "bitrix24.es", "bitrix24.eu", "bitrix24.fr", "bitrix24.in", "blob.core.windows.net", "blogspot.com", "blueprismcloud.com", "box.com", "breezy.hr", "bubbleapps.io", "budibase.app", "cafe24.com", "campaign-archive.com", "canny.io", "capsulecrm.com", "cargo.site", "carrd.co", "centrify.com", "chargebee.com", "checkfront.com", "chronosphere.io", "ciamlogin.com", "citrixcloud.net", "classplusapp.com", "classx.co.in", "clerk.accounts.dev", "clickfunnels.com", "cloud-iam.com", "cloud.databricks.com", "cloud.looker.com", "cloudapp.azure.com", "cloudapp.net", "cloudbees.com", "cloudflareaccess.com", "cloudflarestream.com", "cloudforce.com", "cloudfront.net", "cloudfunctions.net", "cloudwaysapps.com", "codebasehq.com", "convertkit.page", "convex.cloud", "convex.site", "cornerstonedemand.com", "createsend.com", "cribl.cloud", "crm.dynamics.com", "cronitor.link", "csb.app", "csod.com", "cultureamp.com", "cyberark.cloud", "cybozu.cn", "cybozu.com", "dagster.cloud", "ddns.net", "deno.dev", "desire2learn.com", "deskera.com", "deskpro.com", "digitaloceanspaces.com", "directus.app", "discourse.cloud", "docebosaas.com", "document360.io", "domo.com", "dorik.io", "dreamhosters.com", "dreamwidth.org", "duckdns.org", "dynamics.com", "dynatrace.com", "dynu.net", "easy.co", "easyredmine.com", "easystore.co", "ecwid.com", "edunext.co.in", "egnyte.com", "elasticbeanstalk.com", "eloqua.com", "epizy.com", "erpnext.com", "europe-west1.run.app", "exacttarget.com", "expose.dev", "extremecloudiq.com", "fandom.com", "fastspring.com", "fc2.com", "featurebase.app", "fedena.com", "feishu.cn", "firebaseapp.com", "flarum.cloud", "fly.dev", "flywheelstaging.com", "fogbugz.com", "force.com", "forgerock.io", "format.com", "fourthwall.com", "frappe.cloud", "freshbooks.com", "freshdesk.ae", "freshdesk.br.com", "freshdesk.ca", "freshdesk.co.uk", "freshdesk.com", "freshdesk.com.au", "freshdesk.de", "freshdesk.es", "freshdesk.eu", "freshdesk.fr", "freshdesk.in", "freshdesk.jp", "freshdesk.nl", "freshdesk.nz", "freshdesk.sg", "freshservice.com", "freshstatus.io", "frill.co", "fusionauth.io", "gcp.databricks.com", "getoutline.com", "ghost.io", "gitbook.io", "github.io", "gitlab.io", "gitpod.io", "glide.page", "glitch.me", "gnomio.com", "googleusercontent.com", "gorgias.com", "grafana.net", "graphy.com", "greenhouse.io", "gumroad.com", "haloitsm.com", "halopsa.com", "hana.ondemand.com", "hankocloud.io", "hashnode.dev", "hasura.app", "hatenablog.com", "hatenablog.jp", "headwayapp.co", "helpscoutdocs.com", "helpshift.com", "herokuapp.com", "hex.site", "hf.space", "higherlogic.com", "hivebrite.com", "hopto.org", "hostingersite.com", "hub.loginradius.com", "huducloud.com", "hund.io", "icims.com", "idaptive.app", "ikas.shop", "imweb.me", "infinityfreeapp.com", "infusionsoft.com", "instamojo.com", "instatus.com", "instructure.com", "invisioncommunity.com", "itch.io", "itglue.com", "jamfcloud.com", "jcink.net", "jetbrains.space", "jimdofree.com", "jimdosite.com", "jobbersites.com", "jumpseller.com", "kajabi.com", "kandji.io", "kayako.com", "kimai.cloud", "kinde.com", "kinsta.cloud", "kintone.com", "kommo.com", "kustomerapp.com", "kxcdn.com", "lambda-url.ap-south-1.on.aws", "lambda-url.us-east-1.on.aws", "larksuite.com", "launchnotes.io", "leadpages.net", "learnyst.com", "lightning.force.com", "list-manage.com", "litmos.com", "live.dynatrace.com", "livedoor.blog", "livejournal.com", "loca.lt", "loggly.com", "lojaintegrada.com.br", "looker.com", "makeshop.jp", "manuscript.com", "marketo.com", "masto.host", "mataroa.blog", "mavenlink.com", "medium.com", "memberclicks.net", "memberful.com", "mendixcloud.com", "metabaseapp.com", "micro.blog", "mintlify.app", "miraheze.org", "mktoweb.com", "modal.run", "moodlecloud.com", "mosyle.com", "my.salesforce-setup.com", "my.salesforce.com", "mybluehost.me", "myclasscampus.com", "myfritz.net", "myftpupload.com", "myglue.com", "myharavan.com", "myqcloud.com", "myqnapcloud.com", "mysapo.net", "mysharepoint.com", "myshopify.ca", "myshopify.co.uk", "myshopify.com", "myshopify.com.au", "myshopify.de", "myshopify.fr", "myshopify.in", "myshopify.jp", "myvtex.com", "myworkday.com", "myworkdayjobs.com", "n8n.cloud", "neocities.org", "netlify.app", "ngrok-free.app", "ngrok-free.dev", "ngrok.io", "ning.com", "nolt.io", "notion.site", "nuvemshop.com.br", "observablehq.site", "observeinc.com", "octopus.app", "odoo.com", "office365.com", "okta-emea.com", "okta.com", "okta.eu", "oktapreview.com", "on.aws", "ondigitalocean.app", "onelogin.com", "onelogin.eu", "onmicrosoft.cn", "onmicrosoft.com", "onrender.com", "oopy.io", "openproject.com", "oraclecloud.com", "outsystemscloud.com", "owncloud.online", "pagerduty.com", "pagerduty.eu", "pages.dev", "pantheonsite.io", "paperspacegradient.com", "pardot.com", "payhip.com", "peraichi.com", "personio.com", "personio.de", "phacility.com", "pika.page", "pinggy.link", "pipedream.net", "pixieset.com", "planio.com", "platformsh.site", "podia.com", "powerappsportals.com", "powerportals.com", "powerschool.com", "preset.io", "prismic.io", "proboards.com", "proofhub.com", "propelauth.com", "pythonanywhere.com", "qlikcloud.com", "qualtrics.com", "quarto.pub", "quickbase.com", "r2.dev", "railway.app", "readme.io", "readthedocs.io", "reamaze.com", "recruitee.com", "recurly.com", "redmineup.com", "repl.co", "replicate.delivery", "replit.app", "replit.dev", "resourceguruapp.com", "responsys.net", "run.app", "runpod.net", "s3-ap-south-1.amazonaws.com", "s3-eu-west-1.amazonaws.com", "s3-us-east-1.amazonaws.com", "s3-website-eu-west-1.amazonaws.com", "s3-website-us-east-1.amazonaws.com", "s3-website-us-west-2.amazonaws.com", "s3-website.ap-south-1.amazonaws.com", "s3.amazonaws.com", "s3.ap-south-1.amazonaws.com", "s3.eu-west-1.amazonaws.com", "s3.us-east-1.amazonaws.com", "saas.appdynamics.com", "sailpoint.com", "salesforce-communities.com", "salesforce-sites.com", "salesforce.com", "salla.sa", "sandbox.my.salesforce.com", "sanity.studio", "saviyntcloud.com", "schoology.com", "scoro.com", "script.google.com", "sellfy.com", "semaphoreci.com", "sentinelone.net", "serveo.net", "service-now.com", "service-now.eu", "servicenow.com", "sharefile.com", "sharepoint.cn", "sharepoint.com", "sharepointonline.com", "shift4shop.com", "shinyapps.io", "shootproof.com", "shop-pro.jp", "shopifypreview.com", "shoplineapp.com", "shoptet.cz", "showpad.biz", "siteground.site", "skilljar.com", "slab.com", "slack.com", "smugmug.com", "snowflakecomputing.com", "softr.app", "sorryapp.com", "sourceforge.io", "spayee.com", "splunkcloud.com", "spreadshop.com", "square.site", "squarespace.com", "stackblitz.io", "status.io", "statuspage.io", "statuspal.io", "storage.googleapis.com", "storenvy.com", "stores.jp", "strapiapp.com", "streamlit.app", "strikingly.com", "studio.site", "subscribepage.io", "substack.com", "sumtotal.host", "supabase.co", "super.site", "surge.sh", "svbtle.com", "syncromsp.com", "synology.me", "sysaidit.com", "systeme.io", "talentlms.com", "taleo.net", "tastewp.com", "teachable.com", "teachmint.com", "teamcity.cloud", "teamdynamix.com", "teamtailor.com", "testpress.in", "tfs.visualstudio.com", "thinkific.com", "thoughtindustries.com", "thoughtspot.cloud", "tiendanube.com", "tilda.ws", "tistory.com", "topdesk.net", "trafficmanager.net", "trycloudflare.com", "ts.net", "tumblr.com", "twingate.com", "typedream.app", "typeform.com", "typepad.com", "typesense.net", "uc.r.appspot.com", "ucoz.com", "umso.co", "unbouncepages.com", "unfuddle.com", "unicornplatform.page", "unleash-hosted.com", "upvoty.com", "uservoice.com", "vanillaforums.com", "vercel.app", "visualforce.com", "visualstudio.com", "volusion.com", "vtexcommercestable.com.br", "web.app", "web.core.windows.net", "webcontainer-api.io", "webcontainer.io", "webex.com", "webflow.io", "weebly.com", "wiki.gg", "wikia.org", "wildapricot.org", "wistia.com", "wixsite.com", "wixstudio.io", "wordpress.com", "workable.com", "workers.dev", "workramp.com", "wpenginepowered.com", "wpmudev.host", "writefreely.host", "x10host.com", "xecurify.com", "xmatters.com", "youcan.shop", "youtrack.cloud", "zapto.org", "zendesk-eu.com", "zendesk.ae", "zendesk.ca", "zendesk.co.uk", "zendesk.com", "zendesk.com.au", "zendesk.com.br", "zendesk.de", "zendesk.es", "zendesk.eu", "zendesk.fr", "zendesk.in", "zendesk.jp", "zendesk.nl", "zendesk.se", "zendesk.sg", "zenfolio.com", "zid.store", "zitadel.cloud", "zohocommerce.com", "zohocreatorportal.com", "zohodesk.ae", "zohodesk.ca", "zohodesk.com", "zohodesk.com.au", "zohodesk.com.br", "zohodesk.com.cn", "zohodesk.eu", "zohodesk.in", "zohodesk.jp", "zohodesk.sa", "zohoportal.com", "zohopublic.com", "zohosites.com", "zoom.us", "zrok.io", "zscaler.net", "zscalerone.net", "zscalerthree.net", "zscalertwo.net", "zulipchat.com"]);
+
     const MULTI_PART_SLDS = new Set([
         // India
         'bank.in', 'ernet.in', 'res.in', 'nic.in', 'gov.in', 'co.in', 'ac.in', 'edu.in', 'net.in', 'org.in', 'gen.in', 'firm.in', 'ind.in', 'mil.in',
@@ -800,13 +803,14 @@ const FrankPassUtils = (function () {
         if (!raw) return '';
         let platform = raw.toLowerCase().trim();
         
-        // 1. Strip protocol, query parameters and hash anchors
+        // 1. Strip protocol, query parameters, hash anchors, path, port, and trailing dots
         platform = platform.replace(/^(https?:\/\/)?/, '').split('?')[0].split('#')[0];
         
         // If it looks like a URL domain with a path (e.g. "github.com/login" or "incometax.gov.in/iec"), strip the path
-        if (platform.includes('/') && (raw.startsWith('http') || /^[a-z0-9.-]+\.[a-z]{2,}\//i.test(platform))) {
+        if (platform.includes('/') && (raw.startsWith('http') || /^[a-z0-9.-]+(:\d+)?\.[a-z]{2,}\//i.test(platform) || /^[a-z0-9.-]+\.[a-z]{2,}(:\d+)?\//i.test(platform))) {
             platform = platform.split('/')[0];
         }
+        platform = platform.replace(/:\d+$/, '').replace(/\.+$/, '');
 
         // 2. Handle email signatures (treat everything after @ as the platform domain)
         if (platform.includes('@')) {
@@ -871,47 +875,55 @@ const FrankPassUtils = (function () {
             return VISUAL_ALIASES[platform];
         }
 
+        const CORP_SUBDOMAIN_RE = /(^|\.)(yonobusiness|corporate|corp|cib)(\.|$)/;
+        function resolveCorporateBank(baseDom) {
+            if (baseDom === 'sbi') return 'sbicorporate';
+            if (baseDom === 'hdfc' || baseDom === 'hdfcbank') return 'hdfccorporate';
+            if (baseDom === 'icici' || baseDom === 'icicibank') return 'icicicorporate';
+            if (baseDom === 'axis' || baseDom === 'axisbank') return 'axiscorporate';
+            if (baseDom === 'kotak') return 'kotakcorporate';
+            if (baseDom === 'bob' || baseDom === 'bankofbaroda') return 'bobcorporate';
+            if (baseDom === 'pnb') return 'pnbcorporate';
+            if (baseDom === 'canara' || baseDom === 'canarabank') return 'canaracorporate';
+            if (baseDom === 'unionbank') return 'unionbankcorporate';
+            return baseDom + 'corporate';
+        }
+
         // 8. Robust Domain & Subdomain Extraction (handles .bank.in, .co.uk, .com.au, .co.in, .gov.in etc)
         let domainParts = platform.split('.');
         if (domainParts.length >= 3) {
             const lastTwo = domainParts.slice(-2).join('.');
-            if (MULTI_PART_SLDS.has(lastTwo) || (domainParts[domainParts.length - 2].length <= 3 && domainParts[domainParts.length - 1].length <= 3)) {
+            if (MULTI_PART_SLDS.has(lastTwo) || (domainParts[domainParts.length - 2].length <= 3 && domainParts[domainParts.length - 1].length === 2)) {
                 // Suffix is 2-level (e.g. bank.in, co.in, gov.in)
                 const baseDomain = domainParts[domainParts.length - 3];
                 const subdomains = domainParts.slice(0, domainParts.length - 3).join('.');
                 
                 // Segment Intelligence for Banking / Corporate Subdomains
-                if (subdomains.includes('yonobusiness') || subdomains.includes('corporate') || subdomains.includes('corp') || subdomains.includes('cib')) {
-                    if (baseDomain === 'sbi') platform = 'sbicorporate';
-                    else if (baseDomain === 'hdfc' || baseDomain === 'hdfcbank') platform = 'hdfccorporate';
-                    else if (baseDomain === 'icici' || baseDomain === 'icicibank') platform = 'icicicorporate';
-                    else if (baseDomain === 'axis' || baseDomain === 'axisbank') platform = 'axiscorporate';
-                    else if (baseDomain === 'kotak') platform = 'kotakcorporate';
-                    else if (baseDomain === 'bob' || baseDomain === 'bankofbaroda') platform = 'bobcorporate';
-                    else if (baseDomain === 'pnb') platform = 'pnbcorporate';
-                    else if (baseDomain === 'canara' || baseDomain === 'canarabank') platform = 'canaracorporate';
-                    else if (baseDomain === 'unionbank') platform = 'unionbankcorporate';
-                    else platform = baseDomain + 'corporate';
+                if (CORP_SUBDOMAIN_RE.test(subdomains)) {
+                    platform = resolveCorporateBank(baseDomain);
                 } else {
-                    platform = baseDomain;
+                    const rootDom = baseDomain + '.' + lastTwo;
+                    const tenant = subdomains ? subdomains.split('.').pop() : '';
+                    if (tenant && MULTI_TENANT_DOMAINS.has(rootDom) && !GENERIC_STOPWORDS.has(tenant)) {
+                        platform = tenant + '-' + baseDomain;
+                    } else {
+                        platform = baseDomain;
+                    }
                 }
             } else {
                 // Standard 1-level TLD (e.g. .com, .net, .org, .sbi)
                 const baseDomain = domainParts[domainParts.length - 2];
                 const subdomains = domainParts.slice(0, domainParts.length - 2).join('.');
-                if (subdomains.includes('yonobusiness') || subdomains.includes('corporate') || subdomains.includes('corp') || subdomains.includes('cib')) {
-                    if (baseDomain === 'sbi') platform = 'sbicorporate';
-                    else if (baseDomain === 'hdfc' || baseDomain === 'hdfcbank') platform = 'hdfccorporate';
-                    else if (baseDomain === 'icici' || baseDomain === 'icicibank') platform = 'icicicorporate';
-                    else if (baseDomain === 'axis' || baseDomain === 'axisbank') platform = 'axiscorporate';
-                    else if (baseDomain === 'kotak') platform = 'kotakcorporate';
-                    else if (baseDomain === 'bob' || baseDomain === 'bankofbaroda') platform = 'bobcorporate';
-                    else if (baseDomain === 'pnb') platform = 'pnbcorporate';
-                    else if (baseDomain === 'canara' || baseDomain === 'canarabank') platform = 'canaracorporate';
-                    else if (baseDomain === 'unionbank') platform = 'unionbankcorporate';
-                    else platform = baseDomain + 'corporate';
+                if (CORP_SUBDOMAIN_RE.test(subdomains)) {
+                    platform = resolveCorporateBank(baseDomain);
                 } else {
-                    platform = baseDomain;
+                    const rootDom = baseDomain + '.' + domainParts[domainParts.length - 1];
+                    const tenant = subdomains ? subdomains.split('.').pop() : '';
+                    if (tenant && MULTI_TENANT_DOMAINS.has(rootDom) && !GENERIC_STOPWORDS.has(tenant)) {
+                        platform = tenant + '-' + baseDomain;
+                    } else {
+                        platform = baseDomain;
+                    }
                 }
             }
         } else if (domainParts.length === 2) {
