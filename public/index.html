@@ -2276,6 +2276,32 @@ window.toggleWhyCloudDrawer = function() {
 <script src="/js/pwa-install.js?v=5.0.1"></script>
 
 <script defer src="/js/clipboard-prefs.js?v=5.0.2"></script>
+<div id="fp-trial-pricelock-popup" style="display:none;position:fixed;bottom:18px;right:18px;z-index:9999;max-width:340px;background:#0f172a;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.45);font-family:inherit;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+    <strong style="font-size:0.88rem;color:#38bdf8;">🎁 30-Day Trial + 90-Day Price Lock</strong>
+    <button id="fp-pricelock-close" type="button" aria-label="Close" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;padding:0 4px;">✕</button>
+  </div>
+  <p style="margin:0 0 10px;font-size:0.78rem;line-height:1.45;color:#cbd5e1;">
+    Start your <strong>30-Day Free Trial</strong> first (no card required). Today's price is automatically locked for your PC Hardware ID for <strong>90 days</strong> by default, even if public pricing increases later.
+  </p>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="/en/extension" style="flex:1;text-align:center;background:#38bdf8;color:#080c14;font-weight:800;font-size:0.78rem;padding:7px 10px;border-radius:8px;text-decoration:none;">Get Free Trial &rarr;</a>
+    <button id="fp-pricelock-dismiss" type="button" style="background:transparent;border:1px solid #334155;color:#94a3b8;font-size:0.75rem;padding:7px 10px;border-radius:8px;cursor:pointer;">Got it</button>
+  </div>
+</div>
+<script>
+(function(){
+  try {
+    if (localStorage.getItem('fp_90d_pricelock_seen')) return;
+    var box = document.getElementById('fp-trial-pricelock-popup');
+    if (!box) return;
+    setTimeout(function(){ box.style.display = 'block'; }, 1200);
+    function dismiss(){ box.style.display = 'none'; localStorage.setItem('fp_90d_pricelock_seen', '1'); }
+    document.getElementById('fp-pricelock-close').addEventListener('click', dismiss);
+    document.getElementById('fp-pricelock-dismiss').addEventListener('click', dismiss);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
 
