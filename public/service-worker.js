@@ -1,5 +1,5 @@
 // FrankPass Service Worker v5.6.0 (Clean Precache, Lazy platforms.min.js & Full EN/HI Offline)
-const CACHE_NAME = 'frankpass-v5.6.1';
+const CACHE_NAME = 'frankpass-v5.6.3b';
 const CACHED_URLS = [
     '/',
     '/hi/',
@@ -52,13 +52,13 @@ const CACHED_URLS = [
     '/fonts/inter-latin.woff2',
     '/fonts/outfit-latin.woff2',
     '/fonts/jetbrains-mono-latin.woff2',
-    '/css/style.min.css?v=5.3.5',
+    '/css/style.min.css?v=5.3.5c',
     '/js/frankpass-app.min.js',
     '/js/frankpass-utils.min.js',
     '/ai-catalog.json',
     '/.well-known/ai-catalog.json',
     '/js/frankpass-config.js',
-    '/js/footer.min.js?v=5.0.2',
+    '/js/footer.min.js?v=5.0.3',
     '/js/frankpass-core.js',
     '/js/frankpass-vault.js',
     '/js/country-data.min.js',

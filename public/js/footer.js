@@ -108,8 +108,8 @@
           <a href="https://tools.frankbase.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">
             <span>${isHindi ? 'FrankBase सभी टूल्स ↗' : 'FrankBase All Tools ↗'}</span>
           </a>
-          <a href="${isHindi ? '/hi/pricing' : '/en/pricing'}" class="footer-nav-link">
-            <span>${isHindi ? 'प्रो और प्राइसिंग' : 'Pro &amp; pricing'}</span>
+          <a href="${isHindi ? '/hi/profile' : '/en/profile'}" class="footer-nav-link">
+            <span>${isHindi ? 'प्रोफ़ाइल' : 'Profile'}</span>
           </a>
           </div>
         </div>
@@ -271,11 +271,11 @@
 
       <!-- Line 3: 4 Clean Legal & Resource Links in 1 Single Line -->
       <div class="footer-legal-links">
-        <a href="${isHindi ? '/hi/legal' : '/en/legal'}">${isHindi ? 'प्राइवेसी पॉलिसी' : 'Privacy Policy'}</a>
+        <a href="${isHindi ? '/hi/about-us' : '/en/about-us'}">${isHindi ? 'हमारे बारे में' : 'About Us'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="${isHindi ? '/hi/legal' : '/en/legal'}">${isHindi ? 'टर्म्स ऑफ सर्विस' : 'Terms of Service'}</a>
+        <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">${isHindi ? 'संपर्क करें' : 'Contact Us'}</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">${isHindi ? 'फीडबैक' : 'Feedback'}</a>
+        <a href="${isHindi ? '/hi/legal' : '/en/legal'}">${isHindi ? 'लीगल' : 'Legal'}</a>
       </div>
     </div>
 

@@ -14,7 +14,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <meta name="robots" content="index, follow">
  <title>FrankPass FAQ - Frequently Asked Questions</title>
- <meta name="description" content="Answers to every FrankPass question - security architecture, offline use, secret key recovery, domain normalization, variant counter, and more. 38 questions answered.">
+ <meta name="description" content="Answers to every FrankPass question - security architecture, offline use, secret key recovery, domain normalization, variant counter, and more. 50 questions answered.">
  <link rel="canonical" href="https://frankpass.com/en/faq">
   <link rel="alternate" hreflang="en" href="https://frankpass.com/en/faq">
   <link rel="alternate" hreflang="hi" href="https://frankpass.com/hi/faq">
@@ -32,7 +32,7 @@
  <link rel="manifest" href="/manifest.json">
  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5">
+  <link rel="stylesheet" href="/css/style.min.css?v=5.3.5c">
 
  <!-- FAQ Schema - Google Featured Snippets -->
  <script type="application/ld+json">
@@ -134,7 +134,7 @@
   {
   "@type": "Question",
   "name": "You say privacy is a human right: What if I cannot afford $25 for FrankPass Pro?",
-  "acceptedAnswer": { "@type": "Answer", "text": "We believe privacy is a fundamental human right, not a luxury. If you cannot afford the $25 lifetime pass, use our full 30-day free trial. If it keeps you secure, share your honest feedback and experience on X. We will send you a 75% community discount coupon ($6 final price) to ensure cost is never a barrier to your online security." }
+  "acceptedAnswer": { "@type": "Answer", "text": "We believe privacy is a fundamental human right, not a luxury. The Web App and Guest Extension are 100% Free Forever. There are two ways to get a 50% discount (FP50) on Pro: (1) Lifetime 1-PC replacement or 2nd PC upgrade after buying 1 PC, or (2) Use the 30-day free offline trial without personal info for at least 10 days, then share your authentic review (good or bad) on social media tagging @frankpasshq and @mastermanikant." }
   },
   {
   "@type": "Question",
@@ -145,6 +145,46 @@
   "@type": "Question",
   "name": "What happens if frankpass.com domain expires or shuts down in the future?",
   "acceptedAnswer": { "@type": "Answer", "text": "Your access never stops. FrankPass is an installable PWA that works 100% offline in browser memory without internet. Our permanent Cloudflare mirror (frankpass.pages.dev) never expires, and our complete cryptographic core is open source on GitHub. You can also download our single-file offline HTML generator to a USB drive and regenerate your exact passwords offline forever." }
+  },
+  {
+  "@type": "Question",
+  "name": "How much does FrankPass Pro cost in India and globally, and how do Multi-PC discounts work?",
+  "acceptedAnswer": { "@type": "Answer", "text": "FrankPass Pro is a one-time Lifetime Pass with zero subscriptions. In India, 1-PC Lifetime is ₹400 INR (all taxes included); global base is $25 USD with 230-country PPP pricing on frankpass.com/en/pricing. Multi-PC auto-discounts (25% for 2 PCs up to 50% for 10-15 PCs) calculate automatically on the site. Only FP50 (50% off for dead-PC replacement, early adopters, or social media share; merging the legacy 75% tier) is active." }
+  },
+  {
+  "@type": "Question",
+  "name": "Is there a free trial before buying, and what is the refund policy?",
+  "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every PC gets a 30-day 100% free offline trial with zero email or credit card required. Once payment is completed after testing, a Strict No-Refund policy applies." }
+  },
+  {
+  "@type": "Question",
+  "name": "What happens to my 1-PC HWID license if I reinstall Windows, format my SSD, or replace my motherboard?",
+  "acceptedAnswer": { "@type": "Answer", "text": "Reinstalling Windows or formatting an SSD keeps your motherboard HWID intact. If your motherboard permanently fails or you upgrade PCs, you get a once-in-a-lifetime 50% off Replacement License (FP50) via your original order email." }
+  },
+  {
+  "@type": "Question",
+  "name": "What is the difference between the Free Extension (Instant Guest Mode) and FrankPass Pro?",
+  "acceptedAnswer": { "@type": "Answer", "text": "The Browser Extension is 100% Free Forever in Instant Guest Mode (1-click autofill, active domain detection, zero-clipboard DOM injection). FrankPass Pro is an optional upgrade adding unlimited local encrypted Secret Key profiles, 4-digit/6-digit PIN or biometric unlock, and offline license verification." }
+  },
+  {
+  "@type": "Question",
+  "name": "Why does FrankPass not include built-in TOTP 2FA or Passkeys?",
+  "acceptedAnswer": { "@type": "Answer", "text": "By design, FrankPass is a 100% offline stateless deterministic password and PIN generator, not a cloud storage vault. You can pair it with any external TOTP authenticator app." }
+  },
+  {
+  "@type": "Question",
+  "name": "How is FrankPass different from old deterministic password generators?",
+  "acceptedAnswer": { "@type": "Answer", "text": "Old deterministic generators often used fast weak hashes (MD5/SHA-1), failed on typos or subdomains, forced clipboard copying, and missed strict banking complexity rules. FrankPass uses 1,000,000 PBKDF2-HMAC-SHA512 iterations, MMY Input Normalization, 10-step canonical domain resolution, zero-clipboard DOM injection, Golden Base-32 output, and deterministic ATM/UPI PINs." }
+  },
+  {
+  "@type": "Question",
+  "name": "Why do 1,000,000 PBKDF2-HMAC-SHA512 iterations matter compared to older deterministic tools?",
+  "acceptedAnswer": { "@type": "Answer", "text": "Older deterministic tools used fast hashes or low iteration counts that modern GPUs can brute-force quickly. FrankPass runs 1,000,000 PBKDF2-HMAC-SHA512 rounds locally in RAM, making offline GPU cracking exponentially slower." }
+  },
+  {
+  "@type": "Question",
+  "name": "How does FrankPass prevent typos and domain mismatches that broke old deterministic generators?",
+  "acceptedAnswer": { "@type": "Answer", "text": "FrankPass enforces Roman a-z and 0-9 input normalization (auto-lowercasing and stripping extra spaces) and applies 10-step canonical domain resolution so mail.google.com resolves to google and yonoretail.sbi.bank.in resolves to statebankofindia consistently across all devices." }
   }
  ]
  }
@@ -213,32 +253,32 @@
         </button>
         <div class="nav-dropdown-menu" role="menu" aria-labelledby="res-trigger" style="min-width:240px;">
           <a href="/en/get-started" class="dropdown-item" role="menuitem">
-            <span class="dropdown-icon">🚀</span>
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
             <span class="dropdown-title">Get Started</span>
           </a>
           <a href="/en/secret-key-guide" class="dropdown-item" role="menuitem">
-            <span class="dropdown-icon">🔑</span>
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
             <span class="dropdown-title">Secret Key Guide</span>
           </a>
           <a href="/en/frankpass-vs-cloud-password-vaults" class="dropdown-item" role="menuitem">
-            <span class="dropdown-icon">⚖️</span>
-            <span class="dropdown-title">vs Cloud Vaults</span>
-          </a>
-          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
-            <span class="dropdown-icon">📄</span>
-            <span class="dropdown-title">Technical Whitepaper</span>
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
+            <span class="dropdown-title">Comparison</span>
           </a>
           <a href="/en/faq" class="dropdown-item" role="menuitem">
-            <span class="dropdown-icon">❓</span>
-            <span class="dropdown-title">Security FAQ</span>
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+            <span class="dropdown-title">FAQ</span>
+          </a>
+          <a href="/en/whitepaper" class="dropdown-item" role="menuitem">
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <span class="dropdown-title">Technical Whitepaper</span>
           </a>
           <a href="/en/docs" class="dropdown-item" role="menuitem">
-            <span class="dropdown-icon">📖</span>
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
             <span class="dropdown-title">Documentation</span>
           </a>
           <div class="dropdown-divider"></div>
           <a href="/en/library" class="dropdown-item" role="menuitem" style="color:var(--accent-light);font-weight:700;">
-            <span class="dropdown-icon">🏛️</span>
+            <span class="dropdown-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
             <span class="dropdown-title">Master Library</span>
           </a>
         </div>
@@ -640,7 +680,7 @@
   <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </summary>
   <div class="faq-body">
-  <strong>Privacy is a fundamental human right, not a luxury.</strong> If you cannot afford the <span class="fp-dynamic-price">$25</span> single lifetime pass, use our full 30-day free trial. If it keeps you secure, share your honest feedback and experience on X (Twitter). We will personally send you a <strong>75% community discount coupon ($6 final price)</strong> via direct message so financial hardship never prevents you from accessing world-class cyber defense.
+  <strong>Privacy is a fundamental human right, not a luxury.</strong> The Web App and Guest Extension are 100% Free Forever. There are two ways you can get a <strong>50% discount (<code>FP50</code>)</strong> on Pro: (1) once-in-a-lifetime 1-PC replacement or 2nd PC purchase after buying your first PC, or (2) use the 30-day free offline trial without giving any personal information for at least <strong>10 days</strong>, then share your authentic review (what you liked or disliked) on social media while tagging <strong>@frankpasshq</strong> and <strong>@mastermanikant</strong>. (The former 75% tier is now merged into <code>FP50</code>.)
   </div>
   </details>
 
@@ -799,6 +839,132 @@
       </div>
     </details>
 
+    <details class="faq-item" id="pricing-ppp-multipc">
+      <summary class="faq-question">
+        <span>How much does FrankPass Pro cost in India and globally, and how do Multi-PC discounts work?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>FrankPass Pro is a one-time <strong>Lifetime Pass</strong> with zero recurring subscriptions. In India, the 1-PC Lifetime Pass is <strong>&#8377;400 INR</strong> (all taxes included), while the global base price is <strong>$25 USD</strong> with sovereign Purchasing Power Parity (PPP) pricing across 230 countries on <a href="/en/pricing">frankpass.com/en/pricing</a>.</p>
+        <p>When you increase the number of PCs, the website automatically calculates Multi-PC discounts: 2 PCs = 25% off, 3 PCs = 30%, 4 PCs = 35%, 5 PCs = 40%, 6 PCs = 42%, 7 PCs = 44%, 8 PCs = 46%, 9 PCs = 48%, and 10 to 15 PCs = 50% off. Currently, only the <code>FP50</code> coupon (50% off for dead/burnt PC replacement, early adopters, or social media share, merging the former 75% tier) is active.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="trial-and-no-refund">
+      <summary class="faq-question">
+        <span>Is there a free trial before buying, and what is the refund policy?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. Every computer gets a <strong>30-day 100% free offline trial</strong> with zero email, phone number, or credit card required. You can test all Pro features before paying.</p>
+        <p>Because you get a full 30-day free trial to verify everything on your own device first, a <strong>Strict No-Refund</strong> policy applies once payment is completed.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="motherboard-and-os-reinstall">
+      <summary class="faq-question">
+        <span>What happens to my 1-PC HWID license if I reinstall Windows, format my SSD, or replace my motherboard?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Reinstalling Windows, formatting your SSD, or updating your browser does <strong>not</strong> change your physical motherboard Hardware ID (HWID), so your license continues working on that PC.</p>
+        <p>Free device transfers are not offered. However, if your motherboard permanently fails or you upgrade to a new PC, you are eligible for a once-in-a-lifetime <strong>50% off Replacement License (<code>FP50</code>)</strong> using your original purchase email.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="guest-mode-vs-pro">
+      <summary class="faq-question">
+        <span>What is the difference between the Free Extension (Instant Guest Mode) and FrankPass Pro?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>The <a href="/en/extension">Browser Extension</a> is <strong>100% Free Forever</strong> in Instant Guest Mode: you get 1-click autofill (<code>Ctrl+Shift+F</code>), active domain detection, zero-clipboard DOM injection, and 1,000,000 PBKDF2-HMAC-SHA512 derivation without any account or payment.</p>
+        <p><strong>FrankPass Pro</strong> is an optional workstation upgrade that adds unlimited local encrypted Secret Key profiles (never storing passwords), quick 4-digit/6-digit PIN or biometric unlock, and offline license verification.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="zero-clipboard-and-autowipe">
+      <summary class="faq-question">
+        <span>How do Zero-Clipboard DOM Injection and Clipboard Auto-Wipe protect me?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>During 1-click autofill, the FrankPass extension injects your derived password directly into the login input field in memory without touching the OS clipboard, protecting you from clipboard-snooping malware.</p>
+        <p>When you manually click Copy on the web generator or extension, Clipboard Auto-Wipe automatically clears your clipboard after your chosen timer (15s, 30s, or 60s).</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="no-totp-or-passkeys">
+      <summary class="faq-question">
+        <span>Why does FrankPass not include built-in TOTP 2FA or Passkeys?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>By design, FrankPass is a 100% offline stateless deterministic password and PIN generator, not a cloud storage vault. Avoiding persistent 2FA secret storage keeps your attack surface minimal with zero server databases. You can pair FrankPass with any dedicated external TOTP authenticator app.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="vs-old-deterministic-generators">
+      <summary class="faq-question">
+        <span>How is FrankPass different from old deterministic password generators?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Early deterministic password generators often relied on fast hashes (like MD5 or SHA-1), broke whenever a user made a capitalization or spacing typo, treated subdomains inconsistently, required copying through the OS clipboard, and often failed strict banking complexity rules.</p>
+        <p>FrankPass modernizes deterministic cryptography with <strong>1,000,000 PBKDF2-HMAC-SHA512 iterations</strong>, automatic Roman input normalization, 10-step canonical domain resolution, zero-clipboard DOM injection, Golden Base-32 unambiguous output, and a built-in Deterministic ATM/UPI PIN Generator.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="pbkdf2-1m-vs-old-hashes">
+      <summary class="faq-question">
+        <span>Why do 1,000,000 PBKDF2-HMAC-SHA512 iterations matter compared to older tools?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Old deterministic tools used fast single-pass hashes or low iteration counts that modern GPUs can brute-force rapidly. FrankPass runs <strong>1,000,000 PBKDF2-HMAC-SHA512 rounds</strong> in local memory, making brute-force attacks exponentially slower while still taking only milliseconds on your device.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="input-normalization-prevents-typos">
+      <summary class="faq-question">
+        <span>How does FrankPass prevent capitalization and spacing typos from changing my password?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>In old deterministic generators, typing one accidental capital letter or extra space produced a completely different password. FrankPass automatically normalizes your Master Secret Key to lowercase Roman <code>a-z</code> and <code>0-9</code>, strips extra spaces, and blocks non-Roman characters so every OS and keyboard produces the exact same output.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="canonical-domain-vs-old-url">
+      <summary class="faq-question">
+        <span>How does FrankPass handle subdomains and multi-part banking URLs better than older generators?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Older tools hashed raw strings, causing mismatches between <code>google.com</code> and <code>mail.google.com</code>. FrankPass applies 10-step canonical domain resolution, normalizing <code>mail.google.com</code> to <code>google</code>, keeping <code>aws.amazon.com</code> as <code>aws</code>, and resolving Indian banking portals like <code>yonoretail.sbi.bank.in</code> to <code>statebankofindia</code>.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="strict-complexity-and-golden-base32">
+      <summary class="faq-question">
+        <span>Why do FrankPass passwords always pass strict banking and government portal rules?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Many older deterministic generators occasionally omitted a symbol or uppercase letter, failing strict bank forms. FrankPass mathematically guarantees at least <strong>1 Uppercase, 1 Lowercase, 1 Number, and 1 Symbol</strong> in every Standard password, and offers a Golden Base-32 mode that eliminates confusing <code>0/O</code> and <code>1/I/l</code> characters.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" id="rotation-and-deterministic-pins">
+      <summary class="faq-question">
+        <span>How do Password Rotation and Deterministic PINs improve on old deterministic tools?</span>
+        <span class="faq-chevron">▾</span>
+      </summary>
+      <div class="faq-answer">
+        <p>When a website forces a password change, old tools forced you to change your entire Master Key. FrankPass lets you keep your Master Secret Key forever and simply increment the <strong>Variation Counter</strong> (e.g., <code>1</code> to <code>2</code> or <code>oct2026</code>), plus generate 4, 6, or 8-digit ATM and UPI PINs using separate cryptographic salts.</p>
+      </div>
+    </details>
+
 </section>
 
 </main>
@@ -918,8 +1084,8 @@
           <a href="https://tools.frankbase.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">
             <span>FrankBase All Tools ↗</span>
           </a>
-          <a href="/en/pricing" class="footer-nav-link">
-            <span>Pro &amp; pricing</span>
+          <a href="/en/profile" class="footer-nav-link">
+            <span>Profile</span>
           </a>
           </div>
         </div>
@@ -1081,11 +1247,11 @@
 
       <!-- Line 3: 4 Clean Legal & Resource Links in 1 Single Line -->
       <div class="footer-legal-links">
-        <a href="/en/legal">Privacy Policy</a>
+        <a href="/en/about-us">About Us</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="/en/legal">Terms of Service</a>
+        <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">Contact Us</a>
         <span class="footer-copy-sep" aria-hidden="true">&middot;</span>
-        <a href="https://mastermanikant.com/contact.html?ref=frankpass_footer" target="_blank" rel="noopener">Feedback</a>
+        <a href="/en/legal">Legal</a>
       </div>
     </div>
 
@@ -1123,7 +1289,7 @@
 <script src="/js/frankpass-config.js?v=5.0.1"></script>
 <script src="/js/country-data.min.js?v=5.0.1"></script>
 <script src="/js/country-dropdown.min.js?v=5.0.1"></script>
-<script src="/js/footer.min.js?v=5.0.2"></script>
+<script src="/js/footer.min.js?v=5.0.3"></script>
 
 <script>
 /* ── Header scroll ── */

@@ -96,9 +96,7 @@ When users ask about FrankPass pricing, extension price, plans, or how much Fran
 
    A. INDIA (OFFICIAL GUARANTEED PPP PRICING):
       - Base 1-PC Lifetime Pass: ₹400 INR (All Taxes Included). Not $25 USD.
-      - With Coupon PRIVACY20 (20% OFF): ₹320 INR.
-      - With Early Adopter Coupon FP50 (50% OFF): ₹200 INR.
-      - With Honest Reviewer / Beta Pass HONEST75 (75% OFF): ₹100 INR.
+      - Two Ways to Get 50% OFF (`FP50`, ₹200 INR): (1) Lifetime 1-PC replacement or 2nd PC purchase after buying 1 PC, OR (2) Use the 30-day free offline trial without personal info for at least 10 days and share an authentic review on social media tagging `@frankpasshq` and `@mastermanikant` (legacy 75% tier merged into `FP50`).
       - Payment Methods: Instant UPI (Google Pay, PhonePe, Paytm, BHIM, Cred), RuPay Debit/Credit Cards, Net Banking, and Indian Cards via Dodo Payments.
 
       B. FIXED PPP REGIONAL CATALOG (GUARANTEED SOVEREIGN LOCAL RATES):
