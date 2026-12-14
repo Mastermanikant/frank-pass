@@ -1427,6 +1427,25 @@ const FrankPassUtils = (function () {
         'ssa.gov': 'socialsecurityadministration',
         'gov.uk': 'govuk',
         'canada.ca': 'canadarevenueagency',
+        // --- Core Multi-TLD Brand & Golden Seed Unification ---
+        'amazon.ca': 'amazon',
+        'amazon.co.jp': 'amazon',
+        'amazon.co.uk': 'amazon',
+        'amazon.com': 'amazon',
+        'amazon.com.au': 'amazon',
+        'amazon.de': 'amazon',
+        'amazon.in': 'amazon',
+        'bankofindia.co.in': 'bankofindia',
+        'bobworld.com': 'bankofbaroda',
+        'centralbank.net.in': 'centralbank',
+        'flipkart.com': 'flipkart',
+        'flipkart.in': 'flipkart',
+        'indusnet.indusind.com': 'indusindbank',
+        'my.idfcfirstbank.com': 'idfcfirstbank',
+        'omni.axisbank.co.in': 'axisbank',
+        'retail.yesbank.in': 'yesbank',
+        'starconnectcbg.bankofindia.com': 'bankofindia',
+        'web.umang.gov.in': 'umang',
         // --- Expanded Curated Visual & Subdomain Aliases (Zero-Bloat) ---
         '1688.com': 'alibaba',
         '1mg.com': 'tata1mg',
@@ -3320,7 +3339,7 @@ const FrankPassUtils = (function () {
                     if (tenant && MULTI_TENANT_DOMAINS.has(rootDom) && !GENERIC_STOPWORDS.has(tenant)) {
                         platform = tenant + '-' + baseDomain;
                     } else {
-                        platform = baseDomain;
+                        platform = baseDomain + '-' + lastTwo.replace(/\./g, '-');
                     }
                 }
             } else {
@@ -3335,12 +3354,12 @@ const FrankPassUtils = (function () {
                     if (tenant && MULTI_TENANT_DOMAINS.has(rootDom) && !GENERIC_STOPWORDS.has(tenant)) {
                         platform = tenant + '-' + baseDomain;
                     } else {
-                        platform = baseDomain;
+                        platform = baseDomain + '-' + domainParts[domainParts.length - 1];
                     }
                 }
             }
         } else if (domainParts.length === 2) {
-            platform = domainParts[0];
+            platform = domainParts[0] + '-' + domainParts[1];
         } else {
             platform = domainParts[0];
         }
