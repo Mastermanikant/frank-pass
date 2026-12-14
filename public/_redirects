@@ -97,3 +97,7 @@
 /frankpass-whitepaper-hindi.tsr /pdfs/frankpass-whitepaper-hindi.tsr 301
 /frankpass-whitepaper-v2.0.pdf /pdfs/frankpass-whitepaper-v2.0.pdf 301
 /frankpass-whitepaper.tsr /pdfs/frankpass-whitepaper.tsr 301
+
+# Contact page redirect
+/contact.html /en/about-us.html 301
+/contact /en/about-us.html 301
