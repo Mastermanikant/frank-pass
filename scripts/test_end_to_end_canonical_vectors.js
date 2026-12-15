@@ -12,14 +12,14 @@ if (!global.crypto) {
     global.crypto = webcrypto;
 }
 
-const baseDir = "D:\\01_Websites_and_Content\\MMY_Website_Project\\07_frankpass.com\\01_Website_App";
+const baseDir = path.resolve(__dirname, '..');
 
 // Load FrankPass Utils
-const utilsCode = fs.readFileSync(path.join(baseDir, 'frankpass-utils.js'), 'utf8');
+const utilsCode = fs.readFileSync(path.join(baseDir, 'public', 'js', 'frankpass-utils.js'), 'utf8');
 const FrankPassUtils = (new Function(utilsCode + '; return FrankPassUtils;'))();
 
 // Load FrankPass Core
-const coreCode = fs.readFileSync(path.join(baseDir, 'frankpass-core.js'), 'utf8');
+const coreCode = fs.readFileSync(path.join(baseDir, 'public', 'js', 'frankpass-core.js'), 'utf8');
 const FRANKPASS_CORE = (new Function('crypto', coreCode + '; return FRANKPASS_CORE;'))(global.crypto);
 
 const CANONICAL_TEST_SUITE = [

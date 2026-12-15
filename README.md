@@ -5,7 +5,7 @@
 [![Zero Storage](https://img.shields.io/badge/Cloud%20Storage-0%20Bytes-0ea5e9?style=flat-square)](https://frankpass.com/en/how-frankpass-is-free-without-selling-data)
 [![License](https://img.shields.io/badge/License-Source--Available%20Audit-f59e0b?style=flat-square)](./LICENSE)
 
-**FrankPass** (also searched as **Frank-Pass**; official repository `Mastermanikant/frank-pass`) is a zero-storage, offline-first deterministic password and banking PIN generator built by **Master Manikant Yadav** (`मास्टर मणिकान्त यादव`). Instead of storing passwords in centralized cloud databases, FrankPass derives identical passwords and 4/6-digit PINs on demand in client-side RAM using **1,000,000 PBKDF2-HMAC-SHA512 iterations** via the native Web Cryptography API.
+**FrankPass** (also searched as **Frank-Pass** or **Frank Pass**; official repository `Mastermanikant/frank-pass`) is a zero-storage, offline-first deterministic password and banking PIN generator built by **Master Manikant Yadav** (`मास्टर मणिकान्त यादव`). Instead of storing passwords in centralized cloud databases, FrankPass derives identical passwords and 4/6-digit PINs on demand in client-side RAM using **1,000,000 PBKDF2-HMAC-SHA512 iterations** via the native Web Cryptography API.
 
 > **Sole Live Host:** [https://frankpass.com](https://frankpass.com) (hosted on Cloudflare Pages). GitHub Pages (`*.github.io`) is intentionally disabled (`Source: None`) to maintain strict security headers and canonical SEO.
 

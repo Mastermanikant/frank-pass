@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const dir = 'D:/01_Websites_and_Content/MMY_Website_Project/07_frankpass.com/01_Website_App';
+const dir = path.resolve(__dirname, '..', 'public');
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.html'));
 
 let indexCount = 0;
