@@ -18,6 +18,9 @@ Instead, report it privately via one of these channels:
    - Clear reproduction steps or proof-of-concept
    - Impact assessment
 
-## Cryptographic Invariant
+## Cryptographic Invariant & Threat Model
 
-`public/js/frankpass-core.js` (`v1`) is frozen to preserve deterministic output across all devices. Any security patch must preserve all 124 Golden Vectors (`npm test`).
+- **`v1` Frozen:** `public/js/frankpass-core.js` (`v1`) is frozen to preserve deterministic output across all devices. Any security patch must preserve all 124 Golden Vectors (`npm test`).
+- **What FrankPass Protects Against:** Server breaches, cloud vault leaks, and network interception (0 bytes sent to any server).
+- **User Responsibility:** Protecting your physical device from OS-level keyloggers/malware and remembering your Master Secret Key (or keeping your encrypted offline backup + PIN safe).
+- **Local Vaults:** AES-GCM-256 + PBKDF2-HMAC-SHA256 with 4-digit or 6-digit PIN, WebAuthn `prf` biometrics (where supported), and 5-minute inactivity auto-lock.
