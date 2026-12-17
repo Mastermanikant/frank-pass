@@ -1,7 +1,7 @@
 {
   "project": "FrankPass Pro",
   "product_name": "FrankPass Pro Solo Lifetime Pass",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "last_updated": "2026-12-17",
   "developer": {
     "name": "Master Manikant Yadav",
@@ -10,10 +10,10 @@
   },
   "canonical_pricing_url": "https://frankpass.com/en/pricing",
   "official_store_url": "https://store.frankbase.com/software/frankpass/",
-  "pricing_model": "Lifetime & Multi-Year Hardware-Bound License (1-PC + Progressive Multi-PC Bulk Tiers, Zero Subscriptions)",
-  "plans": {
-    "INR": { "1yr": 200, "5yr": 500, "life": 1600 },
-    "USD": { "1yr": 3, "5yr": 6, "life": 25 }
+  "pricing_model": "Lifetime Only (Hardware-Bound, Zero Subscriptions)",
+  "base_lifetime_prices": {
+    "INR": 400,
+    "USD": 25
   },
   "multi_pc_discounts": {
     "1_pc": "0% bulk (50% OFF coupon via social share: FP50 / SHARE50)",

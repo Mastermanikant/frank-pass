@@ -13,12 +13,12 @@ const FRANKPASS_CONFIG = {
   SALE_LABEL: "1-PC 50% Social Share Offer (FP50)",
   LAUNCH_SALE_END_DATE: "2026-12-31T23:59:59+05:30",
 
-  /* ── Pricing (Synced with store.frankbase.com/checkout/frankpass) ── */
+  /* ── Pricing (Lifetime-Only Sovereign PPP Model) ── */
   PRICES: {
     SOLO_LIFETIME: 25.00,
     FREE_WEB_PWA:  0.00,
-    INDIA:  { pass_1yr: 200, pass_5yr: 500, solo_lifetime: 1600, free_web_pwa: 0 },
-    GLOBAL: { pass_1yr: 3,   pass_5yr: 6,   solo_lifetime: 25,   free_web_pwa: 0 }
+    INDIA:  { solo_lifetime: 400, free_web_pwa: 0 },
+    GLOBAL: { solo_lifetime: 25,  free_web_pwa: 0 }
   },
   MULTI_PC_DISCOUNTS: {
     1: 0, 2: 25, 3: 30, 4: 35, 5: 40, 6: 42, 7: 44, 8: 46, 9: 48, 10: 50
