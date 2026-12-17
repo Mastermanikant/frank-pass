@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('fp_theme') || localStorage.getItem('theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>फ्रैंकपास प्रो एक्सटेंशन - 1-क्लिक जीरो-नॉलेज ब्राउज़र पासवर्ड ऑटोफिल</title>
+  <meta name="description" content="ऑफिशियल फ्रैंकपास प्रो ब्राउज़र एक्सटेंशन। 1-क्लिक पासवर्ड ऑटोफिल (Ctrl+Shift+F), मल्टी-प्रोफाइल वॉल्ट, गणितीय फिशिंग सुरक्षा और 10,00,000 राउंड्स PBKDF2 स्टेटलेस क्रिप्टोग्राफी।">
+  <link rel="canonical" href="https://extension.frankbase.com/index-hindi.html">
+  <link rel="alternate" hreflang="en" href="https://extension.frankbase.com/">
+  <link rel="alternate" hreflang="hi" href="https://extension.frankbase.com/index-hindi.html">
+  <link rel="alternate" hreflang="x-default" href="https://extension.frankbase.com/">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="फ्रैंकपास प्रो एक्सटेंशन - 1-क्लिक जीरो-नॉलेज पासवर्ड ऑटोफिल">
+  <meta property="og:description" content="1-क्लिक पासवर्ड ऑटोफिल, मल्टी-प्रोफाइल वॉल्ट, एंटी-फिशिंग सुरक्षा और शून्य सर्वर डेटाबेस।">
+  <meta property="og:url" content="https://extension.frankbase.com/index-hindi.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://frankpass.com/icons/icon-512.png">
+
+  <!-- Twitter Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@frankpasshq">
+  <meta name="twitter:creator" content="@mastermanikant">
+  <meta name="twitter:title" content="फ्रैंकपास प्रो एक्सटेंशन - 1-क्लिक जीरो-नॉलेज पासवर्ड ऑटोफिल">
+  <meta name="twitter:description" content="1-क्लिक पासवर्ड ऑटोफिल, मल्टी-प्रोफाइल वॉल्ट और ऑफलाइन स्टेटलेस सुरक्षा।">
+  <meta name="twitter:image" content="https://frankpass.com/icons/icon-512.png">
+
+  <!-- Icons & Fonts -->
+  <link rel="apple-touch-icon" href="https://frankpass.com/icons/apple-touch-icon.png">
+  <link rel="icon" href="https://frankpass.com/icons/favicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/extension/style.css?v=1.0.0">
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FrankPass Pro Extension Hindi",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Chrome, Edge, Brave, Firefox, Opera",
+    "url": "https://extension.frankbase.com/index-hindi.html",
+    "description": "जीरो-नॉलेज ब्राउज़र एक्सटेंशन: 1-क्लिक ऑटोफिल, मल्टी-प्रोफाइल वॉल्ट, गणितीय एंटी-फिशिंग और 10,00,000 PBKDF2 राउंड्स।",
+    "author": {
+      "@type": "Person",
+      "name": "Master Manikant Yadav",
+      "url": "https://mastermanikant.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "200.00",
+      "priceCurrency": "INR",
+      "priceValidUntil": "2030-12-31",
+      "availability": "https://schema.org/InStock",
+      "url": "https://store.frankbase.com/software/frankpass/"
+    }
+  }
+  </script>
+</head>
+<body class="is-pro-page">
+<a href="#main-content" class="skip-link">मुख्य सामग्री पर जाएं</a>
+
+<!-- Launch Notice Banner -->
+<div id="sale-banner" class="sale-banner" role="region" aria-label="लॉन्च घोषणा" style="background:linear-gradient(90deg, #6d28d9, #4c1d95);color:#fff;padding:8px 16px;text-align:center;font-size:0.86rem;position:fixed;top:0;left:0;right:0;z-index:1001;display:flex;align-items:center;justify-content:center;gap:10px;">
+  <span>🚀 <strong>फ्रैंकपास प्रो सुइट:</strong> 1-क्लिक ऑटोफिल, मल्टी-प्रोफाइल वॉल्ट्स एवं हार्डवेयर-बाउंड लाइसेंसिंग। ताजा अपडेट्स के लिए <a href="https://x.com/frankpasshq" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:700">X पर @frankpasshq</a> को फॉलो करें।</span>
+  <button id="dismiss-banner" aria-label="बैनर हटाएं" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;line-height:1;">&times;</button>
+</div>
+
+<!-- STICKY HEADER -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="header-inner">
+    
+    <!-- Official Brand Logo -->
+    <a href="/extension/index-hindi.html" class="header-logo" aria-label="फ्रैंकपास प्रो एक्सटेंशन होम">
+      <img src="https://frankpass.com/icons/logo-key-64.webp" onerror="this.src='https://frankpass.com/icons/logo-key-64.png'" alt="FrankPass 3D Key Logo" width="32" height="32" class="header-brand-icon" fetchpriority="high" decoding="async">
+      <span><span>Frank</span>Pass <span class="logo-badge">PRO EXT</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="मुख्य नेविगेशन">
+      <a href="#interactive-simulator" class="nav-link">लाइव सिम्युलेटर</a>
+      <a href="#pillars" class="nav-link">मुख्य विशेषताएं</a>
+      <a href="#comparison" class="nav-link">तुलना</a>
+      <a href="#pricing-grid" class="nav-link">हार्डवेयर मूल्य</a>
+      <a href="#pro-faq" class="nav-link">सवाल-जवाब</a>
+      <a href="https://frankpass.com" class="nav-link" target="_blank" rel="noopener">मुफ्त वेब ↗</a>
+
+      <!-- Direct Pro CTA -->
+      <a href="#pricing-grid" class="btn-primary" style="padding:0.45rem 1rem;font-size:0.88rem;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 4px 14px rgba(139,92,246,0.35);">
+        <span>प्रो पास प्राप्त करें</span> <span style="font-size:0.85rem;">👑</span> &rarr;
+      </a>
+      
+      <!-- Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="थीम बदलें" title="थीम बदलें">
+        ☀️
+      </button>
+    </nav>
+
+    <!-- Mobile Hamburger Toggle Button -->
+    <button class="hamburger-btn" id="hamburger" aria-label="नेविगेशन मेन्यू खोलें" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="मोबाइल नेविगेशन">
+  <a href="#interactive-simulator" class="mobile-nav-link"><span>🧪</span> लाइव सिम्युलेटर</a>
+  <a href="#pillars" class="mobile-nav-link"><span>🛡️</span> मुख्य विशेषताएं</a>
+  <a href="#comparison" class="mobile-nav-link"><span>⚖️</span> तुलना चार्ट</a>
+  <a href="#pricing-grid" class="mobile-nav-link"><span>💳</span> हार्डवेयर मूल्य</a>
+  <a href="#pro-faq" class="mobile-nav-link"><span>❓</span> सवाल-जवाब (FAQ)</a>
+  <a href="https://frankpass.com" class="mobile-nav-link" target="_blank" rel="noopener"><span>🌐</span> मुफ्त वेब टूल ↗</a>
+  <a href="/" class="mobile-nav-link"><span>🇺🇸</span> English Version</a>
+  
+  <a href="#pricing-grid" class="btn-primary" style="margin-top:0.5rem;text-align:center;background:linear-gradient(135deg,#8b5cf6,#7c3aed);display:block;padding:0.75rem 1rem;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;">प्रो पास प्राप्त करें 👑 &rarr;</a>
+</nav>
+
+<main id="main-content">
+
+  <!-- Language Switcher Bar -->
+  <div class="container" style="max-width:1140px;padding-top:1.25rem;display:flex;justify-content:flex-end;">
+    <a href="/" class="btn-ghost" style="padding:0.35rem 0.85rem;font-size:0.82rem;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+      🌐 Read in English &rarr;
+    </a>
+  </div>
+
+  <!-- ============================================================
+   1. HERO SECTION: ZERO-KNOWLEDGE PRO EXTENSION
+   ============================================================ -->
+  <section class="section" style="padding-top:1.5rem;padding-bottom:3rem;text-align:center;" aria-labelledby="hero-heading">
+    <div class="container" style="max-width:980px;">
+      
+      <!-- Gold Standard Badge -->
+      <div style="margin-bottom:1.25rem;display:inline-flex;align-items:center;gap:8px;padding:7px 20px;border-radius:999px;background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.35);box-shadow:0 0 20px rgba(234,179,8,0.18)">
+        <span style="font-size:1rem;">🛡️</span>
+        <span style="font-size:0.84rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#eab308">हार्डवेयर-बाउंड ऑफिशियल प्रो एक्सटेंशन</span>
+      </div>
+
+      <h1 id="hero-heading" style="font-size:clamp(2.3rem,5.5vw,3.8rem);font-weight:800;line-height:1.15;margin-bottom:1.25rem;letter-spacing:-0.03em;">
+        फ्रैंकपास <span style="color:var(--accent-light);text-shadow:0 0 35px rgba(139,92,246,0.4)">प्रो एक्सटेंशन</span>
+      </h1>
+      
+      <p style="font-size:clamp(1.05rem,2.5vw,1.22rem);color:var(--text-muted);line-height:1.65;max-width:800px;margin:0 auto 2rem;">
+        आपके ब्राउज़र टूलबार में 1-क्लिक जीरो-नॉलेज पासवर्ड ऑटोफिल। <strong>100% ऑफलाइन गणितीय PBKDF2 क्रिप्टोग्राफी</strong>, मल्टी-प्रोफाइल वॉल्ट्स, गणितीय एंटी-फिशिंग सुरक्षा और 4-डिजिट त्वरित पिन अनलॉक - <strong>शून्य क्लाउड डेटाबेस निर्भरता के साथ</strong>।
+      </p>
+
+      <!-- Key Value Badges -->
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:2.25rem">
+        <span style="font-size:0.82rem;font-weight:600;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:999px;padding:6px 16px;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">⚡ 1-क्लिक ऑटो-फिल (Ctrl+Shift+F)</span>
+        <span style="font-size:0.82rem;font-weight:600;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:999px;padding:6px 16px;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🛡️ एंटी-फिशिंग सुरक्षा</span>
+        <span style="font-size:0.82rem;font-weight:600;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:999px;padding:6px 16px;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">👥 मल्टी-प्रोफाइल वॉल्ट</span>
+        <span style="font-size:0.82rem;font-weight:600;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:999px;padding:6px 16px;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🔒 4-डिजिट त्वरित पिन लॉक</span>
+        <span style="font-size:0.82rem;font-weight:600;background:var(--card-glass-bg);border:1px solid var(--border);border-radius:999px;padding:6px 16px;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">💻 1 PC = समस्त ब्राउज़र्स + विंडोज ऐप</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:2.75rem;">
+        <a href="#pricing-grid" class="btn-primary" style="padding:1.1rem 2.2rem;font-size:1.05rem;font-weight:800;border-radius:12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 8px 30px rgba(139,92,246,0.35);">
+          <span>👑</span> प्रो पास प्राप्त करें: ₹200/वर्ष ($3/yr) &rarr;
+        </a>
+        <a href="#interactive-simulator" class="btn-ghost" style="padding:1.1rem 2rem;font-size:1rem;font-weight:700;border-radius:12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--card-glass-bg);">
+          <span>🧪</span> लाइव सिम्युलेटर चलाएं &darr;
+        </a>
+      </div>
+
+      <!-- Browser Compatibility Badges -->
+      <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.5rem;max-width:820px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">समर्थित ब्राउज़र्स:</div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🌐 Google Chrome</span>
+          <span style="color:var(--border)">•</span>
+          <span style="font-size:0.9rem;font-weight:600;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🌊 Microsoft Edge</span>
+          <span style="color:var(--border)">•</span>
+          <span style="font-size:0.9rem;font-weight:600;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🦁 Brave Browser</span>
+          <span style="color:var(--border)">•</span>
+          <span style="font-size:0.9rem;font-weight:600;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🦊 Mozilla Firefox</span>
+          <span style="color:var(--border)">•</span>
+          <span style="font-size:0.9rem;font-weight:600;color:var(--text-primary);display:inline-flex;align-items:center;gap:6px">🔴 Opera</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+   2. INTERACTIVE LIVE IN-BROWSER SIMULATOR
+   ============================================================ -->
+  <section class="section-sm" id="interactive-simulator" style="padding-top:1rem;padding-bottom:4rem;" aria-labelledby="sim-heading">
+    <div class="container" style="max-width:980px;">
+      
+      <div class="text-center mb-4">
+        <div class="section-label" aria-hidden="true">लाइव अनुभव</div>
+        <h2 id="sim-heading" style="font-size:clamp(1.75rem,3.5vw,2.4rem);margin-bottom:0.5rem">ब्राउज़र में फ्रैंकपास प्रो का परीक्षण करें</h2>
+        <p class="section-desc">देखें कि एक्सटेंशन आपके टूलबार में कैसे कार्य करता है। प्रोफाइल्स बदलें, 4-डिजिट पिन अनलॉक जांचें और गणितीय एंटी-फिशिंग सुरक्षा को वास्तविक समय में परखें।</p>
+      </div>
+
+      <div class="ext-sim-container">
+        
+        <!-- Browser Header Bar Mockup -->
+        <div class="ext-browser-bar">
+          <div class="ext-window-dots">
+            <div class="ext-dot ext-dot-red"></div>
+            <div class="ext-dot ext-dot-yellow"></div>
+            <div class="ext-dot ext-dot-green"></div>
+          </div>
+          <div class="ext-url-bar">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <span style="color:#10b981;">🔒</span>
+              <span id="sim-active-url-display" style="color:var(--text-primary);">https://github.com/login</span>
+            </span>
+            <span style="color:var(--accent-light);font-size:0.75rem;background:rgba(139,92,246,0.15);padding:2px 8px;border-radius:4px;">Ctrl+Shift+F</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="background:var(--accent);border-radius:6px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.9rem;" title="एक्सटेंशन सक्रिय">
+              🔑
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Body -->
+        <div style="padding:2rem 1.5rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2rem;align-items:start;">
+          
+          <!-- Left Column -->
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div>
+              <label style="font-size:0.82rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:0.5rem;">
+                1. सक्रिय वेबसाइट चुनें:
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="sim-tab-btn active" data-url="github.com">github.com</button>
+                <button type="button" class="sim-tab-btn" data-url="amazon.in">amazon.in</button>
+                <button type="button" class="sim-tab-btn" data-url="google.com">google.com</button>
+                <button type="button" class="sim-tab-btn" data-url="g00gle.com" style="border-color:#ef4444;color:#f87171;">⚠️ g00gle.com (फिशिंग)</button>
+              </div>
+            </div>
+
+            <div>
+              <label style="font-size:0.82rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:0.5rem;">
+                या अपना कस्टम डोमेन टाइप करें:
+              </label>
+              <input type="text" id="sim-custom-domain" placeholder="उदा. netflix.com, icicibank.com" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text-primary);font-family:var(--font-mono);font-size:0.88rem;outline:none;">
+            </div>
+
+            <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:12px;padding:1.1rem;">
+              <div style="font-size:0.86rem;font-weight:700;color:var(--accent-light);margin-bottom:0.4rem;">
+                🛡️ गणितीय एंटी-फिशिंग सुरक्षा:
+              </div>
+              <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.55;margin:0;">
+                ऊपर <strong>g00gle.com</strong> पर क्लिक करें और देखें कि कैसे इसका पासवर्ड <strong>google.com</strong> से पूर्णतः भिन्न है। यदि कोई हमलावर आपको नकली पेज पर ले भी जाए, तो आपका वास्तविक Google पासवर्ड कभी उजागर नहीं होगा।
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="ext-popup-card">
+            
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:0.75rem;border-bottom:1px solid var(--border);margin-bottom:1rem;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="https://frankpass.com/icons/logo-gold-pro-64.webp" onerror="this.src='https://frankpass.com/icons/logo-gold-pro-64.png'" alt="Pro Icon" width="22" height="22">
+                <strong style="font-size:0.95rem;color:var(--text-primary);">FrankPass <span style="color:#eab308;">PRO</span></strong>
+              </div>
+              <span style="font-size:0.72rem;font-weight:800;background:rgba(234,179,8,0.2);color:#eab308;padding:2px 8px;border-radius:6px;border:1px solid rgba(234,179,8,0.4)">LICENSED PC1</span>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <label style="font-size:0.76rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">सक्रिय प्रोफाइल (PROFILE)</label>
+              <select id="sim-profile-select" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text-primary);font-size:0.85rem;outline:none;">
+                <option value="Personal">👤 व्यक्तिगत प्रोफाइल (Key: masterpass1)</option>
+                <option value="Office">🏢 ऑफिस / कार्य प्रोफाइल (Key: workcorp88)</option>
+                <option value="Freelance">💼 फ्रीलांस / क्लाइंट प्रोफाइल (Key: clientfree4)</option>
+              </select>
+            </div>
+
+            <div id="sim-pin-view" style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;margin-bottom:1rem;">
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">4-डिजिट त्वरित पिन (Quick PIN):</div>
+              <div style="display:flex;justify-content:center;gap:10px;margin-bottom:8px;">
+                <div class="sim-pin-dot filled"></div>
+                <div class="sim-pin-dot filled"></div>
+                <div class="sim-pin-dot filled"></div>
+                <div class="sim-pin-dot filled"></div>
+              </div>
+              <div style="font-size:0.75rem;color:#10b981;font-weight:700;">✓ 0.05 सेकंड में पिन सत्यापित (लोकल रैम)</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <label style="font-size:0.76rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">ऑटो-डिटेक्टेड डोमेन</label>
+                <input type="text" id="sim-domain-input" value="github.com" readonly style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--accent-light);font-family:var(--font-mono);font-size:0.88rem;outline:none;">
+              </div>
+
+              <div>
+                <label style="font-size:0.76rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">जनरेटेड पासवर्ड (10,00,000 राउंड्स)</label>
+                <div style="position:relative;display:flex;align-items:center;">
+                  <input type="text" id="sim-pass-output" value="kX9$mP2#vL8@qW4!" readonly style="width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--border);border-radius:8px;padding:8px 38px 8px 10px;color:#10b981;font-family:var(--font-mono);font-size:0.92rem;font-weight:700;outline:none;">
+                  <span id="sim-eye-btn" style="position:absolute;right:10px;cursor:pointer;color:var(--text-muted);font-size:1rem;" title="होवर पर देखें / क्लिक पर लॉक">👁️</span>
+                </div>
+              </div>
+
+              <button id="sim-autofill-btn" class="btn-primary" style="width:100%;margin-top:4px;padding:0.75rem;font-size:0.88rem;font-weight:800;justify-content:center;border-radius:10px;">
+                ⚡ 1-क्लिक ऑटो-फिल (0.1s)
+              </button>
+              
+              <div id="sim-fill-status" style="font-size:0.75rem;color:#10b981;text-align:center;min-height:16px;"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+   3. FOUNDER'S ZERO-PII PRIVACY OATH
+   ============================================================ -->
+  <section class="section-sm" style="padding-top:1rem;padding-bottom:3.5rem;" aria-label="संस्थापक गोपनीयता शपथ">
+    <div class="container" style="max-width:880px;">
+      <div class="card-glass" style="background:linear-gradient(135deg, rgba(139,92,246,0.14) 0%, rgba(15,23,42,0.92) 100%);border:1px solid rgba(139,92,246,0.4);border-radius:20px;padding:2.5rem 2rem;text-align:center;box-shadow:0 15px 45px rgba(0,0,0,0.35);">
+        
+        <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:1.25rem;padding:6px 18px;border-radius:999px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em">
+          🔒 100% शून्य-डेटा संस्थापक शपथ
+        </div>
+        
+        <blockquote style="font-size:clamp(1.1rem,2.8vw,1.35rem);font-weight:500;font-style:italic;color:var(--text-primary);line-height:1.65;margin:0 0 1.75rem">
+          "जब तक यह टूल आपकी निजी जानकारी के बिना कार्य कर सकता है, मैं आपके डेटा का एक भी बाइट कभी नहीं मांगूंगा। आपकी निजता के प्रति यह मेरी अटूट प्रतिबद्धता है।"
+        </blockquote>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px">
+          <img src="https://frankpass.com/icons/founder-master-manikant-yadav.webp" onerror="this.src='https://frankpass.com/icons/founder-master-manikant-yadav.png'" alt="Master Manikant Yadav" width="52" height="52" style="border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 15px rgba(139,92,246,0.4)" loading="lazy" decoding="async">
+          <div style="text-align:left">
+            <div style="font-weight:800;font-size:1.05rem;color:var(--text-primary)">मास्टर मणिकान्त यादव</div>
+            <div style="font-size:0.82rem;color:var(--text-muted)">संस्थापक एवं क्रिप्टोग्राफिक आर्किटेक्ट, फ्रैंकपास</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);font-size:0.84rem;color:var(--text-muted)">
+          <span>✓ 0 फोन नंबर की आवश्यकता</span>
+          <span>•</span>
+          <span>✓ 0 ट्रैकिंग कुकीज व एनालिटिक्स</span>
+          <span>•</span>
+          <span>✓ 0 रिमोट सर्वर डेटाबेस</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+   4. 8 CORE PILLARS OF PRO EXTENSION (BENTO GRID)
+   ============================================================ -->
+  <section class="section" id="pillars" style="background:var(--bg-secondary);padding-top:4rem;padding-bottom:4rem;" aria-labelledby="pillars-heading">
+    <div class="container" style="max-width:1100px;">
+      
+      <div class="text-center mb-4" style="max-width:760px;margin-left:auto;margin-right:auto;">
+        <div class="section-label" aria-hidden="true">आर्किटेक्चरल उत्कृष्टता</div>
+        <h2 id="pillars-heading" style="font-size:clamp(1.85rem,3.8vw,2.6rem);margin-bottom:0.75rem">फ्रैंकपास प्रो एक्सटेंशन क्यों चुनें?</h2>
+        <p class="section-desc">पासवर्ड की थकान मिटाने, क्रेडेंशियल चोरी रोकने और उपयोगकर्ताओं को अपनी डिजिटल पहचान पर पूर्ण संप्रभु नियंत्रण देने के लिए निर्मित।</p>
+      </div>
+
+      <div class="bento-grid">
+        
+        <!-- Pillar 1 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(139,92,246,0.18);border:1px solid rgba(139,92,246,0.35);color:var(--accent-light);">
+              ⚡
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-light);margin-bottom:0.35rem">शून्य टाइपिंग झंझट</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">जीरो-क्लिपबोर्ड डीओएम ऑटोफिल</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              0.1 सेकंड में पासवर्ड भरने के लिए <code>Ctrl+Shift+F</code> (Mac पर <code>Cmd+Shift+F</code>) दबाएं। डायरेक्ट डीओएम इंजेक्शन सुनिश्चित करता है कि क्लिपबोर्ड स्पाईवेयर आपके पासवर्ड को कभी स्निफ न कर सकें।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 2 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(234,179,8,0.15);border:1px solid rgba(234,179,8,0.35);color:#eab308;">
+              🛡️
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#eab308;margin-bottom:0.35rem">गणितीय फिशिंग शील्ड</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">स्वचालित डोमेन पृथक्करण</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              क्योंकि फ्रैंकपास सक्रिय डोमेन को इनपुट मानकर पासवर्ड बनाता है, यदि आप किसी फर्जी वेबसाइट (जैसे <code>g00gle.com</code>) पर जाएं तो उसे पूरी तरह अलग पासवर्ड मिलता है, जिससे आपका वास्तविक पासवर्ड सुरक्षित रहता है।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 3 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.35);color:#60a5fa;">
+              👥
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#60a5fa;margin-bottom:0.35rem">स्पष्ट वर्गीकरण</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">मल्टी-प्रोफाइल वॉल्ट्स</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              अपने व्यक्तिगत, कार्यालय, क्लाइंट्स और फ्रीलांस कार्यों को अलग-अलग प्रोफाइल्स में व्यवस्थित रखें। टूलबार से 1-क्लिक में प्रोफाइल्स के बीच स्विच करें।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 4 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);color:#34d399;">
+              🔒
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#34d399;margin-bottom:0.35rem">तेज कार्यप्रवाह</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">4-डिजिट त्वरित पिन अनलॉक</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              काम के दौरान बार-बार लंबा मास्टर की टाइप करने के बजाय अपने 4-अंकीय पिन से प्रोफाइल को केवल 0.1 सेकंड में अनलॉक करें।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 5 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(236,72,153,0.15);border:1px solid rgba(236,72,153,0.35);color:#f472b6;">
+              ❓
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#f472b6;margin-bottom:0.35rem">स्वतंत्र रिकवरी</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">20 ऑफलाइन सुरक्षा प्रश्न</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              पिन भूल गए? बिना किसी सर्वर ईमेल या रिमोट सपोर्ट के अपने सुरक्षा प्रश्नों के उत्तर देकर ऑफलाइन ही पिन तुरंत रीसेट करें।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 6 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.35);color:#c084fc;">
+              🗑️
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c084fc;margin-bottom:0.35rem">शून्य-पछतावा सुरक्षा</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">365-दिवसीय डेड ज़ोन क्वारंटाइन</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              गलती से प्रोफाइल डिलीट होने पर वह 365 दिनों के लिए सुरक्षित डेड ज़ोन में रहती है। स्थायी विलोपन के लिए पिन और 30-दिन कूलिंग ग्रेस शील्ड अनिवार्य है।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 7 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(20,184,166,0.15);border:1px solid rgba(20,184,166,0.35);color:#2dd4bf;">
+              📦
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2dd4bf;margin-bottom:0.35rem">पूर्ण डेटा पोर्टेबिलिटी</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">1-क्लिक एन्क्रिप्टेड बैकअप किट</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              अपनी समस्त प्रोफाइल्स को 1 सेकंड में एन्क्रिप्टेड JSON किट के रूप में एक्सपोर्ट करें और नए कंप्यूटर पर बिना किसी क्लाउड लॉक-इन के तुरंत रिस्टोर करें।
+            </p>
+          </div>
+        </article>
+
+        <!-- Pillar 8 -->
+        <article class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);color:#fb923c;">
+              💻
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fb923c;margin-bottom:0.35rem">शुद्ध पीसी लाइसेंसिंग</div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.6rem;color:var(--text-primary)">1 PC = समस्त ब्राउज़र्स + विंडोज ऐप</h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+              एक लाइसेंस की उस फिजिकल कंप्यूटर के Chrome, Edge, Brave, Firefox, Opera और विंडोज डेस्कटॉप ऐप को बिना किसी अतिरिक्त शुल्क के अनलॉक करती है।
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+   5. 3-WAY COMPARISON MATRIX
+   ============================================================ -->
+  <section class="section" id="comparison" style="padding-top:4rem;padding-bottom:4rem;" aria-labelledby="matrix-heading">
+    <div class="container" style="max-width:1040px;">
+      
+      <div class="text-center mb-4">
+        <div class="section-label" aria-hidden="true">ईमानदार आर्किटेक्चर तुलना</div>
+        <h2 id="matrix-heading" style="font-size:clamp(1.75rem,3.5vw,2.4rem);margin-bottom:0.5rem">मुफ्त वेब बनाम मुफ्त एक्सटेंशन बनाम प्रो एक्सटेंशन</h2>
+        <p class="section-desc">100% सत्यता। हम कभी भी मुफ्त टूल्स को कमजोर नहीं करते। अपनी कार्यशैली के अनुसार सही विकल्प चुनें।</p>
+      </div>
+
+      <div class="card-glass" style="padding:0;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.25);">
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.92rem;">
+            <thead>
+              <tr style="background:rgba(139,92,246,0.12);border-bottom:1px solid var(--border)">
+                <th style="padding:1.1rem 1.4rem;color:var(--text-primary);font-weight:700">सुविधा व क्षमता</th>
+                <th style="padding:1.1rem 1.2rem;color:#10b981;font-weight:700;text-align:center;width:170px">🌐 मुफ्त वेब / PWA</th>
+                <th style="padding:1.1rem 1.2rem;color:var(--accent-light);font-weight:700;text-align:center;width:180px">⚡ मुफ्त गेस्ट मोड</th>
+                <th style="padding:1.1rem 1.2rem;color:#eab308;font-weight:700;text-align:center;width:210px;background:rgba(139,92,246,0.18)">👑 फ्रैंकपास प्रो</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>क्रिप्टोग्राफिक राउंड्स</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">PBKDF2-HMAC-SHA512 की-डेरिवेशन</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 10,00,000 राउंड्स</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 10,00,000 राउंड्स</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700;background:rgba(139,92,246,0.06)">✓ 10,00,000 राउंड्स</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>शून्य सर्वर डेटाबेस / शून्य लॉग्स</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">क्लाउड में शून्य बाइट्स स्टोर</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 100% क्लाइंट-साइड</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ 100% क्लाइंट-साइड</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700;background:rgba(139,92,246,0.06)">✓ 100% क्लाइंट-साइड</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>1-क्लिक टूलबार ऑटो-फिल</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">डोमेन पहचानकर 0.1s में पासवर्ड भरना</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ मैनुअल कॉपी-पेस्ट</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ मुफ्त गेस्ट ऑटोफिल</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#eab308;font-weight:700;background:rgba(139,92,246,0.06)">⚡ मल्टी-प्रोफाइल ऑटोफिल</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>मल्टी-प्रोफाइल वॉल्ट्स</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">व्यक्तिगत, ऑफिस व क्लाइंट्स के लिए अलग प्रोफाइल</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ दोबारा पूरा की टाइप करें</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ सिंगल रैम सेशन</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#eab308;font-weight:700;background:rgba(139,92,246,0.06)">👥 असीमित लोकल प्रोफाइल्स</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>4-डिजिट त्वरित पिन लॉक</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">दिनभर बिना मास्टर पासवर्ड टाइप किए त्वरित अनलॉक</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ लागू नहीं</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ दोबारा की टाइप करें</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#34d399;font-weight:700;background:rgba(139,92,246,0.06)">🔒 त्वरित 4-डिजिट पिन अनलॉक</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>गणितीय एंटी-फिशिंग सुरक्षा</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">नकली क्लोन साइट्स को भिन्न पासवर्ड मिलता है</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ मैनुअल डोमेन इनपुट</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">✓ एक्टिव यूआरएल आइसोलेशन</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#eab308;font-weight:700;background:rgba(139,92,246,0.06)">🛡️ सख्त डोमेन सत्यापन गार्ड</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:1rem 1.4rem">
+                  <strong>365-दिवसीय डेड ज़ोन सुरक्षा</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">आकस्मिक विलोपन से बचाव</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ कोई स्टोरेज नहीं</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:var(--text-muted)">✕ कोई स्टोरेज नहीं</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#34d399;font-weight:700;background:rgba(139,92,246,0.06)">✓ स्वचालित क्वारंटाइन वॉल्ट</td>
+              </tr>
+              <tr>
+                <td style="padding:1rem 1.4rem">
+                  <strong>मूल्य एवं लाइसेंस</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">शून्य ऑटो-डेबिट, 100% स्पष्ट वार्षिक पास</div>
+                </td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">100% मुफ्त (₹0)</td>
+                <td style="padding:1rem 1.2rem;text-align:center;color:#10b981;font-weight:700">100% मुफ्त (₹0)</td>
+                <td style="padding:1rem 1.2rem;text-align:center;background:rgba(139,92,246,0.06)">
+                  <a href="#pricing-grid" style="color:#eab308;font-weight:800;text-decoration:underline;font-size:0.9rem">₹200/वर्ष ($3/yr) &rarr;</a>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">हार्डवेयर पीसी लाइसेंस</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+   6. TRANSPARENT HARDWARE PRICING GRID
+   ============================================================ -->
+  <section class="section" id="pricing-grid" style="background:var(--bg-secondary);padding-top:4.5rem;padding-bottom:4.5rem;" aria-labelledby="pricing-plans-heading">
+    <div class="container" style="max-width:1100px;">
+      
+      <div class="text-center mb-4" style="max-width:760px;margin-left:auto;margin-right:auto;">
+        <div class="section-label" aria-hidden="true">ईमानदार वार्षिक प्लान्स</div>
+        <h2 id="pricing-plans-heading" style="font-size:clamp(1.85rem,3.8vw,2.6rem);margin-bottom:0.75rem">पारदर्शी और स्पष्ट हार्डवेयर मूल्य</h2>
+        <p class="section-desc">जितना अन्य टूल्स महीने का लेते हैं, उतने में फ्रैंकपास आपको पूरे साल का पास देता है। कोई छुपा हुआ ऑटो-डेबिट नहीं और शून्य मूल्य जालसाजी।</p>
+      </div>
+
+      <div class="pricing-grid" style="margin-bottom:3rem;">
+        
+        <!-- Plan 1: Solo (1 PC) -->
+        <div class="pricing-card-pro">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">सोलो प्लान</div>
+          <h3 style="font-size:1.5rem;color:var(--text-primary);margin-bottom:0.5rem;">1 फिजिकल पीसी</h3>
+          <div style="font-size:2.2rem;font-weight:800;color:var(--text-primary);margin-bottom:0.25rem;">
+            ₹200 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">/ वर्ष</span>
+          </div>
+          <div style="font-size:0.84rem;color:#10b981;font-weight:700;margin-bottom:1.5rem;">$3.00 USD / year</div>
+          
+          <ul style="list-style:none;padding:0;margin:0 0 1.75rem;font-size:0.88rem;color:var(--text-muted);line-height:2;text-align:left;">
+            <li><strong style="color:#10b981;">✓</strong> 1 फिजिकल मदरबोर्ड पीसी</li>
+            <li><strong style="color:#10b981;">✓</strong> मशीन के सभी ब्राउज़र्स में सक्रिय</li>
+            <li><strong style="color:#10b981;">✓</strong> असीमित लोकल प्रोफाइल्स</li>
+            <li><strong style="color:#10b981;">✓</strong> 4-डिजिट त्वरित पिन अनलॉक</li>
+            <li><strong style="color:#10b981;">✓</strong> विंडोज डेस्कटॉप ऐप शामिल</li>
+          </ul>
+
+          <a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;border-radius:10px;font-weight:700;text-decoration:none;">
+            1 PC पास प्राप्त करें ➔
+          </a>
+        </div>
+
+        <!-- Plan 2: Dual (2 PCs) - FEATURED -->
+        <div class="pricing-card-pro featured">
+          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:3px 14px;border-radius:999px;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">
+            ⚡ सर्वाधिक लोकप्रिय
+          </div>
+          <div style="font-size:0.8rem;font-weight:700;color:#eab308;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">डुअल वर्कस्पेस</div>
+          <h3 style="font-size:1.5rem;color:var(--text-primary);margin-bottom:0.5rem;">2 फिजिकल पीसी</h3>
+          <div style="font-size:2.2rem;font-weight:800;color:var(--text-primary);margin-bottom:0.25rem;">
+            ₹400 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">/ वर्ष</span>
+          </div>
+          <div style="font-size:0.84rem;color:#10b981;font-weight:700;margin-bottom:1.5rem;">$5.00 USD / year</div>
+          
+          <ul style="list-style:none;padding:0;margin:0 0 1.75rem;font-size:0.88rem;color:var(--text-muted);line-height:2;text-align:left;">
+            <li><strong style="color:#10b981;">✓</strong> 2 फिजिकल पीसी (घर एवं ऑफिस)</li>
+            <li><strong style="color:#10b981;">✓</strong> दोनों मशीनों के सभी ब्राउज़र्स</li>
+            <li><strong style="color:#10b981;">✓</strong> असीमित लोकल प्रोफाइल्स</li>
+            <li><strong style="color:#10b981;">✓</strong> 4-डिजिट त्वरित पिन अनलॉक</li>
+            <li><strong style="color:#10b981;">✓</strong> विंडोज डेस्कटॉप ऐप शामिल</li>
+          </ul>
+
+          <a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;border-radius:10px;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 4px 20px rgba(139,92,246,0.4)">
+            2 PCs पास प्राप्त करें ➔
+          </a>
+        </div>
+
+        <!-- Plan 3: Family (5 PCs) -->
+        <div class="pricing-card-pro">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">फैमिली सुइट</div>
+          <h3 style="font-size:1.5rem;color:var(--text-primary);margin-bottom:0.5rem;">5 फिजिकल पीसी</h3>
+          <div style="font-size:2.2rem;font-weight:800;color:var(--text-primary);margin-bottom:0.25rem;">
+            ₹1000 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">/ वर्ष</span>
+          </div>
+          <div style="font-size:0.84rem;color:#10b981;font-weight:700;margin-bottom:1.5rem;">$12.50 USD / year</div>
+          
+          <ul style="list-style:none;padding:0;margin:0 0 1.75rem;font-size:0.88rem;color:var(--text-muted);line-height:2;text-align:left;">
+            <li><strong style="color:#10b981;">✓</strong> 5 फिजिकल कंप्यूटर</li>
+            <li><strong style="color:#10b981;">✓</strong> परिवार एवं छोटी टीमों के लिए सर्वोत्तम</li>
+            <li><strong style="color:#10b981;">✓</strong> प्रत्येक पर असीमित प्रोफाइल्स</li>
+            <li><strong style="color:#10b981;">✓</strong> 4-डिजिट त्वरित पिन अनलॉक</li>
+            <li><strong style="color:#10b981;">✓</strong> प्राथमिकता सहायता</li>
+          </ul>
+
+          <a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;border-radius:10px;font-weight:700;text-decoration:none;">
+            5 PCs पास प्राप्त करें ➔
+          </a>
+        </div>
+
+        <!-- Plan 4: Commercial (10 PCs) -->
+        <div class="pricing-card-pro">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--accent-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">कमर्शियल / टीम</div>
+          <h3 style="font-size:1.5rem;color:var(--text-primary);margin-bottom:0.5rem;">10 फिजिकल पीसी</h3>
+          <div style="font-size:2.2rem;font-weight:800;color:var(--text-primary);margin-bottom:0.25rem;">
+            ₹2000 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">/ वर्ष</span>
+          </div>
+          <div style="font-size:0.84rem;color:#10b981;font-weight:700;margin-bottom:1.5rem;">$25.00 USD / year</div>
+          
+          <ul style="list-style:none;padding:0;margin:0 0 1.75rem;font-size:0.88rem;color:var(--text-muted);line-height:2;text-align:left;">
+            <li><strong style="color:#10b981;">✓</strong> 10 फिजिकल बिजनेस पीसी</li>
+            <li><strong style="color:#10b981;">✓</strong> एजेंसी, डेवलपर्स व स्टूडियोज</li>
+            <li><strong style="color:#10b981;">✓</strong> सभी मशीनों पर असीमित प्रोफाइल्स</li>
+            <li><strong style="color:#10b981;">✓</strong> आधिकारिक एंटरप्राइज GST इनवॉइस</li>
+            <li><strong style="color:#10b981;">✓</strong> प्रत्यक्ष क्रिप्टोग्राफिक सहायता</li>
+          </ul>
+
+          <a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;border-radius:10px;font-weight:700;text-decoration:none;">
+            10 PCs पास प्राप्त करें ➔
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Store Fulfillment Standard Box -->
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:16px;padding:1.5rem 1.75rem;max-width:840px;margin:0 auto;text-align:center;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:700;color:var(--accent-light);margin-bottom:0.5rem;">
+          <span>🔒</span> फ्रैंकबेस सोवरेन स्टोर डिलीवरी मानक
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;margin:0 0 0.75rem;">
+          सभी लाइसेंस खरीदारी और टोकन डिलीवरी हमारे सोवरेन स्टोर (<a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-light);text-decoration:underline;font-weight:600">store.frankbase.com/software/frankpass/ ↗</a>) द्वारा सुरक्षित रूप से पूरी की जाती हैं। शून्य यूजर ट्रैकिंग, 256-बिट SSL एन्क्रिप्टेड चेकआउट, UPI/कार्ड्स और त्वरित डिलीवरी।
+        </p>
+        <div style="font-size:0.78rem;color:var(--text-muted);">
+          मास्टर मणिकान्त यादव इकोसिस्टम · आधिकारिक GST इनवॉइस उपलब्ध
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+   7. COMPREHENSIVE TECHNICAL FAQ
+   ============================================================ -->
+  <section class="section" id="pro-faq" aria-labelledby="pro-faq-heading">
+    <div class="container" style="max-width:840px;">
+      
+      <div class="text-center mb-4">
+        <div class="section-label" aria-hidden="true">स्पष्ट उत्तर</div>
+        <h2 id="pro-faq-heading" style="font-size:clamp(1.75rem,3.5vw,2.4rem);margin-bottom:0.5rem">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+        <p class="section-desc">तकनीकी और लाइसेंसिंग से जुड़े प्रश्नों के पारदर्शी और सटीक उत्तर।</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1.2rem;">
+        
+        <div class="card-glass" style="padding:1.5rem;border-radius:14px;">
+          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary)">प्र: यदि मैं अपना पीसी बदलूं या अपग्रेड करूं, तो क्या मेरे पासवर्ड नष्ट हो जाएंगे?</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+            <strong>कभी नहीं!</strong> आपकी मास्टर सीक्रेट की दुनिया के <em>किसी भी</em> कंप्यूटर या ब्राउज़र पर <a href="https://frankpass.com" target="_blank" rel="noopener" style="color:var(--accent-light);text-decoration:underline">frankpass.com</a> पर ठीक वही समान पासवर्ड बनाती है। इसके अतिरिक्त, हमारी <strong>1-क्लिक एन्क्रिप्टेड JSON बैकअप किट</strong> आपको पुरानी मशीन से प्रोफाइल्स एक्सपोर्ट करके नए एक्सटेंशन में 1 सेकंड में इम्पोर्ट करने की सुविधा देती है।
+          </p>
+        </div>
+
+        <div class="card-glass" style="padding:1.5rem;border-radius:14px;">
+          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary)">प्र: क्या फ्रैंकपास प्रो मेरे मास्टर की या पासवर्ड को अपने सर्वर पर स्टोर करता है?</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+            <strong>बिल्कुल नहीं।</strong> फ्रैंकपास का शून्य सर्वर डेटाबेस और शून्य क्लाउड अकाउंट्स हैं। प्रत्येक पासवर्ड गणना आपके ब्राउज़र की लोकल रैम में PBKDF2-HMAC-SHA512 (10,00,000 राउंड्स) द्वारा होती है। आपका सीक्रेट आपकी डिवाइस से कभी बाहर नहीं जाता।
+          </p>
+        </div>
+
+        <div class="card-glass" style="padding:1.5rem;border-radius:14px;">
+          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary)">प्र: यदि मेरा इंटरनेट बंद हो जाए, तो क्या एक्सटेंशन काम करेगा?</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+            <strong>फ्रैंकपास प्रो 100% ऑफलाइन कार्य करता है।</strong> आप एयरप्लेन मोड चालू कर सकते हैं या इंटरनेट केबल निकाल सकते हैं, एक्सटेंशन बिना किसी रुकावट के आपके पासवर्ड्स जनरेट और ऑटो-फिल करता रहेगा।
+          </p>
+        </div>
+
+        <div class="card-glass" style="padding:1.5rem;border-radius:14px;">
+          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary)">प्र: '1 फिजिकल पीसी लाइसेंस' में क्या-क्या शामिल है?</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+            1 पीसी लाइसेंस उस कंप्यूटर के मदरबोर्ड हार्डवेयर आईडी से बंधा होता है। उस मशीन पर आप फ्रैंकपास प्रो को <strong>सभी ब्राउज़र्स (Chrome, Edge, Brave, Firefox, Opera)</strong>, असीमित प्रोफाइल्स और आगामी विंडोज डेस्कटॉप ऐप में बिना अतिरिक्त शुल्क के चला सकते हैं।
+          </p>
+        </div>
+
+        <div class="card-glass" style="padding:1.5rem;border-radius:14px;">
+          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary)">प्र: क्या खरीदने से पहले फ्रैंकपास प्रो का ट्रायल लिया जा सकता है?</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+            <strong>हाँ, 100% मुफ्त!</strong> आप बिना कोई पेमेंट कार्ड या फोन नंबर दिए <a href="https://store.frankbase.com/frankpasspro-extension-trial" target="_blank" rel="noopener noreferrer" style="color:var(--accent-light);text-decoration:underline;font-weight:600">store.frankbase.com/frankpasspro-extension-trial ↗</a> पर तुरंत 7-दिवसीय डायमंड प्रो ऑफलाइन ट्रायल की जनरेट कर सकते हैं।
+          </p>
+        </div>
+
+        <div class="card-glass" style="padding:1.5rem;border-radius:14px;">
+          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary)">प्र: ऑटोफिल का डिफ़ॉल्ट कीबोर्ड शॉर्टकट क्या है?</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0;">
+            डिफ़ॉल्ट शॉर्टकट Windows/Linux पर <code>Ctrl+Shift+F</code> और macOS पर <code>Command+Shift+F</code> है। आप इसे ब्राउज़र सेटिंग्स (<code>chrome://extensions/shortcuts</code>) में कभी भी बदल सकते हैं।
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div>
+      <div style="font-size:1.2rem;font-weight:800;color:var(--text-primary);margin-bottom:0.75rem;">
+        FrankPass <span style="color:#eab308;">PRO</span>
+      </div>
+      <p style="font-size:0.86rem;line-height:1.6;margin-bottom:1rem;">
+        आधुनिक ब्राउज़र्स के लिए स्टेटलेस पासवर्ड जनरेशन और जीरो-नॉलेज ऑटोफिल सुइट।
+      </p>
+      <div style="font-size:0.82rem;color:var(--accent-light);font-weight:600;">
+        संस्थापक: मास्टर मणिकान्त यादव
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">इकोसिस्टम हब्स</div>
+      <ul class="footer-links">
+        <li><a href="https://frankpass.com" target="_blank" rel="noopener">फ्रैंकपास मुफ्त वेब टूल ↗</a></li>
+        <li><a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener">सोवरेन स्टोर लाइसेंस ↗</a></li>
+        <li><a href="https://frankpass.com/docs-hindi.html" target="_blank" rel="noopener">तकनीकी डॉक्यूमेंटेशन ↗</a></li>
+        <li><a href="https://frankpass.com/whitepaper-hindi.html" target="_blank" rel="noopener">क्रिप्टोग्राफिक श्वेतपत्र ↗</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">फ्रैंकबेस नेटवर्क</div>
+      <ul class="footer-links">
+        <li><a href="https://frankbase.com" target="_blank" rel="noopener">फ्रैंकबेस ज्ञान हब ↗</a></li>
+        <li><a href="https://tools.frankbase.com" target="_blank" rel="noopener">फ्रैंकबेस ऑनलाइन टूल्स ↗</a></li>
+        <li><a href="https://englishvidya.com" target="_blank" rel="noopener">EnglishVidya स्पोकन इंग्लिश ↗</a></li>
+        <li><a href="https://mastermanikant.com" target="_blank" rel="noopener">संस्थापक मास्टर मणिकान्त यादव ↗</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">विश्वास एवं निजता</div>
+      <ul class="footer-links">
+        <li><a href="https://frankpass.com/legal.html" target="_blank" rel="noopener">शून्य-डेटा प्राइवेसी नीति ↗</a></li>
+        <li><a href="https://frankpass.com/how-frankpass-is-free-without-selling-data-hindi.html" target="_blank" rel="noopener">जीरो-सर्वर अर्थशास्त्र ↗</a></li>
+        <li><a href="https://frankpass.com/sponsors.html" target="_blank" rel="noopener">ग्रीन स्पॉन्सर हब ↗</a></li>
+        <li><a href="https://x.com/frankpasshq" target="_blank" rel="noopener">ट्विटर / X अपडेट्स ↗</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      &copy; 2026 FrankPass &amp; FrankBase Ecosystem. सर्वाधिकार सुरक्षित।
+    </div>
+    <div>
+      आधिकारिक संपर्क: <a href="mailto:connect@mastermanikant.com" style="color:var(--accent-light);">connect@mastermanikant.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="mobile-bottom-nav" aria-label="मोबाइल नेविगेशन">
+  <a href="/extension/index-hindi.html" class="mob-nav-item active" aria-label="होम" aria-current="page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>होम</span>
+  </a>
+  <a href="#interactive-simulator" class="mob-nav-item" aria-label="सिम्युलेटर">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M15 13l2 2-2 2"/></svg>
+    <span>सिम्युलेटर</span>
+  </a>
+  <a href="#pricing-grid" class="mob-nav-item" aria-label="मूल्य">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>मूल्य</span>
+  </a>
+  <a href="#pro-faq" class="mob-nav-item" aria-label="FAQ">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>सवाल</span>
+  </a>
+  <a href="https://mastermanikant.com" class="mob-nav-item" target="_blank" rel="noopener" aria-label="संस्थापक">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>संस्थापक</span>
+  </a>
+</nav>
+
+<!-- Mobile Pro Sticky Action Bar -->
+<div class="mobile-pro-sticky-bar" aria-label="खरीदारी क्रिया">
+  <div style="display:flex; flex-direction:column; min-width:85px;">
+    <div style="font-size:0.85rem; font-weight:800; color:var(--text-primary); line-height:1.1;">FrankPass <span style="color:#eab308;">PRO</span></div>
+    <div style="font-size:0.7rem; font-weight:600; color:var(--text-muted); line-height:1;">₹200/वर्ष ($3/yr)</div>
+  </div>
+  <div style="display:flex; flex:1; gap:8px;">
+    <a href="https://frankpass.com" target="_blank" rel="noopener" class="btn-ghost" style="flex:1; padding:0.65rem 0.5rem; font-size:0.82rem; font-weight:700; border-radius:10px; color:var(--text-primary); text-decoration:none; display:flex; align-items:center; justify-content:center; white-space:nowrap; background:var(--card-glass-bg);">
+      🌐 मुफ्त वेब
+    </a>
+    <a href="https://store.frankbase.com/software/frankpass/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1.4; padding:0.65rem 0.75rem; font-size:0.88rem; font-weight:800; border-radius:10px; text-decoration:none; display:flex; align-items:center; justify-content:center; white-space:nowrap; background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:#ffffff; box-shadow:0 4px 14px rgba(139,92,246,0.4);">
+      ⚡ पास लें ➔
+    </a>
+  </div>
+</div>
+
+<script src="/extension/script.js?v=1.0.0"></script>
+</body>
+</html>
