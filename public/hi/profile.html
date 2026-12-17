@@ -473,7 +473,7 @@
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between">
         <span style="font-size:0.82rem;color:var(--text-muted)">एन्क्रिप्शन राउंड्स:</span>
-        <strong style="font-size:0.84rem;color:var(--accent-light)">1,000,000 PBKDF2-SHA512</strong>
+        <strong style="font-size:0.84rem;color:var(--accent-light)">100,000 PBKDF2-SHA256 (AES-GCM-256)</strong>
       </div>
     </div>
 
@@ -1642,11 +1642,24 @@
 
   const clipSelect = document.getElementById('pref-clipboard-select');
   if (clipSelect) {
-    const saved = localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY);
-    if (saved !== null) clipSelect.value = saved;
+    const savedAuto = localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY);
+    const savedDur = localStorage.getItem('fp_clipboard_duration');
+    if (savedAuto === 'no' || savedAuto === '0') {
+      clipSelect.value = '0';
+    } else if (savedDur !== null) {
+      clipSelect.value = savedDur;
+    } else if (savedAuto !== null && savedAuto !== 'yes') {
+      clipSelect.value = savedAuto;
+    }
     clipSelect.addEventListener('change', (e) => {
-      localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, e.target.value);
-      showToast('क्लिपबोर्ड समय ' + (e.target.value === '0' ? 'कभी नहीं' : e.target.value + 's') + ' पर सेट किया गया', 'info');
+      const val = e.target.value;
+      if (val === '0') {
+        localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, 'no');
+      } else {
+        localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, 'yes');
+        localStorage.setItem('fp_clipboard_duration', val);
+      }
+      showToast('क्लिपबोर्ड समय ' + (val === '0' ? 'कभी नहीं' : val + 's') + ' पर सेट किया गया', 'info');
     });
   }
 

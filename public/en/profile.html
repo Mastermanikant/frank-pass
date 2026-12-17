@@ -481,7 +481,7 @@
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between">
         <span style="font-size:0.82rem;color:var(--text-muted)">Encryption Iterations:</span>
-        <strong style="font-size:0.84rem;color:var(--accent-light)">1,000,000 PBKDF2-SHA512</strong>
+        <strong style="font-size:0.84rem;color:var(--accent-light)">100,000 PBKDF2-SHA256 (AES-GCM-256)</strong>
       </div>
     </div>
 
@@ -1650,11 +1650,24 @@
 
   const clipSelect = document.getElementById('pref-clipboard-select');
   if (clipSelect) {
-    const saved = localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY);
-    if (saved !== null) clipSelect.value = saved;
+    const savedAuto = localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY);
+    const savedDur = localStorage.getItem('fp_clipboard_duration');
+    if (savedAuto === 'no' || savedAuto === '0') {
+      clipSelect.value = '0';
+    } else if (savedDur !== null) {
+      clipSelect.value = savedDur;
+    } else if (savedAuto !== null && savedAuto !== 'yes') {
+      clipSelect.value = savedAuto;
+    }
     clipSelect.addEventListener('change', (e) => {
-      localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, e.target.value);
-      showToast('Clipboard timeout updated to ' + (e.target.value === '0' ? 'Never' : e.target.value + 's'), 'info');
+      const val = e.target.value;
+      if (val === '0') {
+        localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, 'no');
+      } else {
+        localStorage.setItem(CLIPBOARD_AUTOCLEAR_KEY, 'yes');
+        localStorage.setItem('fp_clipboard_duration', val);
+      }
+      showToast('Clipboard timeout updated to ' + (val === '0' ? 'Never' : val + 's'), 'info');
     });
   }
 

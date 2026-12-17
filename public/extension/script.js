@@ -175,13 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (autofillBtn) {
     autofillBtn.addEventListener('click', () => {
       if (fillStatus) {
-        fillStatus.textContent = "⚡ Injected into active tab DOM in 0.05s! (Zero Clipboard Leak)";
+        fillStatus.textContent = "⚡ Injected into active tab DOM! (Zero Clipboard Leak)";
       }
       autofillBtn.textContent = "✓ Injected Successfully!";
       autofillBtn.style.background = "#10b981";
       setTimeout(() => {
         if (fillStatus) fillStatus.textContent = "";
-        autofillBtn.textContent = "⚡ Auto-Fill Active Tab (0.1s)";
+        autofillBtn.textContent = "⚡ Auto-Fill Active Tab";
         autofillBtn.style.background = "var(--accent)";
       }, 2500);
     });

@@ -4022,12 +4022,12 @@
 
     if (scale1) scale1.textContent = '1 PC (' + pricing.formatted + ')';
     if (scale2) {
-      const p30 = Number.isInteger(base) ? Math.round(base * 0.7) : (base * 0.7);
-      scale2.textContent = isHindi ? '2-5 PCs (30% छूट: ' + symbol + formatNum(p30) + '/PC)' : '2-5 PCs (30% off: ' + symbol + formatNum(p30) + '/PC)';
+      const p25 = Number.isInteger(base) ? Math.round(base * 0.75) : (base * 0.75);
+      scale2.textContent = isHindi ? '2-5 PCs (25%-40% छूट: ' + symbol + formatNum(p25) + '/PC से)' : '2-5 PCs (25%-40% off: from ' + symbol + formatNum(p25) + '/PC)';
     }
     if (scale3) {
       const p50 = Number.isInteger(base) ? Math.round(base * 0.5) : (base * 0.5);
-      scale3.textContent = isHindi ? '6-15 PCs (50% छूट: ' + symbol + formatNum(p50) + '/PC)' : '6-15 PCs (50% off: ' + symbol + formatNum(p50) + '/PC)';
+      scale3.textContent = isHindi ? '6-15 PCs (42%-50% छूट: ' + symbol + formatNum(p50) + '/PC तक)' : '6-15 PCs (42%-50% off: down to ' + symbol + formatNum(p50) + '/PC)';
     }
 
     // 4. Update Coupon Button & Promotion Card

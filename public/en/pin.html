@@ -710,14 +710,22 @@ document.getElementById('pin-generate-btn').addEventListener('click', async () =
   }
 });
 
-// Copy PIN Handler
+// Copy PIN Handler with 30s auto-wipe
+let pinClipboardTimer = null;
 document.getElementById('pin-copy-btn').addEventListener('click', () => {
   if (!generatedPinRaw) {
     showToast('Please generate a PIN first.');
     return;
   }
   navigator.clipboard.writeText(generatedPinRaw).then(() => {
-    showToast('📋 PIN copied to clipboard!');
+    showToast('📋 PIN copied to clipboard! (Auto-wipe in 30s)');
+    if (localStorage.getItem('fp_clipboard_autoclear') !== 'no') {
+      if (pinClipboardTimer) clearTimeout(pinClipboardTimer);
+      const sec = parseInt(localStorage.getItem('fp_clipboard_duration') || '30', 10) || 30;
+      pinClipboardTimer = setTimeout(() => {
+        navigator.clipboard.writeText('').catch(() => {});
+      }, sec * 1000);
+    }
   });
 });
 </script>

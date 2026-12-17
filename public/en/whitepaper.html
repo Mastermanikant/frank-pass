@@ -973,7 +973,7 @@
           Consider an 8-word descriptive natural language sentence: <code>"mere door ke mosa ka beta ram achha"</code>
         </p>
         <ul style="margin-bottom:0.75rem;">
-          <li><strong>Realistic Passphrase Entropy:</strong> A human-composed natural sentence provides ~40 to 60+ bits of effective entropy due to linguistic structure. For 100+ bits of cryptographic entropy, users may utilize multi-word Diceware random passphrases (5 to 8 words from an 8192-word wordlist).</li>
+          <li><strong>Realistic Passphrase Entropy:</strong> A human-composed natural sentence provides ~40 to 60+ bits of effective entropy due to linguistic structure. For 100+ bits of cryptographic entropy, users may utilize multi-word Diceware random passphrases (5 to 8 words from the standard 7,776-word EFF Diceware wordlist).</li>
           <li><strong>Zero Typing Errors:</strong> Natural words eliminate virtual keyboard symbol confusion, and MMY Normalization automatically strips spaces and normalizes casing.</li>
           <li><strong>Synergy with FrankPass Pro Local Encrypted Vault:</strong> Users memorize this phrase once. FrankPass Pro optionally stores the key encrypted on-device (AES-256-GCM), unlocking instant 1-click derivation via a 4-digit PIN or biometrics with zero cloud storage.</li>
         </ul>
@@ -1006,28 +1006,28 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>High-End Workstation / Desktop</strong></td>
-            <td>Apple M2 / Intel Core i7-13700K</td>
-            <td><strong>~32 ms - 45 ms</strong></td>
-            <td>Instantaneous (Sub-50ms 1-click autofill)</td>
+            <td><strong>Measured Reference Hardware (Node v26 / WebCrypto)</strong></td>
+            <td>Intel Core i5-6300U (Laptop CPU)</td>
+            <td><strong>1,004.9 ms min / 1,281.9 ms median</strong></td>
+            <td>Deliberate ~1.2s offline brute-force friction</td>
           </tr>
           <tr>
-            <td><strong>Mid-Range Laptop / Desktop</strong></td>
-            <td>AMD Ryzen 5 5600 / Intel i5-1135G7</td>
-            <td><strong>~55 ms - 75 ms</strong></td>
-            <td>Imperceptible (Zero UI lag)</td>
+            <td><strong>Modern Workstation / Desktop</strong></td>
+            <td>Apple M2 / Intel Core i7-13700K / Ryzen 5</td>
+            <td><strong>~300 ms - 600 ms</strong></td>
+            <td>Fast interactive 1-click autofill</td>
           </tr>
           <tr>
-            <td><strong>Flagship Smartphone (Mobile)</strong></td>
+            <td><strong>Modern Smartphone (Mobile)</strong></td>
             <td>Snapdragon 8 Gen 2 / Apple A16 Bionic</td>
-            <td><strong>~78 ms - 95 ms</strong></td>
-            <td>Fluid mobile experience (< 0.1s)</td>
+            <td><strong>~450 ms - 850 ms</strong></td>
+            <td>Smooth mobile derivation (&lt; 1s)</td>
           </tr>
           <tr>
-            <td><strong>Budget Smartphone (Entry Android)</strong></td>
+            <td><strong>Entry Smartphone (Budget Android)</strong></td>
             <td>MediaTek Helio G99 / Snapdragon 680</td>
-            <td><strong>~140 ms - 210 ms</strong></td>
-            <td>Practically seamless (< 0.25s)</td>
+            <td><strong>~900 ms - 1,400 ms</strong></td>
+            <td>Consistent security with brief derivation</td>
           </tr>
         </tbody>
       </table>
@@ -1306,7 +1306,7 @@ const normalizedSecret = (secretKey || '')
         <h3 style="margin-top:0;color:var(--accent-light);">Technical Revision 2.3 Architecture &amp; Verification Highlights</h3>
         <ul style="margin-bottom:0;">
           <li><strong>Optional Local Convenience Layer:</strong> Web PWA and browser extension optionally encrypt the normalized <code>secretKey</code> locally using <strong>AES-GCM-256</strong> (12-byte random IV) keyed via <strong>PBKDF2-HMAC-SHA256 (100,000 iterations)</strong> with a 5-minute inactivity auto-lock, tab-hide lock, persistent PIN lockout, and WebAuthn biometrics (PWA).</li>
-          <li><strong>Zero-Clipboard Autofill &amp; Delivery Parity:</strong> The Manifest V3 extension injects passwords directly into target DOM fields (Shadow DOM + <code>sender.id</code> verified) without touching the clipboard, applies a 30-second auto-wipe on manual copy, and shares identical <code>frankpass-core.js</code> / <code>124</code> platform seeds with the web app.</li>
+          <li><strong>Zero-Clipboard Autofill &amp; Delivery Parity:</strong> The Manifest V3 extension injects passwords directly into target DOM fields (Shadow DOM + <code>sender.id</code> verified) without touching the clipboard, applies a 30-second auto-wipe on manual copy, and shares identical <code>frankpass-core.js</code> / <code>frankpass-utils.js</code> (2,014 visual aliases, 1,053 global aliases; 124 frozen golden vectors) with the web app.</li>
           <li><strong>Deterministic Category Enforcement (<code>revIdx</code>) &amp; Edge Cases:</strong> Missing required character sets are filled deterministically from the end of <code>byteStream</code> (<code>revIdx</code>), minimum lengths (4/3/2) are enforced, and <code>getLocalPepper()</code> adds zero secret entropy.</li>
           <li><strong>Reproducible Verification:</strong> Run <code>node scripts/test_end_to_end_canonical_vectors.js</code> (18/18 assertions) and <code>node scripts/ci_gatekeeper.js</code> (124 seeds). Report vulnerabilities responsibly via <code>SECURITY.md</code> or <code>connect@mastermanikant.com</code>.</li>
         </ul>

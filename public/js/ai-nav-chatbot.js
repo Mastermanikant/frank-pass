@@ -10,12 +10,12 @@
       keys: ['price', 'pricing', 'cost', 'rate', 'rs', 'rupee', 'inr', 'usd', 'dollar', 'ppp', 'multi', 'discount', 'कीमत', 'दाम', 'प्राइस', 'छूट'],
       en: {
         q: 'Pricing & Multi-PC',
-        a: 'Core generator, PWA, and Guest Extension are 100% Free Forever. FrankPass Pro (1-PC Lifetime) is ₹400 INR in India and $25 USD globally, with PPP rates across 230 countries. Multi-PC auto-discounts (25% to 50% for 2-15 PCs) calculate automatically on the site.',
+        a: 'Core generator, PWA, and Guest Extension are 100% Free Forever. FrankPass Pro (1-PC) in India is ₹200 (1-Yr), ₹500 (5-Yr), or ₹1,600 (Lifetime), and Globally $3 (1-Yr), $6 (5-Yr), or $25 (Lifetime), with PPP across 230 countries. On 1 PC, get 50% OFF via social share (FP50). Multi-PC auto-discounts: 2 PCs 25% up to 10+ PCs 50%.',
         url: '/en/pricing'
       },
       hi: {
         q: 'कीमत और Multi-PC',
-        a: 'कोर जनरेटर, PWA और Guest Extension हमेशा के लिए 100% मुफ्त हैं। FrankPass Pro (1-PC लाइफटाइम) भारत में ₹400 INR और ग्लोबल बेस $25 USD है (230 देशों में PPP कीमतें)। 2 से 15 PC पर 25% से 50% ऑटो-डिस्काउंट वेबसाइट पर अपने आप जुड़ता है।',
+        a: 'कोर जनरेटर, PWA और Guest Extension हमेशा के लिए 100% मुफ्त हैं। FrankPass Pro (1-PC) भारत में ₹200 (1-वर्ष), ₹500 (5-वर्ष) और ₹1,600 (लाइफटाइम) है, व ग्लोबल बेस $3/$6/$25 USD है (230 देशों में PPP)। 1 PC पर सोशल शेयर से 50% छूट (FP50) मिलती है, और 2 PCs पर 25% से लेकर 10+ PCs पर 50% तक ऑटो-डिस्काउंट जुड़ता है।',
         url: '/hi/pricing'
       }
     },
@@ -203,7 +203,7 @@
           hint: '44 FAQs, 230-country PPP pricing, legal & AI coach',
           items: [
             { label: 'Ask with External AI', desc: 'Launch ChatGPT, Gemini, Claude, or Perplexity with ready prompts.', url: '/en/understand-with-ai' },
-            { label: 'Pricing & Lifetime Pass', desc: '₹400 India / $25 Global PPP, Multi-PC slabs, and FP50 policy.', url: '/en/pricing' },
+            { label: 'Pricing & Lifetime Pass', desc: 'India ₹200-₹1,600 / Global $3-$25 PPP, 25%-50% Multi-PC, 1-PC 50% Social Share (FP50).', url: '/en/pricing' },
             { label: 'FAQ (44 Questions)', desc: 'Answers on security, trial, no-refund policy, and HWID licensing.', url: '/en/faq' },
             { label: 'Get Started & Docs', desc: 'Step-by-step onboarding and full technical documentation.', url: '/en/get-started' },
             { label: 'Documentation', desc: 'Detailed technical guide for web and extension usage.', url: '/en/docs' },
@@ -261,7 +261,7 @@
           hint: '44 FAQ, 230-देश PPP प्राइसिंग, नियम और AI कोच',
           items: [
             { label: 'Ask with External AI', desc: 'तैयार प्रॉम्प्ट्स के साथ ChatGPT, Gemini या Claude पर समझें।', url: '/hi/understand-with-ai' },
-            { label: 'मूल्य निर्धारण (Pricing)', desc: 'भारत में ₹400 / ग्लोबल $25 PPP, Multi-PC स्लैब्स और FP50 नियम।', url: '/hi/pricing' },
+            { label: 'मूल्य निर्धारण (Pricing)', desc: 'भारत ₹200-₹1,600 / ग्लोबल $3-$25 PPP, 25%-50% Multi-PC और 1-PC 50% (FP50)।', url: '/hi/pricing' },
             { label: 'FAQ (44 प्रश्न)', desc: 'सुरक्षा, 30-दिन ट्रायल, नो-रिफंड और HWID लाइसेंस के उत्तर।', url: '/hi/faq' },
             { label: 'शुरुआत गाइड (Get Started)', desc: 'वेब, एक्सटेंशन और PWA शुरू करने की आसान गाइड।', url: '/hi/get-started' },
             { label: 'डॉक्यूमेंटेशन (Docs)', desc: 'वेब और एक्सटेंशन उपयोग की तकनीकी गाइड।', url: '/hi/docs' },

@@ -200,7 +200,8 @@ const FrankPassVault = (function () {
           residentKey: 'preferred'
         },
         timeout: 60000,
-        attestation: 'none'
+        attestation: 'none',
+        extensions: { prf: {} }
       }
     };
 
@@ -208,10 +209,16 @@ const FrankPassVault = (function () {
     if (!credential) {
       throw new Error('Biometric registration was cancelled.');
     }
-    return bufferToBase64(credential.rawId);
+    const extResults = typeof credential.getClientExtensionResults === 'function'
+      ? credential.getClientExtensionResults()
+      : {};
+    return {
+      credId: bufferToBase64(credential.rawId),
+      prfEnabled: !!(extResults && extResults.prf && extResults.prf.enabled)
+    };
   }
 
-  async function verifyBiometricAssertion(credentialIdBase64) {
+  async function verifyBiometricAssertion(credentialIdBase64, prfSaltBuffer) {
     if (!window.PublicKeyCredential) {
       throw new Error('Biometrics not supported on this device.');
     }
@@ -233,11 +240,23 @@ const FrankPassVault = (function () {
       }
     };
 
+    if (prfSaltBuffer) {
+      options.publicKey.extensions = {
+        prf: { eval: { first: new Uint8Array(prfSaltBuffer) } }
+      };
+    }
+
     const assertion = await navigator.credentials.get(options);
     if (!assertion) {
       throw new Error('Biometric verification cancelled.');
     }
-    return true;
+    const extResults = typeof assertion.getClientExtensionResults === 'function'
+      ? assertion.getClientExtensionResults()
+      : {};
+    const prfFirst = extResults && extResults.prf && extResults.prf.results && extResults.prf.results.first
+      ? extResults.prf.results.first
+      : null;
+    return { ok: true, prfFirst };
   }
 
   function dispatchVaultEvent(status, configured) {
@@ -316,22 +335,25 @@ const FrankPassVault = (function () {
         createdAt: new Date().toISOString()
       };
 
-      // 3. Optional Biometric Setup
+      // 3. Optional Biometric Setup (Hardware PRF only — never store plaintext bioToken)
       if (enableBio) {
         try {
-          const credId = await registerBiometricCredential();
-          // Generate a secondary biometric key token
-          const bioSalt = crypto.getRandomValues(new Uint8Array(16));
-          const bioSecretKey = bufferToBase64(crypto.getRandomValues(new Uint8Array(32)));
-          const bioDerivedKey = await derivePinKey(bioSecretKey, bioSalt);
-          const bioEncrypted = await encryptText(normalizedKey, bioDerivedKey);
+          const reg = await registerBiometricCredential();
+          if (reg && reg.prfEnabled) {
+            const bioSalt = crypto.getRandomValues(new Uint8Array(16));
+            const prfCheck = await verifyBiometricAssertion(reg.credId, bioSalt.buffer);
+            if (prfCheck && prfCheck.prfFirst) {
+              const prfKeyHex = Array.from(new Uint8Array(prfCheck.prfFirst)).map(b => b.toString(16).padStart(2, '0')).join('');
+              const bioDerivedKey = await derivePinKey(prfKeyHex, bioSalt);
+              const bioEncrypted = await encryptText(normalizedKey, bioDerivedKey);
 
-          vaultPayload.hasBiometric = true;
-          vaultPayload.bioCredId = credId;
-          vaultPayload.bioToken = bioSecretKey;
-          vaultPayload.bioSalt = bufferToBase64(bioSalt);
-          vaultPayload.bioIv = bioEncrypted.iv;
-          vaultPayload.bioCiphertext = bioEncrypted.ciphertext;
+              vaultPayload.hasBiometric = true;
+              vaultPayload.bioCredId = reg.credId;
+              vaultPayload.bioSalt = bufferToBase64(bioSalt);
+              vaultPayload.bioIv = bioEncrypted.iv;
+              vaultPayload.bioCiphertext = bioEncrypted.ciphertext;
+            }
+          }
         } catch (err) {
           console.warn('Biometric setup failed/skipped:', err);
           // Proceed with PIN only
@@ -394,11 +416,14 @@ const FrankPassVault = (function () {
         throw new Error('Biometric unlock is not configured for this vault.');
       }
 
-      await verifyBiometricAssertion(data.bioCredId);
-
-      // Decrypt using stored biometric key
       const bioSalt = base64ToBuffer(data.bioSalt);
-      const bioDerivedKey = await derivePinKey(data.bioToken, bioSalt);
+      const assertion = await verifyBiometricAssertion(data.bioCredId, bioSalt);
+      if (!assertion || !assertion.prfFirst) {
+        throw new Error('Hardware biometric PRF key unavailable. Please unlock with your 4-digit PIN.');
+      }
+
+      const prfKeyHex = Array.from(new Uint8Array(assertion.prfFirst)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const bioDerivedKey = await derivePinKey(prfKeyHex, bioSalt);
       const decrypted = await decryptText(data.bioCiphertext, data.bioIv, bioDerivedKey);
 
       activeSecretKey = decrypted;
