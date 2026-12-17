@@ -573,13 +573,13 @@
       <hr>
 
       <h2 id="s1">1. Background &amp; Problem Statement</h2>
-      <p>Traditional password management systems rely on encrypted server vaults: <span class="math-inline">C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub>)</span>, where ciphertexts <span class="math-inline">C<sub>i</sub></span> are stored on cloud infrastructure. This architecture suffers from three structural vulnerabilities:</p>
+      <p>Traditional cloud password managers rely on encrypted server vaults (<span class="math-inline">C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub>)</span>), where ciphertexts <span class="math-inline">C<sub>i</sub></span> are stored on remote infrastructure. While modern zero-knowledge vaults improve significantly on plaintext storage, this server-centric model still carries three structural trade-offs and risks:</p>
       <ol>
-        <li><strong>Server-Side Exfiltration Risk:</strong> Storing encrypted vaults on remote servers creates high-value honeypots. A server breach permits adversaries to download ciphertext backups and run multi-GPU offline brute-force attacks indefinitely.</li>
-        <li><strong>Credential Recovery Backdoors:</strong> Server-side account recovery interfaces (SMS OTP, email reset links) bypass master encryption keys, causing the majority of SIM swap and account takeover attacks.</li>
-        <li><strong>Vendor Lock-in &amp; Server Availability:</strong> If the vault provider experiences service outages, changes pricing models, or terminates operations, users risk losing access to their credentials.</li>
+        <li><strong>Server-Side Data Leak &amp; Offline Cracking Risk:</strong> Encrypted vaults stored on remote servers are high-value targets. Once a database breach occurs, attackers obtain the ciphertext locally and can run massively parallel offline brute-force attacks without server rate limiting; weak master passwords and unencrypted vault metadata remain exposed.</li>
+        <li><strong>Credential Recovery Complexity &amp; Escrow Backdoors:</strong> In consumer-facing or enterprise-escrowed systems, SMS OTP, email reset, or admin escrow bypasses the user's master key. Conversely, reputable zero-knowledge traditional cloud vaults do not allow email/SMS decryption, forcing users to safeguard separate cryptographic recovery keys or lose the vault upon reset.</li>
+        <li><strong>Vendor Lock-In, Sync Dependency &amp; Availability Risk:</strong> Even with read-only local caches and CSV/JSON exports, users depend on the provider for multi-device sync, pricing continuity, and web-portal availability, and migrating proprietary fields or passkeys requires manual effort.</li>
       </ol>
-      <p>FrankPass solves these structural flaws by replacing vault storage with <strong>pure deterministic client-side mathematical key derivation</strong>.</p>
+      <p>FrankPass solves these structural trade-offs by replacing server vault storage with <strong>pure deterministic client-side mathematical key derivation</strong>.</p>
 
       <hr>
 
@@ -1299,6 +1299,18 @@ const normalizedSecret = (secretKey || '')
         <li>No future software update, pull request, or dependency change in the open-source repository is permitted to alter the mathematical derivation logic.</li>
         <li>All future feature enhancements (e.g., UI themes, extension integrations, autofill scripts) must interface strictly as external consumers of this frozen core.</li>
       </ul>
+
+      <hr>
+
+      <div class="article-highlight-box">
+        <h3 style="margin-top:0;color:var(--accent-light);">Technical Revision 2.3 Architecture &amp; Verification Highlights</h3>
+        <ul style="margin-bottom:0;">
+          <li><strong>Optional Local Convenience Layer:</strong> Web PWA and browser extension optionally encrypt the normalized <code>secretKey</code> locally using <strong>AES-GCM-256</strong> (12-byte random IV) keyed via <strong>PBKDF2-HMAC-SHA256 (100,000 iterations)</strong> with a 5-minute inactivity auto-lock, tab-hide lock, persistent PIN lockout, and WebAuthn biometrics (PWA).</li>
+          <li><strong>Zero-Clipboard Autofill &amp; Delivery Parity:</strong> The Manifest V3 extension injects passwords directly into target DOM fields (Shadow DOM + <code>sender.id</code> verified) without touching the clipboard, applies a 30-second auto-wipe on manual copy, and shares identical <code>frankpass-core.js</code> / <code>124</code> platform seeds with the web app.</li>
+          <li><strong>Deterministic Category Enforcement (<code>revIdx</code>) &amp; Edge Cases:</strong> Missing required character sets are filled deterministically from the end of <code>byteStream</code> (<code>revIdx</code>), minimum lengths (4/3/2) are enforced, and <code>getLocalPepper()</code> adds zero secret entropy.</li>
+          <li><strong>Reproducible Verification:</strong> Run <code>node scripts/test_end_to_end_canonical_vectors.js</code> (18/18 assertions) and <code>node scripts/ci_gatekeeper.js</code> (124 seeds). Report vulnerabilities responsibly via <code>SECURITY.md</code> or <code>connect@mastermanikant.com</code>.</li>
+        </ul>
+      </div>
 
       <hr>
 
