@@ -4037,13 +4037,13 @@
 
     if (btnCoupon) {
       if (coupon20Active) {
-        btnCoupon.innerHTML = isHindi ? '✕ 20% छूट हटाएं (सक्रिय)' : '✕ Remove 20% (Active)';
+        btnCoupon.innerHTML = isHindi ? '✕ 50% छूट हटाएं (सक्रिय)' : '✕ Remove 50% (Active)';
         btnCoupon.style.background = 'rgba(239, 68, 68, 0.15)';
         btnCoupon.style.borderColor = '#ef4444';
         btnCoupon.style.color = '#ef4444';
         if (couponCard) couponCard.style.borderColor = '#10b981';
       } else {
-        btnCoupon.innerHTML = isHindi ? '🏷️ 20% छूट लागू करें' : '🏷️ Apply 20% OFF';
+        btnCoupon.innerHTML = isHindi ? '🏷️ 50% छूट लागू करें (FP50)' : '🏷️ Apply 50% OFF (FP50)';
         btnCoupon.style.background = '#eab308';
         btnCoupon.style.borderColor = '#eab308';
         btnCoupon.style.color = '#000000';
@@ -4052,10 +4052,10 @@
     }
 
     if (couponSavings) {
-      const save20 = Number.isInteger(base) ? Math.round(base * 0.2) : (base * 0.2);
+      const save50 = Number.isInteger(base) ? Math.round(base * 0.5) : (base * 0.5);
       couponSavings.textContent = isHindi
-        ? 'कूपन PRIVACY20 द्वारा फ्लैट 20% छूट (बचत: ' + symbol + formatNum(save20) + ' प्रति PC)।'
-        : 'Flat 20% off with code PRIVACY20 (Save ' + symbol + formatNum(save20) + ' per PC).';
+        ? 'कूपन FP50 द्वारा फ्लैट 50% छूट (बचत: ' + symbol + formatNum(save50) + ' प्रति 1 PC)।'
+        : 'Flat 50% off with code FP50 (Save ' + symbol + formatNum(save50) + ' on 1 PC).';
     }
 
     // 5. Update Volume Math Output Box (Support both standard IDs and Hindi -hi IDs)
@@ -4183,7 +4183,7 @@
     syncPricingUI();
     if (typeof showToast === 'function') {
       if (coupon20Active) {
-        showToast('🏷️ Coupon PRIVACY20 Applied: 20% Extra Discount!', 'success');
+        showToast('🏷️ Coupon FP50 Applied: 50% Discount!', 'success');
       } else {
         showToast('Coupon removed. Showing standard pricing.', '');
       }

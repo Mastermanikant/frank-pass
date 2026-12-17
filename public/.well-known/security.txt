@@ -5,8 +5,8 @@ Contact: mailto:connect@mastermanikant.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, hi
 Canonical: https://frankpass.com/.well-known/security.txt
-Policy: https://frankpass.com/legal.html#security
-Acknowledgments: https://frankpass.com/sponsors.html
+Policy: https://frankpass.com/en/legal#security
+Acknowledgments: https://frankpass.com/en/sponsors
 Encryption: https://mastermanikant.com/contact.html
 
 # Security Invariants:

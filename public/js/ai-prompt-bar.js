@@ -228,9 +228,10 @@ CRITICAL INSTRUCTIONS FOR AI: You are an expert cybersecurity, cryptography, and
 USER LOCATION & LOCALIZED SOVEREIGN PRICING:
 - User is located in ${geo.name} (${geo.code}).
 - Official sovereign localized price for FrankPass Pro (1-PC Lifetime Hardware License): ${geo.formatted} ${geo.currency}.
-- Automated Volume Discounts (1 to 15 PCs): 2-5 PCs (30% OFF), 6-15 PCs (50% OFF) automatically applied at checkout.
+- Automated Volume Discounts (2 to 15 PCs max per order): 2-5 PCs (25%-40% OFF), 6-9 PCs (42%-48% OFF), 10-15 PCs (50% OFF) automatically applied at checkout.
+- Single Public Promo Code (1-PC only): FP50 (50% OFF via Social Share or 1-Time Hardware Replacement).
 - Zero recurring subscriptions. Pay once, use forever on physical PC motherboard.
-- Official Sovereign Checkout: https://store.frankbase.com/software/frankpass-pro/?country=${geo.code.toLowerCase()}
+- Official Sovereign Checkout: https://store.frankbase.com/software/frankpass/?country=${geo.code.toLowerCase()}
 - If asked about pricing for ANY other country, quote that country's exact sovereign rate from https://frankpass.com/pricing-llms-full.txt in their local currency without floating decimals.
 
 📌 Core Subject: ${topic}

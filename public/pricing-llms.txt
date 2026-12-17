@@ -1,7 +1,9 @@
 # FrankPass Pro Official Global Sovereign Pricing Manifest
-> Canonical URL: https://frankpass.com/pricing/
-> Model: Lifetime Single-Hardware Offline Pass
-> Last Updated: 2026-11-10 (Version 3.2.0)
+> Canonical URL: https://frankpass.com/en/pricing
+> Model: Lifetime Single-Hardware Offline Pass (Zero Subscriptions)
+> Last Updated: 2026-12-17 (Version 4.0.1)
+> Public Promo Code: FP50 (50% OFF 1-PC via Social Share or 1-Time Hardware Replacement)
+> Multi-PC Auto-Discount (No Coupon Needed): 2 PCs 25% | 3 PCs 30% | 4 PCs 35% | 5 PCs 40% | 6-9 PCs 42%-48% | 10-15 PCs 50%
 > Guarantee: Clean Whole Integer Sovereign Pricing (0 Decimals, 0 FX Volatility)
 
 ## Key Sovereign Anchor Rates
