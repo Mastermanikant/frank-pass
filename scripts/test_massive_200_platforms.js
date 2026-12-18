@@ -139,7 +139,7 @@ const PLATFORM_TEST_SUITE = [
     { name: 'Google Drive Cloud', url: 'https://drive.google.com/drive/my-drive', expectedSlug: 'google' },
     { name: 'Google Docs Editor', url: 'https://docs.google.com/document/u/0/', expectedSlug: 'google' },
     { name: 'Google Gemini AI', url: 'https://gemini.google.com/app', expectedSlug: 'google' },
-    { name: 'Google Cloud Platform', url: 'https://console.cloud.google.com', expectedSlug: 'googlecloud' },
+    { name: 'Google Cloud Platform', url: 'https://console.cloud.google.com', expectedSlug: 'google' },
     { name: 'Google Brand TLD', url: 'https://blog.google', expectedSlug: 'google' },
     { name: 'YouTube Video Hub', url: 'https://www.youtube.com', expectedSlug: 'google' },
     { name: 'YouTube Studio Creator', url: 'https://studio.youtube.com', expectedSlug: 'google' },

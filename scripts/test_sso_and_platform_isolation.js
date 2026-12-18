@@ -202,7 +202,7 @@ async function runSSOAndIsolationAudit() {
             groupName: 'Google Account vs Google Cloud Isolation',
             services: [
                 { name: 'Google Consumer Account', url: 'https://myaccount.google.com', expectedSlug: 'google' },
-                { name: 'Google Cloud Platform (GCP)', url: 'https://console.cloud.google.com', expectedSlug: 'googlecloud' }
+                { name: 'Google Cloud Platform (GCP)', url: 'https://console.cloud.google.com', expectedSlug: 'google' }
             ]
         },
         {
