@@ -30,6 +30,9 @@ jobs:
       - name: Run FrankPass CI Gatekeeper
         run: npm test
 
+      - name: Stamp Live Version & IST Timestamp on About Us
+        run: node scripts/update_version_meta.js
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
