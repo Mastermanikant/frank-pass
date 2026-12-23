@@ -21,13 +21,16 @@ node_modules/
 .wrangler/
 .vercel/
 
-# Environment files - NEVER commit these (contain secret API keys)
+# Environment files & secrets - NEVER commit these
 .env
 .env.*
 .env.local
 .env.development.local
 .env.production.local
 .env.test.local
+.secrets/
+*.pem
+*.fpass
 
 # Internal strategy & audits (keep local-only)
 _internal_docs/
