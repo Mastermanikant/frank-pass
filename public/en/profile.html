@@ -1353,44 +1353,122 @@
     });
   }
 
-  // 4. Export JSON (Universal Sovereign Backup)
+  // 4. Shared v5.0.0 Strict Zero-Plaintext WebCrypto Helpers (matches Extension)
+  const FP_BACKUP_ITERATIONS = 600000;
+  function fpBytesToB64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function fpB64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function fpEncryptBackup(dataObj, secret, keySource = 'export-password') {
+    const enc = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const km = await crypto.subtle.importKey('raw', enc.encode(String(secret)), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: FP_BACKUP_ITERATIONS, hash: 'SHA-256' },
+      km,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt']
+    );
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(dataObj)));
+    return {
+      app: 'FrankPass',
+      format: 'frankpass-encrypted-backup',
+      formatVersion: '5.0.0',
+      keySource,
+      kdf: 'PBKDF2-SHA256',
+      iterations: FP_BACKUP_ITERATIONS,
+      cipher: 'AES-256-GCM',
+      salt: fpBytesToB64(salt),
+      iv: fpBytesToB64(iv),
+      ciphertext: fpBytesToB64(new Uint8Array(ct))
+    };
+  }
+  async function fpDecryptBackup(env, secret) {
+    const enc = new TextEncoder();
+    const salt = typeof env.salt === 'string' ? fpB64ToBytes(env.salt) : new Uint8Array(env.salt);
+    const iv = typeof env.iv === 'string' ? fpB64ToBytes(env.iv) : new Uint8Array(env.iv);
+    const ct = typeof env.ciphertext === 'string' ? fpB64ToBytes(env.ciphertext) : new Uint8Array(env.ciphertext);
+    const iterations = Number(env.iterations) || FP_BACKUP_ITERATIONS;
+    const km = await crypto.subtle.importKey('raw', enc.encode(String(secret)), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+      km,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  // Export Encrypted .fpass (v5.0.0 Zero-Plaintext)
   const btnExport = document.getElementById('btn-export-accounts');
   if (btnExport) {
-    btnExport.addEventListener('click', () => {
-      const accounts = getAccounts();
-      const pinned = getPinnedAccounts();
-      const saveUsernamesPref = localStorage.getItem(SAVE_USERNAMES_PREF_KEY) !== 'false';
-      const clipboardAutoclear = parseInt(localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY) || '30', 10);
-      
-      const data = {
-        app: "FrankPass",
-        formatVersion: "4.4.0",
-        exportSource: "website",
-        exportedAt: new Date().toISOString(),
-        accounts: accounts,
-        pinnedAccounts: pinned,
-        savedUsernames: accounts,
-        profiles: [],
-        sitePreferences: {},
-        vaultSettings: {
-          saveUsernamesEnabled: saveUsernamesPref,
-          clipboardAutoClear: clipboardAutoclear
-        }
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `frankpass-backup-${new Date().toISOString().slice(0,10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Universal Backup JSON exported successfully!', 'success');
+    btnExport.addEventListener('click', async () => {
+      const pwd = window.prompt('Set an export password to encrypt your .fpass backup (PBKDF2 600,000 + AES-256-GCM):');
+      if (!pwd || !pwd.trim()) {
+        showToast('Export cancelled: password is required for zero-plaintext encryption.', 'info');
+        return;
+      }
+      const confirmPwd = window.prompt('Confirm your export password:');
+      if (pwd !== confirmPwd) {
+        showToast('Passwords do not match. Export cancelled.', 'error');
+        return;
+      }
+      const origHtml = btnExport.innerHTML;
+      try {
+        btnExport.disabled = true;
+        btnExport.textContent = '⏳ Encrypting (.fpass)...';
+        const accounts = getAccounts();
+        const pinned = getPinnedAccounts();
+        const saveUsernamesPref = localStorage.getItem(SAVE_USERNAMES_PREF_KEY) !== 'false';
+        const clipboardAutoclear = parseInt(localStorage.getItem(CLIPBOARD_AUTOCLEAR_KEY) || '30', 10);
+
+        const data = {
+          app: 'FrankPass',
+          formatVersion: '5.0.0',
+          exportSource: 'website',
+          exportedAt: new Date().toISOString(),
+          accounts: accounts,
+          pinnedAccounts: pinned,
+          savedUsernames: accounts,
+          profiles: [],
+          sitePreferences: {},
+          vaultSettings: {
+            saveUsernamesEnabled: saveUsernamesPref,
+            clipboardAutoClear: clipboardAutoclear
+          }
+        };
+        const envelope = await fpEncryptBackup(data, pwd.trim(), 'export-password');
+        const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `frankpass-backup-${new Date().toISOString().slice(0,10)}.fpass`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Encrypted v5.0.0 .fpass backup exported (zero plaintext)!', 'success');
+      } catch (err) {
+        showToast('Encryption failed: ' + (err.message || 'Unknown error'), 'error');
+      } finally {
+        btnExport.disabled = false;
+        btnExport.innerHTML = origHtml;
+      }
     });
   }
 
-  // 5. Universal Tolerant Import (Accepts Website JSON, Extension .frankpass, Legacy formats)
+  // 5. Strict Encrypted Import (Accepts v5.0.0 .fpass from Website or Extension)
   const importTrigger = document.getElementById('btn-import-trigger');
   const importFile = document.getElementById('import-accounts-file');
   if (importTrigger && importFile) {
@@ -1399,16 +1477,31 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = async (event) => {
+        const origHtml = importTrigger.innerHTML;
         try {
-          const parsed = JSON.parse(event.target.result);
-          if (!parsed || typeof parsed !== 'object') {
+          const rawParsed = JSON.parse(event.target.result);
+          if (!rawParsed || typeof rawParsed !== 'object') {
             throw new Error('Invalid file format');
           }
+          if (rawParsed.format !== 'frankpass-encrypted-backup') {
+            throw new Error('Unencrypted backups are blocked in strict v5.0.0 mode. Use an encrypted .fpass file.');
+          }
+          const promptLabel = rawParsed.keySource === 'profile-pin'
+            ? 'Enter the Profile PIN used to encrypt this .fpass backup:'
+            : 'Enter the export password to decrypt this .fpass backup:';
+          const secret = window.prompt(promptLabel);
+          if (!secret) {
+            showToast('Import cancelled.', 'info');
+            return;
+          }
+          importTrigger.disabled = true;
+          importTrigger.textContent = '⏳ Decrypting...';
+          const parsed = await fpDecryptBackup(rawParsed, secret);
 
           // Smart Extraction from all possible sources
           let collected = [];
-          
+
           if (Array.isArray(parsed)) {
             collected = parsed;
           } else {
@@ -1462,7 +1555,11 @@
           renderAccountsList();
           showToast(`Imported ${cleanAccounts.length} accounts & settings successfully!`, 'success');
         } catch (err) {
-          showToast('Invalid JSON / Backup file format', 'error');
+          showToast(err.message || 'Incorrect password or invalid .fpass backup file', 'error');
+        } finally {
+          importTrigger.disabled = false;
+          importTrigger.innerHTML = origHtml;
+          importFile.value = '';
         }
       };
       reader.readAsText(file);
