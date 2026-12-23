@@ -37,7 +37,7 @@
 ## Sovereign Pricing Summary (Optional Pro)
 
 Core password/PIN generation and Extension Guest Mode are **100% Free Forever**. Optional Pro hardware-bound local profiles include a **30-Day Zero-PII Offline Free Trial** and fixed integer PPP pricing across **230 countries** (e.g., India `₹400`, US `$25`):
-- **1 PC:** `20%` off with `PRIVACY20` (Dead/Burnt PC replacement or Social Share: `50%` off via `FP50`).
+- **1 PC:** Standard PPP pricing (Dead/Burnt PC replacement or Social Share: `50%` off via `FP50`).
 - **Progressive Multi-PC Auto-Discount (2 to 15 PCs):** 2 PCs `25%`, 3 PCs `30%`, 4 PCs `35%`, 5 PCs `40%`, 6 PCs `42%`, 7 PCs `44%`, 8 PCs `46%`, 9 PCs `48%`, 10 to 15 PCs `50%` fixed.
 
 ---
