@@ -1,5 +1,5 @@
 # Cloudflare Pages Router Config (_redirects)
-# Hard limit: 100 rules. Clean 1-hop 301 bilingual migration.
+# Limits: 2,000 static rules + 100 dynamic rules (2,100 total). Clean 1-hop 301 bilingual migration.
 
 # 1. ENGLISH INNER PAGES (/slug & /slug.html -> /en/slug 301)
 /en / 301
@@ -77,16 +77,25 @@
 /limitations-and-advantages /en/where-password-managers-fail-and-invisible-vault 301
 /atm-upi-pin-security-guide /en/pin 301
 /founder /en/founder-mastermanikant 301
+/founder.html /en/founder-mastermanikant 301
 /about /en/about-us 301
+/about.html /en/about-us 301
 /pro /en/pricing 301
 /pro.html /en/pricing 301
 /products /en/pricing 301
+/products.html /en/pricing 301
 /compare /en/library 301
+/compare.html /en/library 301
 /random /en/random-password-generator 301
+/random.html /en/random-password-generator 301
 /app /en/install 301
+/app.html /en/install 301
 /download /en/install 301
+/download.html /en/install 301
 /privacy /en/legal 301
+/privacy.html /en/legal 301
 /terms /en/legal 301
+/terms.html /en/legal 301
 /store https://store.frankbase.com 302
 /x https://x.com/frankpasshq 301
 /youtube https://youtube.com/@frankpasshq 301
