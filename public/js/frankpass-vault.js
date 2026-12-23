@@ -2,7 +2,7 @@
  * FrankPass PWA Local Vault & Zero-Knowledge Security Engine
  * Version: 4.3.3
  * Author: Master Manikant Yadav
- * Architecture: AES-GCM-256 + PBKDF2 (100,000 rounds) + WebAuthn Biometrics
+ * Architecture: AES-GCM-256 + PBKDF2 (600,000 rounds) + WebAuthn Biometrics
  * Description: Client-side local encryption for Master Secret Key with PIN & Biometric protection.
  * Invariants: 0 Server Communication, 0 Plaintext Storage, 0 Em-Dash.
  */
@@ -11,7 +11,7 @@ const FrankPassVault = (function () {
   'use strict';
 
   const STORAGE_KEY = 'fp_vault_v1';
-  const PBKDF2_ITERATIONS = 100000;
+  const PBKDF2_ITERATIONS = 600000;
   const AUTO_LOCK_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes inactivity
 
   let activeSecretKey = null;
