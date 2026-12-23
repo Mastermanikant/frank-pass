@@ -79,6 +79,7 @@
 /founder /en/founder-mastermanikant 301
 /about /en/about-us 301
 /pro /en/pricing 301
+/pro.html /en/pricing 301
 /products /en/pricing 301
 /compare /en/library 301
 /random /en/random-password-generator 301
@@ -101,5 +102,5 @@
 /frankpass-whitepaper.tsr /pdfs/frankpass-whitepaper.tsr 301
 
 # Contact page redirect
-/contact.html /en/about-us.html 301
-/contact /en/about-us.html 301
+/contact.html /en/about-us 301
+/contact /en/about-us 301
