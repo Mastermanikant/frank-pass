@@ -335,7 +335,7 @@ const FrankPassVault = (function () {
         createdAt: new Date().toISOString()
       };
 
-      // 3. Optional Biometric Setup (Hardware PRF only — never store plaintext bioToken)
+      // 3. Optional Biometric Setup (Hardware PRF only - never store plaintext bioToken)
       if (enableBio) {
         try {
           const reg = await registerBiometricCredential();
