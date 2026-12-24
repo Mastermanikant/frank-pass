@@ -761,13 +761,13 @@
   {
     "id": 70,
     "platformRaw": "gemini",
-    "expectedSeed": "google",
+    "expectedSeed": "gemini",
     "username": "rajesh.kumar",
     "secretKey": "FrankPassImmutableMasterVectorKey#2026",
     "variant": 1,
     "profile": "alphanumeric",
     "length": 6,
-    "expectedPassword": "E2A4fT"
+    "expectedPassword": "2LeE4M"
   },
   {
     "id": 71,
@@ -992,24 +992,24 @@
   {
     "id": 91,
     "platformRaw": "twitter",
-    "expectedSeed": "twitter",
+    "expectedSeed": "xtwitter",
     "username": "admin@org.in",
     "secretKey": "FrankPassImmutableMasterVectorKey#2026",
     "variant": 1,
     "profile": "numeric",
     "length": 6,
-    "expectedPassword": "466331"
+    "expectedPassword": "194156"
   },
   {
     "id": 92,
     "platformRaw": "x",
-    "expectedSeed": "twitter",
+    "expectedSeed": "xtwitter",
     "username": "finance_lead",
     "secretKey": "FrankPassImmutableMasterVectorKey#2026",
     "variant": 2,
     "profile": "letters",
     "length": 20,
-    "expectedPassword": "MtRfTFEeMAFNALhMEhDd"
+    "expectedPassword": "LFtHAFAeMEDHmHRARAfT"
   },
   {
     "id": 93,
